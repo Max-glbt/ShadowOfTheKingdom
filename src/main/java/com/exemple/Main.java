@@ -9,11 +9,18 @@ import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.scene.input.KeyCode;
 
+import com.exemple.grid.Grid;
+import com.exemple.grid.Cell;
+import com.exemple.tile.Tile;
+
 public class Main extends Application {
+    private Grid grid;
 
     private Game game;
     private Scene sceneGestion;
@@ -36,18 +43,26 @@ public class Main extends Application {
 
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
-        background.setFitWidth(1920);
-        background.setFitHeight(1080);
+        background.setFitWidth(1080);
+        background.setFitHeight(720);
+
+        //Mise en place de la gride au démarrage
+        grid = new Grid(4, 4);
+        GridPane gridPane = grid.setGridPane();
 
         // Bouton pour aller au combat
         Button toCombatButton = new Button("Go to Combat (C)");
         toCombatButton.setOnAction(e -> switchToFight());
 
+        
+        Pane centerPane = new Pane();
+        centerPane.getChildren().addAll(background, gridPane);
+        
         BorderPane root = new BorderPane();
-        root.setCenter(new StackPane(background));
+        root.setCenter(centerPane);
         root.setBottom(new StackPane(toCombatButton));
 
-        Scene scene = new Scene(root, 1920, 1080);
+        Scene scene = new Scene(root, 1080, 720);
 
         // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
@@ -61,8 +76,8 @@ public class Main extends Application {
 
     private Scene buildCombatScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
-        background.setFitWidth(1920);
-        background.setFitHeight(1080);
+        background.setFitWidth(1080);
+        background.setFitHeight(720);
 
         // Bouton pour retourner à la gestion
         Button toGestionButton = new Button("Back to Gestion (ESC)");
@@ -79,7 +94,7 @@ public class Main extends Application {
         root.setCenter(new StackPane(background));
         root.setBottom(new StackPane(toGestionButton));
 
-        Scene scene = new Scene(root, 1920, 1080);
+        Scene scene = new Scene(root, 1080, 720);
 
         // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {

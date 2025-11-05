@@ -1,2 +1,11 @@
-com/exemple/Game.class
-com/exemple/Main.class
+com\exemple\grid\Cell.class
+com\exemple\tile\PermanentTiles.class
+com\exemple\tile\permanent\Shop.class
+com\exemple\tile\Tile.class
+com\exemple\tile\permanent\Tavern.class
+com\exemple\tile\production\Well.class
+com\exemple\Main.class
+com\exemple\tile\ProductiveTile.class
+com\exemple\Game.class
+com\exemple\tile\permanent\CityHall.class
+com\exemple\grid\Grid.class
