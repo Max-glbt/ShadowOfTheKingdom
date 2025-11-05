@@ -8,6 +8,10 @@ public class Game {
         this.isInCombat = false;
     }
 
+    public void startScene() {
+        System.out.println("Game scene started");
+    }   
+
     /**
      * Démarre la production de ressources
      */

@@ -18,26 +18,48 @@ public class Main extends Application {
     private Game game;
     private Scene sceneGestion;
     private Scene sceneFight;
+    private Scene sceneMainMenu;
     private Stage primaryStage;
+
 
     @Override
     public void start(Stage stage) {
         this.primaryStage = stage;
         this.game = new Game();
 
+        sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
 
         stage.setTitle("Shadow of the Kingdom");
-        stage.setScene(sceneGestion);
+        stage.setScene(sceneMainMenu);
         stage.show();
         game.startProduction();
     }
 
+    private Scene buildMainMenuScene() {
+        ImageView background = new ImageView(new Image("/assets/MenuStart.png"));
+        background.setFitWidth(1080);
+        background.setFitHeight(720);
+
+        // Bouton pour commencer le jeu
+        Button startButton = new Button("Start Game");
+        startButton.setOnAction(e -> {
+            // Logique pour démarrer le jeu
+            System.out.println("Démarrer le jeu");
+        });
+
+        BorderPane root = new BorderPane();
+        root.setCenter(new StackPane(background));
+        root.setBottom(new StackPane(startButton));
+
+        return new Scene(root, 1080, 720);
+    }
+
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
-        background.setFitWidth(1920);
-        background.setFitHeight(1080);
+        background.setFitWidth(1080);
+        background.setFitHeight(720);
 
         // Bouton pour aller au combat
         Button toCombatButton = new Button("Go to Combat (C)");
@@ -47,22 +69,27 @@ public class Main extends Application {
         root.setCenter(new StackPane(background));
         root.setBottom(new StackPane(toCombatButton));
 
-        Scene scene = new Scene(root, 1920, 1080);
+        Scene scene = new Scene(root, 1080, 720);
 
         // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
+            System.out.println("Touche appuyée: " + event.getCode()); // Debug
             if (event.getCode() == KeyCode.C) {
+                System.out.println("Touche C détectée !"); // Debug
                 switchToFight();
             }
         });
+
+        // S'assurer que la scène peut recevoir les événements clavier
+        scene.getRoot().setFocusTraversable(true);
 
         return scene;
     }
 
     private Scene buildCombatScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
-        background.setFitWidth(1920);
-        background.setFitHeight(1080);
+        background.setFitWidth(1080);
+        background.setFitHeight(720);
 
         // Bouton pour retourner à la gestion
         Button toGestionButton = new Button("Back to Gestion (ESC)");
@@ -79,14 +106,17 @@ public class Main extends Application {
         root.setCenter(new StackPane(background));
         root.setBottom(new StackPane(toGestionButton));
 
-        Scene scene = new Scene(root, 1920, 1080);
+        Scene scene = new Scene(root, 1680, 1080);
 
         // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {  // Appuie sur ESC pour revenir
+            if (event.getCode() == KeyCode.ESCAPE || event.getCode() == KeyCode.G) {
                 switchToGestion();
             }
         });
+
+        // S'assurer que la scène peut recevoir les événements clavier
+        scene.getRoot().setFocusTraversable(true);
 
         return scene;
     }
@@ -96,6 +126,11 @@ public class Main extends Application {
         primaryStage.setScene(sceneFight);
         game.startCombat();
         System.out.println("Switched to Combat scene");
+    }
+
+    private void switchToStartMenu() {
+        primaryStage.setScene(sceneMainMenu);
+        game.startScene();
     }
 
     // Méthode pour passer à la scène de gestion
