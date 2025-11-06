@@ -1,0 +1,79 @@
+package com.exemple.character;
+import javafx.scene.image.Image;
+
+public abstract class Character {
+
+    protected int hp;
+    protected int attack;
+    protected int defense;
+    protected int mana;
+    protected int manaMax;
+    protected Skills[] skills;
+    protected int level;
+    protected Image sprite;
+    protected int defaultDefense;
+
+    public Character(int hp,
+                     int attack,
+                     int defense,
+                     int mana,
+                     int manaMax,
+                     Skills[] skills,
+                     int level,
+                     Image sprite){
+        this.hp = hp;
+        this.attack = attack;
+        this.defense = defense;
+        this.mana = mana;
+        this.manaMax = manaMax;
+        this.skills = skills;
+        this.level = level;
+        this.sprite = sprite;
+        this.defaultDefense = defense;
+    }
+
+    public int getHp(){
+        return hp;
+    }
+
+    public void setHp(int hp) {
+        this.hp = hp;
+    }
+
+    public int getAttack(){
+        return attack;
+    }
+
+    public int getDefense(){
+        return defense;
+    }
+
+    public void setDefense(int defense) {
+        this.defense = defense;
+    }
+
+    public int getMana(){
+        return mana;
+    }
+
+    public void setMana(int mana){
+        this.mana = mana;
+    }
+
+    public Skills[] getSkills() {
+        return skills;
+    }
+
+    public void useSkill(Skills skill, Character target) {
+        if (this.mana < skill.getManaNeed()) {
+            System.out.println("Pas assez de mana pour utiliser " + skill.getName());
+            return;
+        }
+        this.mana -= skill.getManaNeed();
+        skill.skillAction(target);
+    }
+
+    public int getLevel(){
+        return level;
+    }
+}
