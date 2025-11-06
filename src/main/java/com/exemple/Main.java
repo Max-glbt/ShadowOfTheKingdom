@@ -15,9 +15,17 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.scene.input.KeyCode;
 
-import com.exemple.grid.Grid;
-import com.exemple.grid.Cell;
+import com.exemple.grid.*;
 import com.exemple.tile.Tile;
+import com.exemple.tile.production.*;
+
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Insets;
+import javafx.scene.paint.Color;
 
 public class Main extends Application {
     private Grid grid;
@@ -54,9 +62,37 @@ public class Main extends Application {
         Button toCombatButton = new Button("Go to Combat (C)");
         toCombatButton.setOnAction(e -> switchToFight());
 
-        
+
+        // --- Menu des tuiles ---
+        HBox tileMenu = new HBox(10);
+        tileMenu.setPadding(new Insets(10));
+        tileMenu.setStyle("-fx-background-color: #dddddd;");
+        tileMenu.setPrefHeight(80);
+        tileMenu.setLayoutX(50);
+        tileMenu.setLayoutY(650);
+
+        Tile[] tiles = {new Well(), new Mine(), new Forest()};
+
+        for (int i = 0; i < tiles.length; i++) {
+            String name = tiles[i].getName();
+            Button tileButton = new Button();
+            tileButton.setMinSize(50, 50);
+            tileButton.setStyle("-fx-background-image: url('" + tiles[i].getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+
+            // Drag détecté
+            tileButton.setOnDragDetected(event -> {
+                Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
+                ClipboardContent content = new ClipboardContent();
+                content.putString(name);
+                db.setContent(content);
+                event.consume();
+            });
+            tileMenu.getChildren().add(tileButton);
+        }
+        // --- Fin menu des tuiles ---
+
         Pane centerPane = new Pane();
-        centerPane.getChildren().addAll(background, gridPane);
+        centerPane.getChildren().addAll(background, gridPane, tileMenu);
         
         BorderPane root = new BorderPane();
         root.setCenter(centerPane);
@@ -118,6 +154,13 @@ public class Main extends Application {
         primaryStage.setScene(sceneGestion);
         game.endCombat();
         System.out.println("Switched to Gestion scene");
+    }
+
+    private String toRgbString(Color color) {
+        return String.format("#%02X%02X%02X",
+            (int) (color.getRed() * 255),
+            (int) (color.getGreen() * 255),
+            (int) (color.getBlue() * 255));
     }
 
     public static void main(String[] args) {

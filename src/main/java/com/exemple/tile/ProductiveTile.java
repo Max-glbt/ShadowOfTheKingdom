@@ -8,11 +8,12 @@ public class ProductiveTile extends Tile {
     protected int price;
     protected int durability;
 
-    public ProductiveTile(int production, ArrayList<Integer> cost, int price, int durability) {
+    public ProductiveTile(int production, ArrayList<Integer> cost, int price, int durability, String name) {
         this.production = production;
         this.cost = cost;
         this.price = price;
         this.durability = durability;
+        this.name = name;
     }
 
     //getters

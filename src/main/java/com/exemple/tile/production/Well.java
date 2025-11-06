@@ -6,7 +6,7 @@ import com.exemple.tile.*;
 
 public class Well extends ProductiveTile{
     public Well(){
-        super(40, new ArrayList<>(Arrays.asList(0,0,0,0)), 10, 400);
+        super(40, new ArrayList<>(Arrays.asList(0,0,0,0)), 10, 400, "Well");
         imagePath = "/assets/tiles/productiveTiles/well.png";
     }
 }

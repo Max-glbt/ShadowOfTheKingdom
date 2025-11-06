@@ -2,6 +2,9 @@ package com.exemple.grid;
 
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
@@ -57,14 +60,48 @@ public class Grid {
                 btn.setMaxSize(cellSize, cellSize);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
 
-                // Interaction
+                // Drag over: indique qu'on peut déposer ici
+                btn.setOnDragOver((DragEvent event) -> {
+                    if (event.getGestureSource() != btn && event.getDragboard().hasString()) {
+                        event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+                    }
+                    event.consume();
+                });
+
+                // Drop: placer la tuile
+                btn.setOnDragDropped((DragEvent event) -> {
+                    Dragboard db = event.getDragboard();
+                    boolean success = false;
+                    if (cell.isOccupied()) {
+                        return;
+                    }
+                    if (db.hasString()) {
+                        String tileName = db.getString();
+                        try {
+                            Class<?> tileClass = Class.forName("com.exemple.tile.permanent." + tileName);
+                            Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                            cell.setTile(tile);
+                        } catch (Exception ex1) {
+                            try {
+                                Class<?> tileClass = Class.forName("com.exemple.tile.production." + tileName);
+                                Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                                cell.setTile(tile);
+                            } catch (Exception ex2) {
+                                ex2.printStackTrace();
+                            }
+                        }
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        success = true;
+                    }
+                    event.setDropCompleted(success);
+                    event.consume();
+                });
+
+                // Click = retirer la tuile
                 btn.setOnAction(e -> {
                     if (cell.isOccupied()) {
                         cell.setTile(null);
-                        btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
-                    } else {
-                        cell.setTile(new Well());
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black;");
                     }
                 });
                 gridPane.add(btn, c, r);
