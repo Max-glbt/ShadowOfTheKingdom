@@ -33,6 +33,9 @@ import javafx.scene.image.WritableImage;
 
 public class Main extends Application {
     private Grid grid;
+    private Button currentDraggedButton;
+    private boolean dropSuccessful = false;
+    private int indexButtonMenu;
 
     private Game game;
     private Scene sceneGestion;
@@ -60,7 +63,7 @@ public class Main extends Application {
 
         //Mise en place de la gride au démarrage
         grid = new Grid(4, 4);
-        GridPane gridPane = grid.setGridPane();
+        GridPane gridPane = grid.setGridPane(this);
 
         // Bouton pour aller au combat
         Button toCombatButton = new Button("Go to Combat (C)");
@@ -85,6 +88,7 @@ public class Main extends Application {
 
             // Drag détecté
             tileButton.setOnDragDetected(event -> {
+                currentDraggedButton = tileButton;
                 Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
                 ClipboardContent content = new ClipboardContent();
                 content.putString(name);
@@ -95,9 +99,21 @@ public class Main extends Application {
                 params.setFill(Color.TRANSPARENT);
                 WritableImage snapshot = tileButton.snapshot(params, null);
                 db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
-
+                indexButtonMenu = tileMenu.getChildren().indexOf(tileButton);
+                tileMenu.getChildren().remove(tileButton);
                 event.consume();
             });
+
+            // Drag terminé - remettre la tuile si le drop a échoué
+            tileButton.setOnDragDone(event -> {
+                if (currentDraggedButton != null && !dropSuccessful) {
+                    tileMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
+                }
+                currentDraggedButton = null;
+                dropSuccessful = false;
+                event.consume();
+            });
+
             tileMenu.getChildren().add(tileButton);
         }
         // --- Fin menu des tuiles ---
@@ -165,6 +181,10 @@ public class Main extends Application {
         primaryStage.setScene(sceneGestion);
         game.endCombat();
         System.out.println("Switched to Gestion scene");
+    }
+
+    public void notifyDropSuccess() {
+        dropSuccessful = true;
     }
 
     private String toRgbString(Color color) {
