@@ -15,10 +15,12 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.scene.input.KeyCode;
 
+// Import grid and tiles
 import com.exemple.grid.*;
 import com.exemple.tile.Tile;
 import com.exemple.tile.production.*;
 
+// Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -26,6 +28,8 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
 import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
 
 public class Main extends Application {
     private Grid grid;
@@ -68,15 +72,15 @@ public class Main extends Application {
         tileMenu.setPadding(new Insets(10));
         tileMenu.setStyle("-fx-background-color: #dddddd;");
         tileMenu.setPrefHeight(80);
-        tileMenu.setLayoutX(50);
-        tileMenu.setLayoutY(650);
+        tileMenu.setLayoutX(540);
+        tileMenu.setLayoutY(460);
 
         Tile[] tiles = {new Well(), new Mine(), new Forest()};
 
         for (int i = 0; i < tiles.length; i++) {
             String name = tiles[i].getName();
             Button tileButton = new Button();
-            tileButton.setMinSize(50, 50);
+            tileButton.setMinSize(80, 80);
             tileButton.setStyle("-fx-background-image: url('" + tiles[i].getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
 
             // Drag détecté
@@ -85,6 +89,13 @@ public class Main extends Application {
                 ClipboardContent content = new ClipboardContent();
                 content.putString(name);
                 db.setContent(content);
+
+                // Créer une image du bouton pour le drag
+                SnapshotParameters params = new SnapshotParameters();
+                params.setFill(Color.TRANSPARENT);
+                WritableImage snapshot = tileButton.snapshot(params, null);
+                db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
+
                 event.consume();
             });
             tileMenu.getChildren().add(tileButton);
