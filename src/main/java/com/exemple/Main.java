@@ -1,5 +1,6 @@
 package com.exemple;
 
+// Import needed to display game
 import javafx.application.Application;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -19,6 +20,9 @@ import javafx.scene.input.KeyCode;
 import com.exemple.grid.*;
 import com.exemple.tile.Tile;
 import com.exemple.tile.production.*;
+import com.exemple.tile.production.Forest;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 // Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
@@ -31,11 +35,13 @@ import javafx.scene.paint.Color;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 
+//Import gameMode
+import com.exemple.GameMode.*;
+
 public class Main extends Application {
+    private Village village;
+
     private Grid grid;
-    private Button currentDraggedButton;
-    private boolean dropSuccessful = false;
-    private int indexButtonMenu;
 
     private Game game;
     private Scene sceneGestion;
@@ -46,6 +52,7 @@ public class Main extends Application {
     public void start(Stage stage) {
         this.primaryStage = stage;
         this.game = new Game();
+        this.village = new Village(this);
 
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
@@ -63,67 +70,19 @@ public class Main extends Application {
 
         //Mise en place de la gride au démarrage
         grid = new Grid(4, 4);
-        GridPane gridPane = grid.setGridPane(this);
+        GridPane gridPane = grid.setGridPane(village);
 
         // Bouton pour aller au combat
         Button toCombatButton = new Button("Go to Combat (C)");
         toCombatButton.setOnAction(e -> switchToFight());
 
-
-        // --- Menu des tuiles ---
-        HBox tileMenu = new HBox(10);
-        tileMenu.setPadding(new Insets(10));
-        tileMenu.setStyle("-fx-background-color: #dddddd;");
-        tileMenu.setPrefHeight(80);
-        tileMenu.setLayoutX(540);
-        tileMenu.setLayoutY(460);
-
-        Tile[] tiles = {new Well(), new Mine(), new Forest()};
-
-        for (int i = 0; i < tiles.length; i++) {
-            String name = tiles[i].getName();
-            Button tileButton = new Button();
-            tileButton.setMinSize(80, 80);
-            tileButton.setStyle("-fx-background-image: url('" + tiles[i].getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
-
-            // Drag détecté
-            tileButton.setOnDragDetected(event -> {
-                currentDraggedButton = tileButton;
-                Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
-                ClipboardContent content = new ClipboardContent();
-                content.putString(name);
-                db.setContent(content);
-
-                // Créer une image du bouton pour le drag
-                SnapshotParameters params = new SnapshotParameters();
-                params.setFill(Color.TRANSPARENT);
-                WritableImage snapshot = tileButton.snapshot(params, null);
-                db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
-                indexButtonMenu = tileMenu.getChildren().indexOf(tileButton);
-                tileMenu.getChildren().remove(tileButton);
-                event.consume();
-            });
-
-            // Drag terminé - remettre la tuile si le drop a échoué
-            tileButton.setOnDragDone(event -> {
-                if (currentDraggedButton != null && !dropSuccessful) {
-                    tileMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
-                }
-                currentDraggedButton = null;
-                dropSuccessful = false;
-                event.consume();
-            });
-
-            tileMenu.getChildren().add(tileButton);
-        }
-        // --- Fin menu des tuiles ---
-
         Pane centerPane = new Pane();
-        centerPane.getChildren().addAll(background, gridPane, tileMenu);
+        centerPane.getChildren().addAll(background, gridPane);
         
         BorderPane root = new BorderPane();
         root.setCenter(centerPane);
         root.setBottom(new StackPane(toCombatButton));
+        root.setBottom(village.getInventoryMenu());
 
         Scene scene = new Scene(root, 1080, 720);
 
@@ -181,10 +140,7 @@ public class Main extends Application {
         primaryStage.setScene(sceneGestion);
         game.endCombat();
         System.out.println("Switched to Gestion scene");
-    }
-
-    public void notifyDropSuccess() {
-        dropSuccessful = true;
+        village.addInventory(new Well());
     }
 
     private String toRgbString(Color color) {
@@ -192,6 +148,13 @@ public class Main extends Application {
             (int) (color.getRed() * 255),
             (int) (color.getGreen() * 255),
             (int) (color.getBlue() * 255));
+    }
+
+    public void refreshTileMenu() {
+        if (village == null) return;
+        HBox tileMenu = village.getInventoryMenu();
+        BorderPane root = (BorderPane) sceneGestion.getRoot();
+        root.setBottom(tileMenu);
     }
 
     public static void main(String[] args) {

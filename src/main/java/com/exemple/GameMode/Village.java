@@ -1,0 +1,143 @@
+package com.exemple.GameMode;
+
+// Import needed for drag and drop
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Insets;
+import javafx.scene.paint.Color;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
+import javafx.scene.control.Button;
+
+import java.util.ArrayList;
+
+import com.exemple.tile.*;
+import com.exemple.tile.permanent.*;
+import com.exemple.tile.production.*;
+import com.exemple.Main;
+
+public class Village {
+    private int water;
+    private int food;
+    private int wood;
+    private int stone;
+    private int gold;
+    private ArrayList<Integer> taxes = new ArrayList<Integer>();
+    // mettre les variables pour les alliés
+    private int week;
+    private ArrayList<Tile> inventory = new ArrayList<Tile>();
+    private HBox inventoryMenu = new HBox(10);
+    private Button currentDraggedButton;
+    private Tile currentDraggedTile;
+    private boolean dropSuccessful = false;
+    private int indexButtonMenu;
+    private Main main;
+
+    // --- Getters ---
+    public int getWater() {
+        return water;
+    }
+
+    public int getFood() {
+        return food;
+    }
+
+    public int getWood() {
+        return wood;
+    }
+
+    public int getStone() {
+        return stone;
+    }
+
+    public int getGold() {
+        return gold;
+    }
+
+    public int getWeek() {
+        return week;
+    }
+
+    public ArrayList<Integer> getTaxes() {
+        return taxes;
+    }
+
+    public ArrayList<Tile> getInventory() {
+        return inventory;
+    }
+
+    public HBox getInventoryMenu() {
+        return inventoryMenu;
+    }
+    // --- End getters ---
+
+    public void addInventory(Tile tile) {
+        inventory.add(tile);
+        setInventory(tile);
+    }
+
+    public void removeInventory(Tile tile) {
+        inventory.remove(tile);
+    }
+
+    public void initInventory() {
+        inventoryMenu.setPadding(new Insets(10));
+        inventoryMenu.setStyle("-fx-background-color: #dddddd;");
+        inventoryMenu.setPrefHeight(80);
+        inventoryMenu.setLayoutX(540);
+        inventoryMenu.setLayoutY(460);
+    }
+    public void notifyDropSuccess() {
+        dropSuccessful = true;
+    }
+
+    public void setInventory(Tile tile){
+        String name = tile.getName();
+        Button tileButton = new Button();
+        tileButton.setMinSize(80, 80);
+        tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+
+        // Drag détecté
+        tileButton.setOnDragDetected(event -> {
+            currentDraggedButton = tileButton;
+            currentDraggedTile = tile;
+            Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
+            ClipboardContent content = new ClipboardContent();
+            content.putString(name);
+            db.setContent(content);
+
+            // Créer une image du bouton pour le drag
+            SnapshotParameters params = new SnapshotParameters();
+            params.setFill(Color.TRANSPARENT);
+            WritableImage snapshot = tileButton.snapshot(params, null);
+            db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
+            indexButtonMenu = inventoryMenu.getChildren().indexOf(tileButton);
+            inventoryMenu.getChildren().remove(tileButton);
+            event.consume();
+        });
+
+        // Drag terminé - remettre la tuile si le drop a échoué
+        tileButton.setOnDragDone(event -> {
+            if (currentDraggedButton != null && !dropSuccessful) {
+                inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
+                removeInventory(currentDraggedTile);
+            }
+            currentDraggedButton = null;
+            dropSuccessful = false;
+            event.consume();
+        });
+        inventoryMenu.getChildren().add(tileButton);
+        main.refreshTileMenu();
+    }
+
+    public Village(Main main){
+        this.main = main;
+        initInventory();
+        addInventory(new Well());
+        addInventory(new TrainingGround());
+        addInventory(new Forest());
+    }
+}

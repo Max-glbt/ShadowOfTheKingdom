@@ -9,7 +9,7 @@ import javafx.scene.input.TransferMode;
 import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
-import com.exemple.Main;
+import com.exemple.GameMode.*;
 
 public class Grid {
     private final int rows;
@@ -49,7 +49,7 @@ public class Grid {
         return cells[row][col];
     }
 
-    public GridPane setGridPane(Main main){
+    public GridPane setGridPane(Village village){
         GridPane gridPane = new GridPane();
         gridPane.setHgap(12);
         gridPane.setVgap(25);
@@ -92,7 +92,7 @@ public class Grid {
                             }
                         }
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
-                        main.notifyDropSuccess();
+                        village.notifyDropSuccess();
                     }
                 });
 
