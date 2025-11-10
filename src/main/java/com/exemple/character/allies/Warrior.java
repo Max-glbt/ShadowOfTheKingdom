@@ -9,21 +9,21 @@ public class Warrior extends Ally{
 
     public Warrior(){
         super(
-                "Warrior",
-                150,
-                false,
-                0,
-                30,
-                18,
-                15,
-                8,
-                12,
+                "Warrior", // name
+                150, // health
+                false, // is training
+                0, // exp
+                30, // hp
+                18, // attack
+                15, // defense
+                8, // mana
+                12, // mana max
                 new Skills[]{new skillAttack(18), new skillSlash(), new skillSlashZone()},
-                1,
-                null, // placeholder for sprite image
+                1, // level
+                new Image("/assets/sprite-warrior-fight.png"), // placeholder for sprite image
                 null, // placeholder for shop sprite image
-                new int[]{20, 25, 30},
-                new int[]{30, 40, 50}
+                new int[]{20, 25, 30}, // weekly cost
+                new int[]{30, 40, 50} // training cost
         );
     }
 

@@ -6,11 +6,12 @@ public class skillShieldBash extends Skills{
 
     public skillShieldBash(){
         super(
-                6,
+                6, // mana
                 "Shield Bash",
-                "Bash enemies with shield, dealing damage to multiple targets.",
-                null, // placeholder for icon image
-                12
+                "Bash enemies with shield, dealing damage to multiple targets.", // description
+                null, // icon
+                12, // damage
+                2  // nbTarget - multicible (2 ennemis)
         );
     }
 

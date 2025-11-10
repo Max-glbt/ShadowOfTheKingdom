@@ -6,11 +6,12 @@ public class skillStunt extends Skills{
 
     public skillStunt(){
         super(
-                5,
-                "Stunt",
-                "Stunt one ennemy.",
-                null,
-                7
+                5, // Mana
+                "Stunt", // Name
+                "Stunt one ennemy.", // Description
+                null, // Icone
+                7, // Damage
+                1  // nbTarget - monocible
         );
     }
 

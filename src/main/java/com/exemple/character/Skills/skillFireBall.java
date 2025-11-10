@@ -6,11 +6,12 @@ public class skillFireBall extends Skills{
 
     public skillFireBall(){
         super(
-                8,
-                "Fire Ball",
-                "Throws a ball of fire that deals magical damage to a single enemy.",
-                null,
-                16
+                8, //mana
+                "Fire Ball", //name
+                "Throws a ball of fire that deals magical damage to a single enemy.", //description
+                null, //icone
+                16, //damage
+                1  // nbTarget - monocible
         );
     }
 

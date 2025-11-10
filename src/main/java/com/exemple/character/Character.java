@@ -1,5 +1,6 @@
 package com.exemple.character;
 import javafx.scene.image.Image;
+import java.util.List;
 
 public abstract class Character {
 
@@ -64,16 +65,25 @@ public abstract class Character {
         return skills;
     }
 
-    public void useSkill(Skills skill, Character target) {
+    public void useSkill(Skills skill, List<? extends Character> targets) {
         if (this.mana < skill.getManaNeed()) {
             System.out.println("Pas assez de mana pour utiliser " + skill.getName());
             return;
         }
+
         this.mana -= skill.getManaNeed();
-        skill.skillAction(target);
+
+        int nbTargetsToHit = Math.min(skill.getNbTarget(), targets.size());
+        for (int i = 0; i < nbTargetsToHit; i++) {
+            skill.skillAction(targets.get(i));
+        }
     }
 
     public int getLevel(){
         return level;
+    }
+
+    public Image getSprite(){
+        return sprite;
     }
 }

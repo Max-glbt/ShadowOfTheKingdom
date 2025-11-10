@@ -6,11 +6,12 @@ public class skillSlash extends Skills{
 
     public skillSlash(){
         super(
-                4,
-                "Slash",
-                "Slash one ennemy.",
-                null,
-                8
+                4, // mana
+                "Slash", // name
+                "Slash one ennemy.", // description
+                null, // icone
+                8, // damage
+                1  // nbTarget - monocible
         );
     }
 

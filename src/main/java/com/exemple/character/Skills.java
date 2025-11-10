@@ -1,19 +1,22 @@
 package com.exemple.character;
+import javafx.scene.image.Image;
 
 public abstract class Skills{
 
     protected int manaNeed;
     protected String name;
     protected String description;
-    protected String icone; // Changed from Image to String for now
+    protected Image icone;
     protected int damage;
+    protected int nbTarget;
 
-    public Skills(int manaNeed, String name, String description, String icone, int damage){
+    public Skills(int manaNeed, String name, String description, Image icone, int damage, int nbTarget){
         this.manaNeed = manaNeed;
         this.name = name;
         this.description = description;
         this.icone = icone;
         this.damage = damage;
+        this.nbTarget = nbTarget;
     }
 
     public int getManaNeed(){
@@ -32,9 +35,13 @@ public abstract class Skills{
         return damage;
     }
 
+    public int getNbTarget(){
+        return nbTarget;
+    }
+
     public abstract void skillAction(Character target);
 
-    public String getIcone(){
+    public Image getIcone(){
         return icone;
     }
 }

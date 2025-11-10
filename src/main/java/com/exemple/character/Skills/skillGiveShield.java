@@ -6,11 +6,12 @@ public class skillGiveShield extends Skills{
 
     public skillGiveShield(){
         super(
-                3,
-                "Give shield",
-                "Grants a shield to a single ally.",
-                null,
-                20
+                3, //mana
+                "Give shield", //name
+                "Grants a shield to a single ally.", //description
+                null, //icone
+                20, // 20% de shield donnée en plus à un allié
+                1  // nbTarget - monocible
         );
     }
 

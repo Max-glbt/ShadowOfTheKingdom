@@ -6,11 +6,12 @@ public class skillAttack extends Skills{
 
     public skillAttack(int damage){
         super(
-                0,  // Pas de coût en mana pour l'attaque de base
-                "Attack",
-                "Basic physical attack.",
-                null,
-                damage  // Les dégâts passés en paramètre
+                0,  //mana
+                "Attack", //name
+                "Basic physical attack.", //description
+                null, //image
+                damage,  // damage
+                1  // nbTarget - monocible
         );
     }
 

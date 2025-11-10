@@ -6,11 +6,12 @@ public class skillHealZone extends Skills{
 
     public skillHealZone(){
         super(
-                5,
-                "Give heal zone",
-                "Restores heal to a multiple allies.",
-                null,
-                4
+                5, // Mana
+                "Give heal zone", // Name
+                "Restores heal to a multiple allies.", // Description
+                null, // Icone
+                4, // Damage
+                3  // nbTarget - multicible (3 alliés)
         );
     }
 

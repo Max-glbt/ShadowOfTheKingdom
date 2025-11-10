@@ -6,11 +6,12 @@ public class skillSlashZone extends Skills{
 
     public skillSlashZone(){
         super(
-                8,
-                "Slash zone",
-                "Slash multiple (2-3) ennemies.",
-                null,
-                7
+                8, // mana
+                "Slash zone", // name
+                "Slash multiple (2-3) ennemies.", // description
+                null, // icone
+                7, // damage
+                3  // nbTarget - multicible (2-3 ennemis, on met 3)
         );
     }
 
