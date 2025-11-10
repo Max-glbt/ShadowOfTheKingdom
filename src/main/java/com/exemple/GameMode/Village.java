@@ -5,7 +5,9 @@ import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.control.ScrollPane;
 import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
 import javafx.scene.SnapshotParameters;
@@ -29,7 +31,8 @@ public class Village {
     // mettre les variables pour les alliés
     private int week;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
-    private HBox inventoryMenu = new HBox(10);
+    private ScrollPane inventoryScrollPane = new ScrollPane();
+    private FlowPane inventoryMenu = new FlowPane(10, 10);
     private Button currentDraggedButton;
     private Tile currentDraggedTile;
     private boolean dropSuccessful = false;
@@ -69,8 +72,8 @@ public class Village {
         return inventory;
     }
 
-    public HBox getInventoryMenu() {
-        return inventoryMenu;
+    public ScrollPane getInventoryMenu() {
+        return inventoryScrollPane;
     }
     // --- End getters ---
 
@@ -86,9 +89,13 @@ public class Village {
     public void initInventory() {
         inventoryMenu.setPadding(new Insets(10));
         inventoryMenu.setStyle("-fx-background-color: #dddddd;");
-        inventoryMenu.setPrefHeight(80);
-        inventoryMenu.setLayoutX(540);
-        inventoryMenu.setLayoutY(460);
+        inventoryMenu.setPrefWrapLength(400); // Largeur avant retour à la ligne
+        
+        inventoryScrollPane.setContent(inventoryMenu);
+        inventoryScrollPane.setPrefHeight(100);
+        inventoryScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        inventoryScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        inventoryScrollPane.setFitToWidth(true);
     }
     public void notifyDropSuccess() {
         dropSuccessful = true;

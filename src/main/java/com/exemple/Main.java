@@ -29,7 +29,7 @@ import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
-import javafx.scene.layout.HBox;
+import javafx.scene.control.ScrollPane;
 import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
 import javafx.scene.SnapshotParameters;
@@ -152,7 +152,7 @@ public class Main extends Application {
 
     public void refreshTileMenu() {
         if (village == null) return;
-        HBox tileMenu = village.getInventoryMenu();
+        ScrollPane tileMenu = village.getInventoryMenu();
         BorderPane root = (BorderPane) sceneGestion.getRoot();
         root.setBottom(tileMenu);
     }
