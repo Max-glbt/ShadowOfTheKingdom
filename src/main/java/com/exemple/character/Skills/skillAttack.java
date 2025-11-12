@@ -1,6 +1,7 @@
 package com.exemple.character.skills;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
+import javafx.scene.image.Image;
 
 public class skillAttack extends Skills{
 
@@ -9,7 +10,7 @@ public class skillAttack extends Skills{
                 0,  //mana
                 "Attack", //name
                 "Basic physical attack.", //description
-                null, //image
+                new Image("/assets/SkillAttack.png"), //image
                 damage,  // damage
                 1  // nbTarget - monocible
         );

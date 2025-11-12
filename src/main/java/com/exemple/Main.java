@@ -1,17 +1,26 @@
 package com.exemple;
 
 import javafx.application.Application;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.Group;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import javafx.scene.input.KeyCode;
+
+import com.exemple.GameMode.fightTime;
+import com.exemple.GameMode.UiFight.SpritesDisplay;
+import com.exemple.GameMode.UiFight.DisplayCurrentInfoAlly;
+import com.exemple.GameMode.UiFight.IndicatorTurnUpdate;
+import com.exemple.character.allies.*;
+import com.exemple.character.enemies.*;
+import com.exemple.character.skills.*;
+import com.exemple.character.Skills;
 
 public class Main extends Application {
 
@@ -19,6 +28,13 @@ public class Main extends Application {
     private Scene sceneGestion;
     private Scene sceneFight;
     private Stage primaryStage;
+    private Group combatRoot;
+    private fightTime combatLogic;
+
+    private SpritesDisplay spritesDisplay;
+    private DisplayCurrentInfoAlly displayInfoAlly;
+    private IndicatorTurnUpdate indicatorTurnUpdate;
+    private Rectangle turnIndicator;
 
     @Override
     public void start(Stage stage) {
@@ -31,7 +47,6 @@ public class Main extends Application {
         stage.setTitle("Shadow of the Kingdom");
         stage.setScene(sceneGestion);
         stage.show();
-        game.startProduction();
     }
 
     private Scene buildGestionScene() {
@@ -39,7 +54,6 @@ public class Main extends Application {
         background.setFitWidth(1920);
         background.setFitHeight(1080);
 
-        // Bouton pour aller au combat
         Button toCombatButton = new Button("Go to Combat (C)");
         toCombatButton.setOnAction(e -> switchToFight());
 
@@ -48,8 +62,6 @@ public class Main extends Application {
         root.setBottom(new StackPane(toCombatButton));
 
         Scene scene = new Scene(root, 1920, 1080);
-
-        // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.C) {
                 switchToFight();
@@ -60,30 +72,22 @@ public class Main extends Application {
     }
 
     private Scene buildCombatScene() {
-        ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
+        combatRoot = new Group();
+
+        ImageView background = new ImageView(new Image("/assets/scene2DFight.png"));
         background.setFitWidth(1920);
         background.setFitHeight(1080);
+        combatRoot.getChildren().add(background);
 
-        // Bouton pour retourner à la gestion
         Button toGestionButton = new Button("Back to Gestion (ESC)");
+        toGestionButton.setLayoutX(10);
+        toGestionButton.setLayoutY(10);
         toGestionButton.setOnAction(e -> switchToGestion());
+        combatRoot.getChildren().add(toGestionButton);
 
-        // Timeline pour mettre à jour le combat chaque frame
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(100), e -> {
-            game.updateCombat();
-        }));
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
-
-        BorderPane root = new BorderPane();
-        root.setCenter(new StackPane(background));
-        root.setBottom(new StackPane(toGestionButton));
-
-        Scene scene = new Scene(root, 1920, 1080);
-
-        // TOUCHES CLAVIER pour changer de scène
+        Scene scene = new Scene(combatRoot, 1920, 1080);
         scene.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {  // Appuie sur ESC pour revenir
+            if (event.getCode() == KeyCode.ESCAPE) {
                 switchToGestion();
             }
         });
@@ -91,22 +95,55 @@ public class Main extends Application {
         return scene;
     }
 
-    // Méthode pour passer à la scène de combat
-    private void switchToFight() {
-        primaryStage.setScene(sceneFight);
-        game.startCombat();
-        System.out.println("Switched to Combat scene");
+    private void initializeCombat() {
+        combatLogic = new fightTime();
+        combatLogic.setMainApp(this);
+
+        combatLogic.getPlayerTeam().add(new Paladin());
+        combatLogic.getPlayerTeam().add(new Warrior());
+        combatLogic.getPlayerTeam().add(new Healer());
+        combatLogic.getPlayerTeam().add(new Mage());
+
+        combatLogic.getEnnemiesList().add(new Ennemie1(30, 15, 5, 30, new Skills[]{new skillAttack(5), new skillFireBall(), new skillHeal()}, 1, new Image("/assets/sprite-heal-fight.png")));
+        combatLogic.getEnnemiesList().add(new Ennemie1(30, 15, 5, 30, new Skills[]{new skillAttack(5), new skillFireBall(), new skillHeal()}, 1, new Image("/assets/sprite-heal-fight.png")));
+        combatLogic.getEnnemiesList().add(new Ennemie1(30, 15, 5, 30, new Skills[]{new skillAttack(5), new skillFireBall(), new skillHeal()}, 1, new Image("/assets/sprite-heal-fight.png")));
+        combatLogic.getEnnemiesList().add(new Ennemie1(30, 15, 5, 30, new Skills[]{new skillAttack(5), new skillFireBall(), new skillHeal()}, 1, new Image("/assets/sprite-heal-fight.png")));
+
+        combatLogic.startFight();
+
+        spritesDisplay = new SpritesDisplay(combatLogic, combatRoot);
+        displayInfoAlly = new DisplayCurrentInfoAlly(combatRoot, combatLogic);
+
+        spritesDisplay.displaySprites();
+
+        turnIndicator = new Rectangle(160, 10);
+        turnIndicator.setFill(Color.RED);
+        combatRoot.getChildren().add(turnIndicator);
+
+        indicatorTurnUpdate = new IndicatorTurnUpdate(combatLogic, combatRoot, turnIndicator, displayInfoAlly);
+        indicatorTurnUpdate.updateTurnIndicator();
     }
 
-    // Méthode pour passer à la scène de gestion
+    public void updateCombat() {
+        combatLogic.nextTurn();
+        spritesDisplay.displaySprites();
+        indicatorTurnUpdate.updateTurnIndicator();
+
+        if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
+            combatLogic.autoPlayEnemyTurn();
+        }
+    }
+
+    private void switchToFight() {
+        initializeCombat();
+        primaryStage.setScene(sceneFight);
+    }
+
     private void switchToGestion() {
         primaryStage.setScene(sceneGestion);
-        game.endCombat();
-        System.out.println("Switched to Gestion scene");
     }
 
     public static void main(String[] args) {
         launch(args);
     }
 }
-

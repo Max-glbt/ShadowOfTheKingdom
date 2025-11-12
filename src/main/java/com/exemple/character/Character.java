@@ -67,7 +67,6 @@ public abstract class Character {
 
     public void useSkill(Skills skill, List<? extends Character> targets) {
         if (this.mana < skill.getManaNeed()) {
-            System.out.println("Pas assez de mana pour utiliser " + skill.getName());
             return;
         }
 
