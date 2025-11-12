@@ -15,7 +15,11 @@ public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int cellSize = 100;
+    private static final int CELL_SIZE = 140;  // Augmenté de 100 à 180
+    private static final int H_GAP = 46;       // Espacement horizontal
+    private static final int V_GAP = 46;       // Espacement vertical
+    private static final int LAYOUT_X = 130;   // Position X sur l'écran
+    private static final int LAYOUT_Y = 160;   // Position Y sur l'écran
 
     public Grid(int rows, int cols) {
         this.rows = rows;
@@ -51,15 +55,15 @@ public class Grid {
 
     public GridPane setGridPane(Village village){
         GridPane gridPane = new GridPane();
-        gridPane.setHgap(12);
-        gridPane.setVgap(25);
+        gridPane.setHgap(H_GAP);
+        gridPane.setVgap(V_GAP);
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
                 Button btn = new Button();
-                btn.setMinSize(cellSize, cellSize);
-                btn.setMaxSize(cellSize, cellSize);
+                btn.setMinSize(CELL_SIZE, CELL_SIZE);
+                btn.setMaxSize(CELL_SIZE, CELL_SIZE);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
 
                 // Drag over: indique qu'on peut déposer ici
@@ -110,8 +114,8 @@ public class Grid {
             }
         }
 
-        gridPane.setLayoutX(50);
-        gridPane.setLayoutY(100);
+        gridPane.setLayoutX(LAYOUT_X);
+        gridPane.setLayoutY(LAYOUT_Y);
 
         return gridPane;
     }
