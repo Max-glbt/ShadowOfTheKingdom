@@ -5,6 +5,7 @@ import java.util.List;
 import com.exemple.character.Ally;
 import com.exemple.character.Ennemies;
 import com.exemple.character.Skills;
+import com.exemple.character.Skills.*;
 import com.exemple.character.Character;
 import com.exemple.Main;
 import javafx.application.Platform;
@@ -147,20 +148,23 @@ public class fightTime {
         pause.setOnFinished(event -> {
             Character currentEnemy = getCurrentCharacterTurn();
 
-            if (!(currentEnemy instanceof Ennemies) || playerTeam.isEmpty()) {
             if (!(currentEnemy instanceof Ennemies)) {
                 return;
             }
 
             if (playerTeam.isEmpty()) {
+                return;
             }
 
             Skills[] skills = currentEnemy.getSkills();
             List<Skills> availableSkills = new ArrayList<>();
 
-
-                if (currentEnemy.getMana() >= skill.getManaNeed()) {
-                    availableSkills.add(skill);
+            // Parcourir tous les skills pour trouver ceux utilisables
+            if (skills != null) {
+                for (Skills skill : skills) {
+                    if (skill != null && currentEnemy.getMana() >= skill.getManaNeed()) {
+                        availableSkills.add(skill);
+                    }
                 }
             }
 
@@ -173,15 +177,15 @@ public class fightTime {
 
             List<Character> targets = new ArrayList<>();
             Ally targetAlly = playerTeam.get(0);
-
-            targets.add(playerTeam.get(0));
             targets.add(targetAlly);
+
             executeAction(currentEnemy, chosenSkill, targets);
         });
         pause.play();
     }
 
     /** Lance le combat et initialise tout **/
+    public void startFight() {
         currentTurn = 0;
         combatState = CombatState.IN_PROGRESS;
         setFightOrder();
