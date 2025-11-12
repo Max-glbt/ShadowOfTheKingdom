@@ -190,7 +190,7 @@ public class Village {
         initInventory();
         initRessourceBar();
         addInventory(new Well());
-        addInventory(new TrainingGround());
+        addInventory(new Mine());
         addInventory(new Forest());
     }
 

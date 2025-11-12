@@ -62,6 +62,7 @@ public class Grid {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
                 Button btn = new Button();
+                cell.setButtonAttributed(btn);
                 btn.setMinSize(CELL_SIZE, CELL_SIZE);
                 btn.setMaxSize(CELL_SIZE, CELL_SIZE);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
@@ -94,6 +95,7 @@ public class Grid {
                                 if (tile instanceof ProductiveTile) {
                                     ((ProductiveTile) tile).startProduction();
                                     ((ProductiveTile) tile).setVillage(village);
+                                    ((ProductiveTile) tile).setCellAttributed(cell);
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();

@@ -13,6 +13,9 @@ public class Mine extends ProductiveTile{
     @Override
     public void getRessources() {
         village.setStone(production);
+        village.setFood(- cost.get(1));
+        village.setWood(- cost.get(2));
+        diminishDurability(100);
         System.out.println("Stone : " + village.getStone());
     }
 }

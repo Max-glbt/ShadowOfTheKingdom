@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 import com.exemple.GameMode.Village;
+import com.exemple.grid.Cell;
 
 public class ProductiveTile extends Tile {
     protected int production;
@@ -16,6 +17,7 @@ public class ProductiveTile extends Tile {
     protected long lastProductionTime = 0;
     protected long pauseTime = 0;
     protected Village village;
+    protected Cell cellAttributed;
 
     public ProductiveTile(int production, ArrayList<Integer> cost, int price, int durability, String name) {
         this.production = production;
@@ -90,10 +92,24 @@ public class ProductiveTile extends Tile {
             productionTimer = null;
             isProducing = false;
         }
-        // code to delete tile when the durability == 0
+        cellAttributed.removeTile();
+        System.out.println("Tile deleted");
+    }
+
+    public void diminishDurability(int durabilityLoose) {
+        durability-= durabilityLoose;
+        if (durability <= 0) {
+            deleteTile();
+        }
     }
 
     public void setVillage(Village village) {
         this.village = village;
     }
+
+    public void setCellAttributed(Cell cell) {
+        this.cellAttributed = cell;
+    }
+
+
 }

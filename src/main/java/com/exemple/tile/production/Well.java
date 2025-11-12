@@ -14,6 +14,7 @@ public class Well extends ProductiveTile{
     @Override
     public void getRessources() {
         village.setWater(production);
+        diminishDurability(40);
         System.out.println("Water : " + village.getWater());
     }
 }
