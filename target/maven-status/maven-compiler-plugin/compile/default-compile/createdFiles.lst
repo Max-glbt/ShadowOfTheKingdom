@@ -4,6 +4,7 @@ com\exemple\tile\production\TrainingGround.class
 com\exemple\tile\production\Forest.class
 com\exemple\Main.class
 com\exemple\Game.class
+com\exemple\tile\ProductiveTile$1.class
 com\exemple\grid\Grid.class
 com\exemple\tile\PermanentTiles.class
 com\exemple\tile\Tile.class

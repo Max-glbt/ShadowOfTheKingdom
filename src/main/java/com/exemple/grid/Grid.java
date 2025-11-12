@@ -87,6 +87,9 @@ public class Grid {
                                 Class<?> tileClass = Class.forName("com.exemple.tile.production." + tileName);
                                 Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                                 cell.setTile(tile);
+                                if (tile instanceof ProductiveTile) {
+                                    ((ProductiveTile) tile).startProduction();
+                                }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();
                             }
@@ -111,5 +114,27 @@ public class Grid {
         gridPane.setLayoutY(100);
 
         return gridPane;
+    }
+
+    public void stopAllProduction() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                Cell cell = getCell(r, c);
+                if (cell.isOccupied() && cell.getTile() instanceof ProductiveTile) {
+                    ((ProductiveTile) cell.getTile()).stopProduction();
+                }
+            }
+        }
+    }
+
+    public void startAllProduction() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                Cell cell = getCell(r, c);
+                if (cell.isOccupied() && cell.getTile() instanceof ProductiveTile) {
+                    ((ProductiveTile) cell.getTile()).startProduction();
+                }
+            }
+        }
     }
 }

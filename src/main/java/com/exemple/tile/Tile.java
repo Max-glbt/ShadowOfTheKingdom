@@ -19,4 +19,8 @@ public class Tile {
     public String getImagePath() {
         return imagePath;
     }
+
+    public void getRessources(){
+        // code to getRessources when the action is done is done
+    }
 }

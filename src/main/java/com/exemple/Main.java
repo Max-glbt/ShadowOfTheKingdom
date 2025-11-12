@@ -133,6 +133,7 @@ public class Main extends Application {
         primaryStage.setScene(sceneFight);
         game.startCombat();
         System.out.println("Switched to Combat scene");
+        grid.stopAllProduction();
     }
 
     // Méthode pour passer à la scène de gestion
@@ -141,6 +142,7 @@ public class Main extends Application {
         game.endCombat();
         System.out.println("Switched to Gestion scene");
         village.addInventory(new Well());
+        grid.startAllProduction();
     }
 
     private String toRgbString(Color color) {

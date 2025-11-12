@@ -77,6 +77,29 @@ public class Village {
     }
     // --- End getters ---
 
+
+    // --- Setters ---
+    public void setWater(int water) {
+        this.water += water;
+    }
+
+    public void setFood(int food) {
+        this.food += food;
+    }
+
+    public void setWood(int wood) {
+        this.wood += wood;
+    }
+
+    public void setStone(int stone) {
+        this.stone += stone;
+    }
+
+    public void setGold(int gold) {
+        this.gold += gold;
+    }
+    // --- End Setters ---
+
     public void addInventory(Tile tile) {
         inventory.add(tile);
         setInventory(tile);
