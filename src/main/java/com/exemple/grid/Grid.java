@@ -93,6 +93,7 @@ public class Grid {
                                 cell.setTile(tile);
                                 if (tile instanceof ProductiveTile) {
                                     ((ProductiveTile) tile).startProduction();
+                                    ((ProductiveTile) tile).setVillage(village);
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();

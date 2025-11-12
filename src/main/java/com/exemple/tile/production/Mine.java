@@ -9,4 +9,10 @@ public class Mine extends ProductiveTile{
         super(100, new ArrayList<>(Arrays.asList(0,50,25,0)), 50, 300, "Mine");
         imagePath = "/assets/tiles/productiveTiles/mine.png";
     }
+
+    @Override
+    public void getRessources() {
+        village.setStone(production);
+        System.out.println("Stone : " + village.getStone());
+    }
 }

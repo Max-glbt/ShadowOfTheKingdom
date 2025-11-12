@@ -52,8 +52,8 @@ import com.exemple.GameMode.*;
 
 public class Main extends Application {
     // Constantes pour les dimensions de la fenêtre
-    private static final int WIDTH = 1920;
-    private static final int HEIGHT = 1080;
+    private static final int WIDTH = 1080;
+    private static final int HEIGHT = 720;
 
     private Village village;
 
@@ -336,4 +336,5 @@ public class Main extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
 }

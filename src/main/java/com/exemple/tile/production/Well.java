@@ -4,9 +4,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 
+
 public class Well extends ProductiveTile{
     public Well(){
         super(40, new ArrayList<>(Arrays.asList(0,0,0,0)), 10, 400, "Well");
         imagePath = "/assets/tiles/productiveTiles/well.png";
+    }
+
+    @Override
+    public void getRessources() {
+        village.setWater(production);
+        System.out.println("Water : " + village.getWater());
     }
 }

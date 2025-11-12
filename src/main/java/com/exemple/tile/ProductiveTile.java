@@ -3,17 +3,19 @@ package com.exemple.tile;
 import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
+import com.exemple.GameMode.Village;
 
 public class ProductiveTile extends Tile {
     protected int production;
     protected ArrayList<Integer> cost = new ArrayList<Integer>();
     protected int price;
     protected int durability;
-    private Timer productionTimer;
-    private boolean isProducing = false;
-    private boolean isPaused = false;
-    private long lastProductionTime = 0;
-    private long pauseTime = 0;
+    protected Timer productionTimer;
+    protected boolean isProducing = false;
+    protected boolean isPaused = false;
+    protected long lastProductionTime = 0;
+    protected long pauseTime = 0;
+    protected Village village;
 
     public ProductiveTile(int production, ArrayList<Integer> cost, int price, int durability, String name) {
         this.production = production;
@@ -89,5 +91,9 @@ public class ProductiveTile extends Tile {
             isProducing = false;
         }
         // code to delete tile when the durability == 0
+    }
+
+    public void setVillage(Village village) {
+        this.village = village;
     }
 }

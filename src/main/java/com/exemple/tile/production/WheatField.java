@@ -9,4 +9,10 @@ public class WheatField extends ProductiveTile{
         super(50, new ArrayList<>(Arrays.asList(15,0,0,0)), 20, 500, "WheatField");
         imagePath = "/assets/tiles/productiveTiles/wheatField.png";
     }
+
+    @Override
+    public void getRessources() {
+        village.setFood(production);
+        System.out.println("Food : " + village.getFood());
+    }
 }

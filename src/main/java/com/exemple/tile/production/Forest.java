@@ -9,4 +9,10 @@ public class Forest extends ProductiveTile{
         super(50, new ArrayList<>(Arrays.asList(15,0,0,0)), 20, 500, "Forest");
         imagePath = "/assets/tiles/productiveTiles/forest.png";
     }
+
+    @Override
+    public void getRessources() {
+        village.setWood(production);
+        System.out.println("Wood : " + village.getWood());
+    }
 }
