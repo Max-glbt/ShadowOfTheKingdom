@@ -109,7 +109,6 @@ public class Main extends Application {
 
         BorderPane root = new BorderPane();
         root.setCenter(new StackPane(background));
-        root.setBottom(new StackPane(toCombatButton));
 
         // Créer un overlay de pause (invisible au départ)
         StackPane pauseOverlay = createPauseOverlay();
@@ -160,19 +159,12 @@ public class Main extends Application {
         pauseOverlay.setVisible(false);
 
         StackPane mainContainer = new StackPane();
-        combatRoot.getChildren().addAll(root, pauseOverlay)
+        mainContainer.getChildren().addAll(combatRoot, pauseOverlay);
 
-        Scene scene = new Scene(combatRoot, 1920, 1080);
+        Scene scene = new Scene(mainContainer, 1920, 1080);
         scene.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.G) {
-                switchToGestion();
-            } else if (event.getCode() == KeyCode.ESCAPE) {
+            if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
-                if (pauseOverlay.isVisible()) {
-                    timeline.pause();
-                } else {
-                    timeline.play();
-                }
             }
         });
 
@@ -281,4 +273,3 @@ public class Main extends Application {
         launch(args);
     }
 }
-
