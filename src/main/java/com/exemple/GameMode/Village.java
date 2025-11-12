@@ -7,12 +7,17 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.Image;
 import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.control.Button;
+import javafx.application.Platform;
 
 import java.util.ArrayList;
 
@@ -22,11 +27,11 @@ import com.exemple.tile.production.*;
 import com.exemple.Main;
 
 public class Village {
-    private int water;
-    private int food;
-    private int wood;
-    private int stone;
-    private int gold;
+    private int water = 0;
+    private int food = 0;
+    private int wood = 0;
+    private int stone = 0;
+    private int gold = 0;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     // mettre les variables pour les alliés
     private int week;
@@ -38,6 +43,14 @@ public class Village {
     private boolean dropSuccessful = false;
     private int indexButtonMenu;
     private Main main;
+
+    // Variable to display ressources
+    private VBox ressourceBar = new VBox(10);
+    private Label waterLabel = new Label("0");
+    private Label foodLabel = new Label("0");
+    private Label woodLabel = new Label("0");
+    private Label stoneLabel = new Label("0");
+    private Label goldLabel = new Label("0");
 
     // --- Getters ---
     public int getWater() {
@@ -75,28 +88,37 @@ public class Village {
     public ScrollPane getInventoryMenu() {
         return inventoryScrollPane;
     }
+
+    public VBox getRessourceBar() {
+        return ressourceBar;
+    }
     // --- End getters ---
 
 
     // --- Setters ---
     public void setWater(int water) {
         this.water += water;
+        Platform.runLater(() -> waterLabel.setText(String.valueOf(this.water)));
     }
 
     public void setFood(int food) {
         this.food += food;
+        Platform.runLater(() -> foodLabel.setText(String.valueOf(this.food)));
     }
 
     public void setWood(int wood) {
         this.wood += wood;
+        Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
     }
 
     public void setStone(int stone) {
         this.stone += stone;
+        Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
     }
 
     public void setGold(int gold) {
         this.gold += gold;
+        Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
     }
     // --- End Setters ---
 
@@ -166,8 +188,77 @@ public class Village {
     public Village(Main main){
         this.main = main;
         initInventory();
+        initRessourceBar();
         addInventory(new Well());
         addInventory(new TrainingGround());
         addInventory(new Forest());
+    }
+
+    public void initRessourceBar(){
+        ressourceBar.setPadding(new Insets(10));
+        ressourceBar.setStyle("-fx-background-color: #dddddd;");
+        ressourceBar.setPrefHeight(50);
+        
+        HBox statsContainer = new HBox(50);
+        statsContainer.setMaxWidth(Double.MAX_VALUE);
+
+        waterLabel.setStyle("-fx-font-size: 18px;");
+        foodLabel.setStyle("-fx-font-size: 18px;");
+        woodLabel.setStyle("-fx-font-size: 18px;");
+        stoneLabel.setStyle("-fx-font-size: 18px;");
+        goldLabel.setStyle("-fx-font-size: 18px;");
+        
+        // Water
+        HBox waterBox = new HBox(50);
+        waterBox.setMaxWidth(Double.MAX_VALUE);
+        waterBox.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox.setHgrow(waterBox, javafx.scene.layout.Priority.ALWAYS);
+        ImageView waterIcon = new ImageView(new Image("/assets/ressources/water_drop.png"));
+        waterIcon.setFitWidth(50);
+        waterIcon.setFitHeight(50);
+        waterBox.getChildren().addAll(waterIcon, waterLabel);
+        
+        // Food
+        HBox foodBox = new HBox(50);
+        foodBox.setMaxWidth(Double.MAX_VALUE);
+        foodBox.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox.setHgrow(foodBox, javafx.scene.layout.Priority.ALWAYS);
+        ImageView foodIcon = new ImageView(new Image("/assets/ressources/wheat.png"));
+        foodIcon.setFitWidth(50);
+        foodIcon.setFitHeight(50);
+        foodBox.getChildren().addAll(foodIcon, foodLabel);
+        
+        // Wood
+        HBox woodBox = new HBox(50);
+        woodBox.setMaxWidth(Double.MAX_VALUE);
+        woodBox.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox.setHgrow(woodBox, javafx.scene.layout.Priority.ALWAYS);
+        ImageView woodIcon = new ImageView(new Image("/assets/ressources/wood_log.png"));
+        woodIcon.setFitWidth(50);
+        woodIcon.setFitHeight(50);
+        woodBox.getChildren().addAll(woodIcon, woodLabel);
+        
+        // Stone
+        HBox stoneBox = new HBox(50);
+        stoneBox.setMaxWidth(Double.MAX_VALUE);
+        stoneBox.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox.setHgrow(stoneBox, javafx.scene.layout.Priority.ALWAYS);
+        ImageView stoneIcon = new ImageView(new Image("/assets/ressources/stone.png"));
+        stoneIcon.setFitWidth(50);
+        stoneIcon.setFitHeight(50);
+        stoneBox.getChildren().addAll(stoneIcon, stoneLabel);
+        
+        // Gold
+        HBox goldBox = new HBox(50);
+        goldBox.setMaxWidth(Double.MAX_VALUE);
+        goldBox.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox.setHgrow(goldBox, javafx.scene.layout.Priority.ALWAYS);
+        ImageView goldIcon = new ImageView(new Image("/assets/ressources/gold.png"));
+        goldIcon.setFitWidth(50);
+        goldIcon.setFitHeight(50);
+        goldBox.getChildren().addAll(goldIcon, goldLabel);
+        
+        statsContainer.getChildren().addAll(waterBox, foodBox, woodBox, stoneBox, goldBox);
+        ressourceBar.getChildren().add(statsContainer);
     }
 }

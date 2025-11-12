@@ -71,6 +71,7 @@ public class Main extends Application {
     private DisplayCurrentInfoAlly displayInfoAlly;
     private IndicatorTurnUpdate indicatorTurnUpdate;
     private Rectangle turnIndicator;
+    private BorderPane gestionRoot;
 
     @Override
     public void start(Stage stage) {
@@ -137,9 +138,10 @@ public class Main extends Application {
         Pane centerPane = new Pane();
         centerPane.getChildren().addAll(background, gridPane);
 
-        BorderPane root = new BorderPane();
-        root.setCenter(centerPane);
-        root.setBottom(village.getInventoryMenu());
+        gestionRoot = new BorderPane();
+        gestionRoot.setCenter(centerPane);
+        gestionRoot.setBottom(village.getInventoryMenu());
+        gestionRoot.setTop(village.getRessourceBar());
 
         // Créer un overlay de pause (invisible au départ)
         StackPane pauseOverlay = createPauseOverlay();
@@ -147,7 +149,7 @@ public class Main extends Application {
 
         // Ajouter l'overlay au root
         StackPane mainContainer = new StackPane();
-        mainContainer.getChildren().addAll(root, pauseOverlay);
+        mainContainer.getChildren().addAll(gestionRoot, pauseOverlay);
 
         Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
 
@@ -326,12 +328,12 @@ public class Main extends Application {
     }
 
     public void refreshTileMenu() {
-        if (village == null)
-            return;
-        ScrollPane tileMenu = village.getInventoryMenu();
-        BorderPane root = (BorderPane) sceneGestion.getRoot();
-        root.setBottom(tileMenu);
+        if (gestionRoot != null) {
+            gestionRoot.setBottom(village.getInventoryMenu());
+        }
     }
+
+
 
     public static void main(String[] args) {
         launch(args);
