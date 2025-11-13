@@ -68,14 +68,11 @@ public class Tavern extends PermanentTiles {
 
     @Override
     public StackPane MenuTile(double widthFinal, double height) {
-        // Container principal qui prend tout l'écran avec fond semi-transparent
         StackPane overlay = new StackPane();
 
-        // Fond semi-transparent pour assombrir le jeu derrière
-        Rectangle darkBackground = new Rectangle(2000, 2000); // Grande taille pour couvrir tout l'écran
-        darkBackground.setFill(Color.rgb(0, 0, 0, 0.7)); // Noir à 70% d'opacité
+        Rectangle darkBackground = new Rectangle(2000, 2000);
+        darkBackground.setFill(Color.rgb(0, 0, 0, 0.7));
 
-        // Chargement de l'image de fond du menu
         Image image = new Image(getClass().getResource("/assets/TavernBackground.png").toExternalForm());
 
         Rectangle menuBackground = new Rectangle(500, 450);
@@ -130,7 +127,6 @@ public class Tavern extends PermanentTiles {
             overlay.setManaged(false);
         });
 
-        // HBox pour le bouton fermer et l'or
         HBox bottomRow = new HBox(20);
         bottomRow.setAlignment(Pos.CENTER);
         bottomRow.getChildren().addAll(closeButton, goldLabel);
@@ -139,13 +135,11 @@ public class Tavern extends PermanentTiles {
         contenu.setAlignment(Pos.CENTER);
         contenu.getChildren().addAll(titre, boutonsContainer, rerollButton, bottomRow);
 
-        // StackPane pour le menu lui-même
         StackPane menuContainer = new StackPane();
         menuContainer.getChildren().addAll(menuBackground, contenu);
 
-        // Ajouter tout à l'overlay
         overlay.getChildren().addAll(darkBackground, menuContainer);
-        overlay.setAlignment(Pos.CENTER); // Centre le menu au milieu de l'écran
+        overlay.setAlignment(Pos.CENTER);
 
         return overlay;
     }
@@ -194,7 +188,7 @@ public class Tavern extends PermanentTiles {
             if (village != null) {
                 village.addAlly(personnage);
                 personnagesActuels.remove(personnage);
-                afficherPersonnages(); // Rafraîchir l'affichage
+                afficherPersonnages();
                 System.out.println(personnage.getClass().getSimpleName() + " ajouté au village !");
             }
         });
