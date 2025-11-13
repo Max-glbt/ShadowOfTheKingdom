@@ -4,6 +4,7 @@ com\exemple\character\skills\skillGiveMana.class
 com\exemple\tile\production\TrainingGround.class
 com\exemple\character\enemies\Ennemie2.class
 com\exemple\tile\production\Forest.class
+com\exemple\grid\ProgressBarUpdater.class
 com\exemple\Game.class
 com\exemple\GameMode\fightTime.class
 com\exemple\tile\ProductiveTile$1.class

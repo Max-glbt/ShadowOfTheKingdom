@@ -16,6 +16,8 @@ public class ProductiveTile extends Tile {
     protected boolean isPaused = false;
     protected long lastProductionTime = 0;
     protected long pauseTime = 0;
+    protected long productionStartTime = 0;
+    protected static final long productionCycle = 6000;
     protected Village village;
     protected Cell cellAttributed;
 
@@ -27,7 +29,7 @@ public class ProductiveTile extends Tile {
         this.name = name;
     }
 
-    //getters
+    //--- Getters ---
     public int getProduction() {
         return production;
     }
@@ -40,8 +42,14 @@ public class ProductiveTile extends Tile {
     public int getDurability() {
         return durability;
     }
+    public boolean getIsProducing() {
+        return isProducing;
+    }
+    public boolean getIsPaused() {
+        return isPaused;
+    }
+    //--- Fin Getters ---
 
-    //methode
     @Override
     public void getRessources(){
         System.out.println("Ressources recup");
@@ -55,19 +63,23 @@ public class ProductiveTile extends Tile {
             isProducing = true;
             isPaused = false;
             
-            long delay = 60000; // Délai initial de 60 secondes
+            long delay = productionCycle;
             if (pauseTime > 0) {
                 long elapsed = pauseTime - lastProductionTime;
-                delay = Math.max(0, 60000 - elapsed);
+                delay = Math.max(0, productionCycle - elapsed);
             }
+            
+            productionStartTime = System.currentTimeMillis() - (productionCycle - delay);
+            
             productionTimer = new Timer();
             productionTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
                     lastProductionTime = System.currentTimeMillis();
+                    productionStartTime = System.currentTimeMillis();
                     getRessources();
                 }
-            }, delay, 60000);
+            }, delay, productionCycle);
         }
     }
 
@@ -82,10 +94,6 @@ public class ProductiveTile extends Tile {
         }
     }
 
-    public void refreshProduction() {
-        // code to refresh production
-    }
-
     public void deleteTile() {
         if (productionTimer != null) {
             productionTimer.cancel();
@@ -93,7 +101,6 @@ public class ProductiveTile extends Tile {
             isProducing = false;
         }
         cellAttributed.removeTile();
-        System.out.println("Tile deleted");
     }
 
     public void diminishDurability(int durabilityLoose) {
@@ -111,5 +118,15 @@ public class ProductiveTile extends Tile {
         this.cellAttributed = cell;
     }
 
+    public double getProductionProgress() {
+        if (!isProducing || isPaused) {
+            return 0.0;
+        }
+        
+        long currentTime = System.currentTimeMillis();
+        long elapsed = currentTime - productionStartTime;
+        double progress = (double) elapsed / productionCycle;
 
+        return Math.min(progress, 1.0);
+    }
 }

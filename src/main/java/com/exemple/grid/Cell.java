@@ -1,6 +1,7 @@
 package com.exemple.grid;
 
 import javafx.scene.control.Button;
+import javafx.application.Platform;
 import com.exemple.tile.*;
 
 public class Cell {
@@ -21,6 +22,9 @@ public class Cell {
 
     public void setTile(Tile tile) {
         this.tile = tile;
+        if (tile instanceof ProductiveTile) {
+            ProgressBarUpdater.getInstance().addCell(this);
+        }
     }
 
     public void setButtonAttributed(Button buttonAttributed) {
@@ -32,8 +36,31 @@ public class Cell {
     }
 
     public void removeTile() {
+        if (tile instanceof ProductiveTile) {
+            ProgressBarUpdater.getInstance().removeCell(this);
+        }
         this.tile = null;
         buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
         System.out.println("Tile removed from cell at row " + row + ", column " + col);
+    }
+
+    public void updateProgressBar() {
+        if (tile instanceof ProductiveTile) {
+            ProductiveTile productiveTile = (ProductiveTile) tile;
+            double progress = productiveTile.getProductionProgress();
+            if (productiveTile.getIsProducing() && !productiveTile.getIsPaused()) {
+                Platform.runLater(() -> {
+                    String currentStyle = buttonAttributed.getStyle();
+                    String baseStyle = currentStyle.replaceAll("-fx-border-width: [^;]*;", "");
+                    buttonAttributed.setStyle(baseStyle + "-fx-border-width: " + (20 * progress) + "px; -fx-border-color: #4CAF50;");
+                });
+            } else {
+                Platform.runLater(() -> {
+                    String currentStyle = buttonAttributed.getStyle();
+                    String baseStyle = currentStyle.replaceAll("-fx-border-width: [^;]*;", "").replaceAll("-fx-border-color: [^;]*;", "");
+                    buttonAttributed.setStyle(baseStyle + "-fx-border-width: " + (20 * progress) + "px; -fx-border-color: red;");
+                });
+            }
+        }
     }
 }
