@@ -3,6 +3,8 @@ package com.exemple;
 import com.exemple.menu.PauseMenu;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
@@ -52,8 +54,8 @@ import com.exemple.GameMode.*;
 
 public class Main extends Application {
     // Constantes pour les dimensions de la fenêtre
-    private static final int WIDTH = 1080;
-    private static final int HEIGHT = 720;
+    private static final int WIDTH = 1920;
+    private static final int HEIGHT = 1080;
 
     private Village village;
 
@@ -83,7 +85,19 @@ public class Main extends Application {
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
 
+        // Détecter la taille de l'écran
+        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+        double screenWidth = screenBounds.getWidth();
+        double screenHeight = screenBounds.getHeight();
+        
+        // Utiliser 90% de la taille de l'écran
+        double windowWidth = Math.min(WIDTH, screenWidth * 0.9);
+        double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
+
         stage.setTitle("Shadow of the Kingdom");
+        stage.setWidth(windowWidth);
+        stage.setHeight(windowHeight);
+        stage.setResizable(true);
         stage.setScene(sceneMainMenu);
         stage.show();
     }
@@ -113,7 +127,7 @@ public class Main extends Application {
         root.getChildren().addAll(background, buttonContainer);
 
         // Create scene before using it
-        Scene scene = new Scene(root, WIDTH, HEIGHT);
+        Scene scene = new Scene(root);
 
         menu.implementKeyListener(scene, this::switchToGestion);
 
@@ -126,17 +140,17 @@ public class Main extends Application {
 
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
-        background.setFitWidth(WIDTH);
-        background.setFitHeight(HEIGHT);
         background.setPreserveRatio(false);
+        background.setSmooth(true);
+        background.setMouseTransparent(true);
 
         // Mise en place de la gride au démarrage
         grid = new Grid(4, 4);
         GridPane gridPane = grid.setGridPane(village);
 
-        // Créer un Pane pour le contenu principal (background + grid)
+        // Créer un Pane pour la grid au centre
         Pane centerPane = new Pane();
-        centerPane.getChildren().addAll(background, gridPane);
+        centerPane.getChildren().add(gridPane);
 
         gestionRoot = new BorderPane();
         gestionRoot.setCenter(centerPane);
@@ -147,11 +161,15 @@ public class Main extends Application {
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
 
-        // Ajouter l'overlay au root
+        // Mettre le background derrière tout
         StackPane mainContainer = new StackPane();
-        mainContainer.getChildren().addAll(gestionRoot, pauseOverlay);
+        mainContainer.getChildren().addAll(background, gestionRoot, pauseOverlay);
 
-        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
+        Scene scene = new Scene(mainContainer);
+
+        // Binding dynamique pour le background
+        background.fitWidthProperty().bind(scene.widthProperty());
+        background.fitHeightProperty().bind(scene.heightProperty());
 
         // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
@@ -180,8 +198,8 @@ public class Main extends Application {
         combatRoot = new Group();
 
         ImageView background = new ImageView(new Image("/assets/scene2DFight.png"));
-        background.setFitWidth(WIDTH);
-        background.setFitHeight(HEIGHT);
+        background.setPreserveRatio(false);
+        background.setSmooth(true);
         combatRoot.getChildren().add(background);
 
         Button toGestionButton = new Button("Back to Gestion (ESC)");
@@ -196,7 +214,12 @@ public class Main extends Application {
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(combatRoot, pauseOverlay);
 
-        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
+        Scene scene = new Scene(mainContainer);
+        
+        // Binding dynamique pour le background
+        background.fitWidthProperty().bind(scene.widthProperty());
+        background.fitHeightProperty().bind(scene.heightProperty());
+        
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());

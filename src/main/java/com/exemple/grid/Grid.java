@@ -15,11 +15,11 @@ public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int CELL_SIZE = 140;  // Augmenté de 100 à 180
-    private static final int H_GAP = 46;       // Espacement horizontal
-    private static final int V_GAP = 46;       // Espacement vertical
-    private static final int LAYOUT_X = 130;   // Position X sur l'écran
-    private static final int LAYOUT_Y = 160;   // Position Y sur l'écran
+    private static final int CELL_SIZE = 120;
+    private static final int H_GAP = 33;
+    private static final int V_GAP = 21;
+    private static final int LAYOUT_X = 94;
+    private static final int LAYOUT_Y = 33;
 
     public Grid(int rows, int cols) {
         this.rows = rows;

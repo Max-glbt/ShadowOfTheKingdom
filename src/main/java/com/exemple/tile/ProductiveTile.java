@@ -71,7 +71,7 @@ public class ProductiveTile extends Tile {
             isPaused = false;
             
             long delay = productionCycle;
-            if (pauseTime > 0) {
+            if (pauseTime > 0 && lastProductionTime > 0) {
                 long elapsed = pauseTime - lastProductionTime;
                 delay = Math.max(0, productionCycle - elapsed);
             }
