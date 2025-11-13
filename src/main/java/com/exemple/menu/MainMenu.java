@@ -4,6 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+import javafx.application.Platform;
 
 public class MainMenu {
     private Stage primaryStage;
@@ -18,7 +19,7 @@ public class MainMenu {
         startButton.setOnAction(e -> switchToGestion.run());
 
         Button quitButton = new Button("Quitter");
-        quitButton.setOnAction(e -> primaryStage.close());
+        quitButton.setOnAction(e -> Platform.exit());
 
         // Styliser les boutons
         startButton.setStyle("-fx-font-size: 15px; -fx-padding: 10 30;");

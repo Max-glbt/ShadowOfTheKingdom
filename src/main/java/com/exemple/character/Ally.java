@@ -43,9 +43,7 @@ public class Ally extends Character{
         return price;
     }
 
-    public void move(){
-
-    }
+    public void move(){}
 
     public boolean getIsTraining(){
         return isTraining;
@@ -70,5 +68,6 @@ public class Ally extends Character{
     public int[] getTrainingCost(){
         return trainingCost;
     }
+
 
 }

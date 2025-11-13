@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import javafx.application.Platform;
+
 
 public class PauseMenu {
 
@@ -30,7 +32,7 @@ public class PauseMenu {
 
         // Bouton Quitter - ferme l'application
         Button quitButton = new Button("Quitter");
-        quitButton.setOnAction(e -> primaryStage.close());
+        quitButton.setOnAction(e -> Platform.exit());
 
         // Styliser les boutons
         resumeButton.setStyle("-fx-font-size: 16px; -fx-padding: 10 20;");

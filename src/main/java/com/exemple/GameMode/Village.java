@@ -20,19 +20,22 @@ import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.Main;
+import com.exemple.character.Ally;
 
 public class Village {
     private int water;
     private int food;
     private int wood;
     private int stone;
-    private int gold;
+    private int gold = 100;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     // mettre les variables pour les alliés
     private int week;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private ScrollPane inventoryScrollPane = new ScrollPane();
     private FlowPane inventoryMenu = new FlowPane(10, 10);
+    // Liste des alliés recrutés
+    private ArrayList<Ally> allies = new ArrayList<>();
     private Button currentDraggedButton;
     private Tile currentDraggedTile;
     private boolean dropSuccessful = false;
@@ -103,6 +106,16 @@ public class Village {
     public void addInventory(Tile tile) {
         inventory.add(tile);
         setInventory(tile);
+    }
+
+    // Ajouter un allié recruté depuis une taverne
+    public void addAlly(Ally ally) {
+        allies.add(ally);
+        System.out.println("Allié recruté : " + ally.getClass().getSimpleName());
+    }
+
+    public ArrayList<Ally> getAllies() {
+        return allies;
     }
 
     public void removeInventory(Tile tile) {

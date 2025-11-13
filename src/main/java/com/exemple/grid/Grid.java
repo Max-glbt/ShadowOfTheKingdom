@@ -10,23 +10,25 @@ import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.GameMode.*;
+import com.exemple.Main;
 
 public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int CELL_SIZE = 140;  // Augmenté de 100 à 180
-    private static final int H_GAP = 46;       // Espacement horizontal
-    private static final int V_GAP = 46;       // Espacement vertical
-    private static final int LAYOUT_X = 130;   // Position X sur l'écran
-    private static final int LAYOUT_Y = 160;   // Position Y sur l'écran
+    private static final int CELL_SIZE = 140;
+    private static final int H_GAP = 46;
+    private static final int V_GAP = 46;
+    private static final int LAYOUT_X = 130;
+    private static final int LAYOUT_Y = 160;
+
+    private Main mainApp; // Référence vers Main
 
     public Grid(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.cells = new Cell[rows][cols];
 
-        // Initialiser chaque cellule
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 cells[r][c] = new Cell(r, c);
@@ -34,9 +36,14 @@ public class Grid {
         }
     }
 
+    // AJOUT : setter pour Main
+    public void setMainApp(Main mainApp) {
+        this.mainApp = mainApp;
+    }
+
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
-            return false; // impossible de placer ici
+            return false;
         }
         cells[row][col].setTile(tile);
         return true;
@@ -53,7 +60,7 @@ public class Grid {
         return cells[row][col];
     }
 
-    public GridPane setGridPane(Village village){
+    public GridPane setGridPane(Village village) {
         GridPane gridPane = new GridPane();
         gridPane.setHgap(H_GAP);
         gridPane.setVgap(V_GAP);
@@ -66,7 +73,7 @@ public class Grid {
                 btn.setMaxSize(CELL_SIZE, CELL_SIZE);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
 
-                // Drag over: indique qu'on peut déposer ici
+                // Drag over
                 btn.setOnDragOver((DragEvent event) -> {
                     if (event.getGestureSource() != btn && event.getDragboard().hasString()) {
                         event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
@@ -82,15 +89,34 @@ public class Grid {
                     }
                     if (db.hasString()) {
                         String tileName = db.getString();
+                        Tile tile = null;
+
                         try {
+                            // Essayer permanent d'abord
                             Class<?> tileClass = Class.forName("com.exemple.tile.permanent." + tileName);
-                            Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                            tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                             cell.setTile(tile);
+
+                            if (tile instanceof PermanentTiles) {
+                                PermanentTiles permTile = (PermanentTiles) tile;
+
+                                if (permTile instanceof Tavern) {
+                                    ((Tavern) permTile).setVillage(village);
+                                }
+                                btn.setOnMouseClicked(e -> {
+                                    if (mainApp != null) {
+                                        mainApp.afficherMenuTile(permTile);
+                                    }
+                                });
+                            }
+
                         } catch (Exception ex1) {
                             try {
+                                // Sinon essayer production
                                 Class<?> tileClass = Class.forName("com.exemple.tile.production." + tileName);
-                                Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                                tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                                 cell.setTile(tile);
+
                                 if (tile instanceof ProductiveTile) {
                                     ((ProductiveTile) tile).startProduction();
                                 }
@@ -98,18 +124,21 @@ public class Grid {
                                 ex2.printStackTrace();
                             }
                         }
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
-                        village.notifyDropSuccess();
+
+                        if (tile != null) {
+                            btn.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position: 50% 50%; -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-border-color: black; -fx-border-width: 1;");
+                            village.notifyDropSuccess();
+                        }
                     }
                 });
 
-                // Click = retirer la tuile
                 btn.setOnAction(e -> {
-                    if (cell.isOccupied()) {
+                    if (cell.isOccupied() && !(cell.getTile() instanceof PermanentTiles)) {
                         cell.setTile(null);
                         btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black;");
                     }
                 });
+
                 gridPane.add(btn, c, r);
             }
         }
