@@ -192,6 +192,18 @@ public class Village {
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
+        addInventory(new Forest());
     }
 
     public void initRessourceBar(){

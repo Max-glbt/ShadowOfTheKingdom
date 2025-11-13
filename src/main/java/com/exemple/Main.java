@@ -163,8 +163,10 @@ public class Main extends Application {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
                     game.pauseGame();
+                    grid.stopAllProduction();
                 } else {
                     game.resumeGame();
+                    grid.startAllProduction();
                 }
             }
         });
@@ -198,6 +200,7 @@ public class Main extends Application {
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
+                System.out.println("pauseOverlay.isVisible() = " + pauseOverlay.isVisible());
             }
         });
 
@@ -227,7 +230,7 @@ public class Main extends Application {
         StackPane pauseContainer = new StackPane();
 
         // Initiation des 3 boutons
-        PauseMenu pauseMenu = new PauseMenu(primaryStage);
+        PauseMenu pauseMenu = new PauseMenu(primaryStage, grid);
         Button[] buttons = pauseMenu.implementButtons(pauseContainer, this::switchToStartMenu);
         Button resumeButton = buttons[0];
         Button returnHomeMenu = buttons[1];
@@ -301,6 +304,7 @@ public class Main extends Application {
     // Méthode pour passer à la scène de combat
     private void switchToFight() {
         initializeCombat();
+        grid.stopAllProduction();
         primaryStage.setScene(sceneFight);
     }
 

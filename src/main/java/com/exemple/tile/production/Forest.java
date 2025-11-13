@@ -12,9 +12,11 @@ public class Forest extends ProductiveTile{
 
     @Override
     public void getRessources() {
+        super.getRessources();
         village.setWood(production);
         village.setWater(- cost.get(0));
         diminishDurability(50);
+        cellAttributed.changeTextButton();
         System.out.println("Wood : " + village.getWood());
     }
 }

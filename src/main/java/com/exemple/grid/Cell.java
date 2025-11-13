@@ -35,12 +35,21 @@ public class Cell {
         return tile;
     }
 
+    public void changeTextButton() {
+        if (tile instanceof ProductiveTile){
+            Platform.runLater(() -> {
+            buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+            });
+        }
+    }
+
     public void removeTile() {
         if (tile instanceof ProductiveTile) {
             ProgressBarUpdater.getInstance().removeCell(this);
         }
         this.tile = null;
         buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
+        buttonAttributed.setText("");
         System.out.println("Tile removed from cell at row " + row + ", column " + col);
     }
 

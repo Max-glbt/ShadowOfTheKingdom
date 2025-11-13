@@ -96,22 +96,23 @@ public class Grid {
                                     ((ProductiveTile) tile).startProduction();
                                     ((ProductiveTile) tile).setVillage(village);
                                     ((ProductiveTile) tile).setCellAttributed(cell);
+                                    btn.setWrapText(true);
+                                    btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();
                             }
                         }
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;";
+                        if (cell.getTile() instanceof ProductiveTile) {
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 20px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                        }
+                        btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
                     }
                 });
-
-                // Click = retirer la tuile
                 btn.setOnAction(e -> {
-                    if (cell.isOccupied()) {
-                        cell.setTile(null);
-                        btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black;");
-                    }
+                    //mettre les actions quand les tuiles sont clické
                 });
                 gridPane.add(btn, c, r);
             }
@@ -124,11 +125,16 @@ public class Grid {
     }
 
     public void stopAllProduction() {
+        System.out.println("stopAllProduction appelée");
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
-                if (cell.isOccupied() && cell.getTile() instanceof ProductiveTile) {
-                    ((ProductiveTile) cell.getTile()).stopProduction();
+                if (cell.isOccupied()) {
+                    System.out.println("Cellule occupée trouvée: " + cell.getTile().getClass().getSimpleName());
+                    if (cell.getTile() instanceof ProductiveTile) {
+                        System.out.println("Arrêt de production pour: " + cell.getTile().getClass().getSimpleName());
+                        ((ProductiveTile) cell.getTile()).forceStopProduction();
+                    }
                 }
             }
         }

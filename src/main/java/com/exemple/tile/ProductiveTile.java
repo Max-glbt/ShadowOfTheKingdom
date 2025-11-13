@@ -12,11 +12,13 @@ public class ProductiveTile extends Tile {
     protected int price;
     protected int durability;
     protected Timer productionTimer;
+    protected Timer resourceCheckTimer;
     protected boolean isProducing = false;
     protected boolean isPaused = false;
     protected long lastProductionTime = 0;
     protected long pauseTime = 0;
     protected long productionStartTime = 0;
+    protected double lastProgress;
     protected static final long productionCycle = 6000;
     protected Village village;
     protected Cell cellAttributed;
@@ -52,13 +54,18 @@ public class ProductiveTile extends Tile {
 
     @Override
     public void getRessources(){
-        System.out.println("Ressources recup");
+        if (!hasEnoughResources()) {
+            return;
+        }
     }
 
     public void startProduction() {
         if (!isProducing || isPaused) {
             if (productionTimer != null) {
                 productionTimer.cancel();
+            }
+            if (resourceCheckTimer != null) {
+                resourceCheckTimer.cancel();
             }
             isProducing = true;
             isPaused = false;
@@ -81,6 +88,17 @@ public class ProductiveTile extends Tile {
                 }
             }, delay, productionCycle);
         }
+        resourceCheckTimer = new Timer();
+        resourceCheckTimer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                if (!hasEnoughResources()) {
+                    stopProduction();
+                } else if (isPaused && hasEnoughResources()) {
+                    startProduction();
+                }
+            }
+        }, 10, 10);
     }
 
     public void stopProduction() {
@@ -94,12 +112,31 @@ public class ProductiveTile extends Tile {
         }
     }
 
+    public void forceStopProduction() {
+        if (productionTimer != null) {
+            productionTimer.cancel();
+            productionTimer = null;
+        }
+        if (resourceCheckTimer != null) {
+            resourceCheckTimer.cancel();
+            resourceCheckTimer = null;
+        }
+        isPaused = true;
+        pauseTime = System.currentTimeMillis();
+
+        System.out.println("Production stopped for " + name);
+    }
+
     public void deleteTile() {
         if (productionTimer != null) {
             productionTimer.cancel();
             productionTimer = null;
-            isProducing = false;
         }
+        if (resourceCheckTimer != null) {
+            resourceCheckTimer.cancel();
+            resourceCheckTimer = null;
+        }
+        isProducing = false;
         cellAttributed.removeTile();
     }
 
@@ -120,13 +157,22 @@ public class ProductiveTile extends Tile {
 
     public double getProductionProgress() {
         if (!isProducing || isPaused) {
-            return 0.0;
+            return lastProgress;
         }
-        
+
         long currentTime = System.currentTimeMillis();
         long elapsed = currentTime - productionStartTime;
         double progress = (double) elapsed / productionCycle;
+        lastProgress = progress;
 
         return Math.min(progress, 1.0);
+    }
+    
+    private boolean hasEnoughResources() {
+        if (village == null) return true;
+        if (village.getWater() < cost.get(0) || village.getFood() < cost.get(1) || village.getWood() < cost.get(2)) {
+            return false;
+        }
+        return true;
     }
 }

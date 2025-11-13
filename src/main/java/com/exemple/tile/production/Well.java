@@ -13,8 +13,10 @@ public class Well extends ProductiveTile{
 
     @Override
     public void getRessources() {
+        super.getRessources();
         village.setWater(production);
         diminishDurability(40);
+        cellAttributed.changeTextButton();
         System.out.println("Water : " + village.getWater());
     }
 }

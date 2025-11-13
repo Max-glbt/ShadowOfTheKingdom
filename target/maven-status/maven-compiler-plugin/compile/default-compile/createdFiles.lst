@@ -45,4 +45,5 @@ com\exemple\GameMode\Village.class
 com\exemple\character\skills\skillShieldBash.class
 com\exemple\character\allies\Mage.class
 com\exemple\GameMode\fightTime$CombatState.class
+com\exemple\tile\ProductiveTile$2.class
 com\exemple\character\skills\skillHealZone.class

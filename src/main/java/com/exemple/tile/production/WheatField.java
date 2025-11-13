@@ -12,9 +12,11 @@ public class WheatField extends ProductiveTile{
 
     @Override
     public void getRessources() {
+        super.getRessources();
         village.setFood(production);
         village.setWater(- cost.get(0));
         diminishDurability(50);
+        cellAttributed.changeTextButton();
         System.out.println("Food : " + village.getFood());
     }
 }

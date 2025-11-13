@@ -6,12 +6,17 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+import com.exemple.grid.Grid;
+import com.exemple.Main;
+
 public class PauseMenu {
 
     private Stage primaryStage;
+    private Grid grid;
 
-    public PauseMenu(Stage primaryStage) {
+    public PauseMenu(Stage primaryStage, Grid grid) {
         this.primaryStage = primaryStage;
+        this.grid = grid;
     }
 
     public Button[] implementButtons(StackPane pauseContainer, Runnable switchToStartMenu) {
@@ -19,13 +24,15 @@ public class PauseMenu {
         Button resumeButton = new Button("Reprendre");
         resumeButton.setOnAction(e -> {
             pauseContainer.setVisible(false);
+            grid.startAllProduction();
         });
 
         // Bouton retour Menu principal
         Button returnHomeMenu = new Button("Menu Principal");
         returnHomeMenu.setOnAction(e -> {
             pauseContainer.setVisible(false);  // Cacher l'overlay
-            switchToStartMenu.run();  // Retourner au menu principal
+            switchToStartMenu.run();
+            // Retourner au menu principal
         });
 
         // Bouton Quitter - ferme l'application
