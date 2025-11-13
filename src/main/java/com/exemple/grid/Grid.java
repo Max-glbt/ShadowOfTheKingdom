@@ -125,14 +125,11 @@ public class Grid {
     }
 
     public void stopAllProduction() {
-        System.out.println("stopAllProduction appelée");
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
                 if (cell.isOccupied()) {
-                    System.out.println("Cellule occupée trouvée: " + cell.getTile().getClass().getSimpleName());
                     if (cell.getTile() instanceof ProductiveTile) {
-                        System.out.println("Arrêt de production pour: " + cell.getTile().getClass().getSimpleName());
                         ((ProductiveTile) cell.getTile()).forceStopProduction();
                     }
                 }
