@@ -14,8 +14,6 @@ public class Mine extends ProductiveTile{
     public void getRessources() {
         super.getRessources();
         village.setStone(production);
-        village.setFood(- cost.get(1));
-        village.setWood(- cost.get(2));
         diminishDurability(100);
         cellAttributed.changeTextButton();
         System.out.println("Stone : " + village.getStone());

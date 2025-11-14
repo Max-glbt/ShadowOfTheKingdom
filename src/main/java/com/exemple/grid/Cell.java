@@ -67,7 +67,11 @@ public class Cell {
                 Platform.runLater(() -> {
                     String currentStyle = buttonAttributed.getStyle();
                     String baseStyle = currentStyle.replaceAll("-fx-border-width: [^;]*;", "").replaceAll("-fx-border-color: [^;]*;", "");
-                    buttonAttributed.setStyle(baseStyle + "-fx-border-width: " + (20 * progress) + "px; -fx-border-color: red;");
+                    if (20*progress < 2){
+                        buttonAttributed.setStyle(baseStyle + "-fx-border-width: 2px; -fx-border-color: red;");
+                    } else {
+                        buttonAttributed.setStyle(baseStyle + "-fx-border-width: " + (20 * progress) + "px; -fx-border-color: red;");
+                    }
                 });
             }
         }

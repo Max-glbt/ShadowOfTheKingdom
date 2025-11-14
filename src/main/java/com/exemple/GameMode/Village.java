@@ -25,6 +25,7 @@ import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.Main;
+import com.exemple.grid.Grid;
 
 public class Village {
     private int water = 0;
@@ -185,7 +186,7 @@ public class Village {
         main.refreshTileMenu();
     }
 
-    public Village(Main main){
+    public Village(Main main, Grid grid){
         this.main = main;
         initInventory();
         initRessourceBar();
@@ -272,5 +273,16 @@ public class Village {
         
         statsContainer.getChildren().addAll(waterBox, foodBox, woodBox, stoneBox, goldBox);
         ressourceBar.getChildren().add(statsContainer);
+    }
+
+    public void consumeRessources(ArrayList<Integer> ressources){
+        setWater(-ressources.get(0));
+        setFood(-ressources.get(1));
+        setWood(-ressources.get(2));
+        setStone(-ressources.get(3));
+    }
+
+    public void startWeek(){
+
     }
 }

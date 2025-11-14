@@ -54,8 +54,12 @@ public class ProductiveTile extends Tile {
 
     @Override
     public void getRessources(){
-        if (!hasEnoughResources()) {
-            return;
+        synchronized (village) {
+            if (!hasEnoughResources()) {
+                return;
+            }
+            village.consumeRessources(cost);
+            lastProgress = 0.0;
         }
     }
 
@@ -170,9 +174,10 @@ public class ProductiveTile extends Tile {
     
     private boolean hasEnoughResources() {
         if (village == null) return true;
-        if (village.getWater() < cost.get(0) || village.getFood() < cost.get(1) || village.getWood() < cost.get(2)) {
-            return false;
+        synchronized (village) {
+            return village.getWater() >= cost.get(0) && 
+                   village.getFood() >= cost.get(1) && 
+                   village.getWood() >= cost.get(2);
         }
-        return true;
     }
 }
