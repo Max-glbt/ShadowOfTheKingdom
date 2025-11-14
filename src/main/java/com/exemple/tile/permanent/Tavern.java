@@ -28,6 +28,7 @@ public class Tavern extends PermanentTiles {
     private HBox boutonsContainer;
     private Village village;
     private Random random;
+    private Label goldLabel;
 
     public Tavern() {
         super();
@@ -86,10 +87,11 @@ public class Tavern extends PermanentTiles {
 
         boutonsContainer = new HBox(20);
         boutonsContainer.setAlignment(Pos.CENTER);
-        afficherPersonnages();
 
-        Label goldLabel = new Label("Or : " + (village != null ? village.getGold() : 0));
+        goldLabel = new Label("Or : " + (village != null ? village.getGold() : 0));
         goldLabel.setStyle("-fx-text-fill: yellow; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        afficherPersonnages();
 
         Button rerollButton = new Button("Reroll (10 gold)");
         rerollButton.setStyle("-fx-background-color: #878A37; -fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 10;");
@@ -112,7 +114,6 @@ public class Tavern extends PermanentTiles {
             }
         });
 
-        // Bouton pour fermer le menu
         Button closeButton = new Button("✕");
         closeButton.setStyle(
                 "-fx-background-color: #8B0000;" +
@@ -171,25 +172,48 @@ public class Tavern extends PermanentTiles {
         Label stats = new Label("HP: " + personnage.getHp() + " | ATK: " + personnage.getAttack());
         stats.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
 
-        buttonContent.getChildren().addAll(imageView, nom, stats);
+        int prix = personnage.getPrice();
+        Label priceLabel = new Label(prix + " gold");
+        priceLabel.setStyle("-fx-text-fill: yellow; -fx-font-size: 12px; -fx-font-weight: bold;");
+
+        buttonContent.getChildren().addAll(imageView, nom, stats, priceLabel);
 
         Button button = new Button();
         button.setGraphic(buttonContent);
-        button.setStyle(
-                "-fx-background-color: rgba(255,255,255,0.3);" +
-                        "-fx-background-radius: 15;" +
-                        "-fx-padding: 15;" +
-                        "-fx-border-color: white;" +
-                        "-fx-border-width: 2;" +
-                        "-fx-border-radius: 15;"
-        );
+
+        boolean canAfford = village != null && village.getGold() >= prix;
+
+        if (canAfford) {
+            button.setStyle(
+                    "-fx-background-color: rgba(255,255,255,0.3);" +
+                            "-fx-background-radius: 15;" +
+                            "-fx-padding: 15;" +
+                            "-fx-border-color: white;" +
+                            "-fx-border-width: 2;" +
+                            "-fx-border-radius: 15;"
+            );
+        } else {
+            button.setStyle(
+                    "-fx-background-color: rgba(100,100,100,0.3);" +
+                            "-fx-background-radius: 15;" +
+                            "-fx-padding: 15;" +
+                            "-fx-border-color: #555555;" +
+                            "-fx-border-width: 2;" +
+                            "-fx-border-radius: 15;" +
+                            "-fx-opacity: 0.6;"
+            );
+        }
 
         button.setOnAction(e -> {
-            if (village != null) {
+            if (village != null && village.getGold() >= prix) {
+                village.setGold(-prix);
+                goldLabel.setText("Or : " + village.getGold());
                 village.addAlly(personnage);
                 personnagesActuels.remove(personnage);
                 afficherPersonnages();
-                System.out.println(personnage.getClass().getSimpleName() + " ajouté au village !");
+                System.out.println(personnage.getClass().getSimpleName() + " ajouté au village pour " + prix + " gold!");
+            } else {
+                System.out.println("Pas assez d'or pour acheter " + personnage.getClass().getSimpleName());
             }
         });
 

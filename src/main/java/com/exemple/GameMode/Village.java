@@ -27,7 +27,7 @@ public class Village {
     private int food;
     private int wood;
     private int stone;
-    private int gold = 100;
+    private int gold = 999;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     // mettre les variables pour les alliés
     private int week;
