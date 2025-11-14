@@ -325,7 +325,7 @@ public class Main extends Application {
     }
 
     // Méthode pour passer à la scène de combat
-    private void switchToFight() {
+    public void switchToFight() {
         initializeCombat();
         grid.stopAllProduction();
         primaryStage.setScene(sceneFight);

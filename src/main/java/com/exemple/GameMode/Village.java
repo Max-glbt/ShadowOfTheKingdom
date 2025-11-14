@@ -18,14 +18,16 @@ import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.control.Button;
 import javafx.application.Platform;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.Main;
-import com.exemple.grid.Grid;
 
 public class Village {
     private int water = 0;
@@ -45,7 +47,12 @@ public class Village {
     private int indexButtonMenu;
     private Main main;
 
-    // Variable to display ressources
+    // Variables to manage week system
+    private Timer weekTimer;
+    private boolean isLateToPay = false;
+    private int numberLateToPay = 0;
+
+    // Variables to display ressources
     private VBox ressourceBar = new VBox(10);
     private Label waterLabel = new Label("0");
     private Label foodLabel = new Label("0");
@@ -121,6 +128,13 @@ public class Village {
         this.gold += gold;
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
     }
+
+    public void setTaxes(){
+        taxes.set(0, taxes.get(0) + 50);
+        taxes.set(1, taxes.get(1) + 75);
+        taxes.set(2, taxes.get(2) + 75);
+        taxes.set(3, taxes.get(3) + 50);
+    }
     // --- End Setters ---
 
     public void addInventory(Tile tile) {
@@ -186,10 +200,12 @@ public class Village {
         main.refreshTileMenu();
     }
 
-    public Village(Main main, Grid grid){
+    public Village(Main main){
         this.main = main;
         initInventory();
         initRessourceBar();
+        startWeek();
+        taxes.addAll(Arrays.asList(100,150,150,0));
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new Forest());
@@ -283,6 +299,55 @@ public class Village {
     }
 
     public void startWeek(){
+        weekTimer = new Timer();
+        weekTimer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                endWeek();
+                System.out.println("Week ended");
+            }
+        }, 100000, 100000);
+    }
 
+    public void endWeek(){
+        if (weekTimer != null) {
+            weekTimer.cancel();
+            weekTimer = null;
+        }
+        week ++;
+        payTaxes();
+        Platform.runLater(() -> main.switchToFight());
+    }
+
+    public void payTaxes(){
+        if (water - taxes.get(0) < 0){
+            water = 0;
+            isLateToPay = true;
+        } else {
+            setWater(-taxes.get(0));
+        }
+        if (food - taxes.get(1) < 0){
+            food = 0;
+            isLateToPay = true;
+        } else {
+            setFood(-taxes.get(1));
+        }
+        if (wood - taxes.get(2) < 0){
+            wood = 0;
+            isLateToPay = true;
+        } else {
+            setWood(-taxes.get(2));
+        }
+        if (stone - taxes.get(3) < 0){
+            stone = 0;
+            isLateToPay = true;
+        } else {
+            setStone(-taxes.get(3));
+        }
+        if (isLateToPay){
+            numberLateToPay ++;
+            isLateToPay = false;
+        }
+        System.out.println("Water : " + water + "\n Food : " + food + "\n Wood : " + wood + "\n Stone : " + stone + "\n Number late to pay" + numberLateToPay);
     }
 }

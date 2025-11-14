@@ -47,3 +47,4 @@ com\exemple\character\allies\Mage.class
 com\exemple\GameMode\fightTime$CombatState.class
 com\exemple\tile\ProductiveTile$2.class
 com\exemple\character\skills\skillHealZone.class
+com\exemple\GameMode\Village$1.class
