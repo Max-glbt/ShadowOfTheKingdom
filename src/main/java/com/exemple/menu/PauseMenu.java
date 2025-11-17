@@ -7,16 +7,18 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import com.exemple.grid.Grid;
-import com.exemple.Main;
+import com.exemple.GameMode.Village;
 
 public class PauseMenu {
 
     private Stage primaryStage;
     private Grid grid;
+    private Village village;
 
-    public PauseMenu(Stage primaryStage, Grid grid) {
+    public PauseMenu(Stage primaryStage, Grid grid, Village village) {
         this.primaryStage = primaryStage;
         this.grid = grid;
+        this.village = village;
     }
 
     public Button[] implementButtons(StackPane pauseContainer, Runnable switchToStartMenu) {
@@ -25,6 +27,7 @@ public class PauseMenu {
         resumeButton.setOnAction(e -> {
             pauseContainer.setVisible(false);
             grid.startAllProduction();
+            village.startWeek();
         });
 
         // Bouton retour Menu principal

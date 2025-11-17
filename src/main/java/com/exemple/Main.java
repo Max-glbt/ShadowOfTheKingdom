@@ -182,9 +182,11 @@ public class Main extends Application {
                 if (pauseOverlay.isVisible()) {
                     game.pauseGame();
                     grid.stopAllProduction();
+                    village.pauseWeekTimer();
                 } else {
                     game.resumeGame();
                     grid.startAllProduction();
+                    village.startWeek();
                 }
             }
         });
@@ -253,7 +255,7 @@ public class Main extends Application {
         StackPane pauseContainer = new StackPane();
 
         // Initiation des 3 boutons
-        PauseMenu pauseMenu = new PauseMenu(primaryStage, grid);
+        PauseMenu pauseMenu = new PauseMenu(primaryStage, grid, village);
         Button[] buttons = pauseMenu.implementButtons(pauseContainer, this::switchToStartMenu);
         Button resumeButton = buttons[0];
         Button returnHomeMenu = buttons[1];
@@ -337,6 +339,7 @@ public class Main extends Application {
         System.out.println("Switched to Gestion scene");
         village.addInventory(new Well());
         grid.startAllProduction();
+        village.startWeek();
     }
 
     // Méthode pour passer à la scène du menu principal

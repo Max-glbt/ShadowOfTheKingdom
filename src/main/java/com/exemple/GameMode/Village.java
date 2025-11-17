@@ -49,6 +49,12 @@ public class Village {
 
     // Variables to manage week system
     private Timer weekTimer;
+    protected boolean isTimePassing = false;
+    protected boolean isPaused = false;
+    protected long lastTimePassingTime = 0;
+    protected long pauseTime = 0;
+    protected long weekStartTime = 0;
+    protected static final long weekCycle = 10000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
@@ -204,7 +210,6 @@ public class Village {
         this.main = main;
         initInventory();
         initRessourceBar();
-        startWeek();
         taxes.addAll(Arrays.asList(100,150,150,0));
         addInventory(new Well());
         addInventory(new Mine());
@@ -299,14 +304,30 @@ public class Village {
     }
 
     public void startWeek(){
-        weekTimer = new Timer();
-        weekTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                endWeek();
-                System.out.println("Week ended");
+        if (!isTimePassing || isPaused) {
+            if (weekTimer != null) {
+                weekTimer.cancel();
             }
-        }, 100000, 100000);
+            isTimePassing = true;
+            isPaused = false;
+
+            long delay = weekCycle;
+            if (pauseTime > 0 && lastTimePassingTime > 0) {
+                long elapsed = pauseTime - lastTimePassingTime;
+                delay = Math.max(0, weekCycle - elapsed);
+            }
+
+            weekStartTime = System.currentTimeMillis() - (weekCycle - delay);
+            System.out.println("Week started");
+            weekTimer = new Timer();
+            weekTimer.scheduleAtFixedRate(new TimerTask() {
+                @Override
+                public void run() {
+                    endWeek();
+                    System.out.println("Week ended");
+                }
+            }, delay, weekCycle);
+        }
     }
 
     public void endWeek(){
@@ -314,9 +335,21 @@ public class Village {
             weekTimer.cancel();
             weekTimer = null;
         }
+        isTimePassing = false;
         week ++;
         payTaxes();
         Platform.runLater(() -> main.switchToFight());
+    }
+
+    public void pauseWeekTimer() {
+        if (isTimePassing && !isPaused) {
+            isPaused = true;
+            pauseTime = System.currentTimeMillis();
+            if (weekTimer != null) {
+                weekTimer.cancel();
+                weekTimer = null;
+            }
+        }
     }
 
     public void payTaxes(){
