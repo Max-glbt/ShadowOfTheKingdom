@@ -12,12 +12,17 @@ import javafx.scene.image.ImageView;
 import com.exemple.character.Ally;
 import com.exemple.character.Skills;
 import com.exemple.GameMode.fightTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DisplayCurrentInfoAlly {
 
     private Group combatRoot;
     private Group uiPanel;
     private fightTime combatLogic;
+    private Ally currentAlly;
+    private Skills pendingSwapSkill;
+    private boolean isWaitingForSwapTarget = false;
 
     public DisplayCurrentInfoAlly(Group combatRoot, fightTime combatLogic) {
         this.combatRoot = combatRoot;
@@ -58,6 +63,13 @@ public class DisplayCurrentInfoAlly {
         manaText.setFill(Color.WHITE);
         uiPanel.getChildren().add(manaText);
 
+        Text DefenseText = new Text("Defense: " + ally.getDefense());
+        DefenseText.setX(650);
+        DefenseText.setY(995);
+        DefenseText.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        DefenseText.setFill(Color.WHITE);
+        uiPanel.getChildren().add(DefenseText);
+
         Skills[] skills = ally.getSkills();
         int startX = 779;
         int skillY = 882;
@@ -68,50 +80,28 @@ public class DisplayCurrentInfoAlly {
             Skills skill = skills[i];
             double skillX = startX + (i * spacing);
 
-            if (i == 0 && skill.getName().equals("Attack")) {
-                Circle skillCircle = new Circle(skillX + skillSize/2, skillY + skillSize/2, skillSize/2);
-                skillCircle.setFill(Color.rgb(60, 60, 60));
-                skillCircle.setOnMouseClicked(e -> {
-                    if (!combatLogic.getEnnemiesList().isEmpty()) {
+            if (skill.getIcone() != null) {
+                ImageView icon = new ImageView(skill.getIcone());
+                icon.setFitWidth(skillSize);
+                icon.setFitHeight(skillSize);
+                icon.setLayoutX(skillX);
+                icon.setLayoutY(skillY);
+                icon.setPreserveRatio(false);
+
+                Circle clip = new Circle(skillSize / 2.0, skillSize / 2.0, skillSize / 2.0);
+                icon.setClip(clip);
+
+                icon.setOnMouseClicked(e -> {
+                    if (skill.getName().equals("Swap")) {
+                        currentAlly = ally;
+                        pendingSwapSkill = skill;
+                        isWaitingForSwapTarget = true;
+                    } else if (!combatLogic.getEnnemiesList().isEmpty()) {
                         combatLogic.executeAction(ally, skill, combatLogic.getEnnemiesList());
                     }
                 });
-                uiPanel.getChildren().add(skillCircle);
 
-                if (skill.getIcone() != null) {
-                    ImageView icon = new ImageView(skill.getIcone());
-                    icon.setFitWidth(99);
-                    icon.setFitHeight(99);
-                    icon.setX(skillX);
-                    icon.setY(skillY);
-
-                    uiPanel.getChildren().add(icon);
-                }
-
-            } else {
-                Rectangle skillRect = new Rectangle(skillSize, skillSize);
-                skillRect.setX(skillX);
-                skillRect.setY(skillY);
-                skillRect.setFill(Color.rgb(60, 60, 60));
-                skillRect.setOnMouseClicked(e -> {
-                    if (!combatLogic.getEnnemiesList().isEmpty()) {
-                        combatLogic.executeAction(ally, skill, combatLogic.getEnnemiesList());
-                    }
-                });
-                uiPanel.getChildren().add(skillRect);
-
-                if (skill.getIcone() != null) {
-                    ImageView icon = new ImageView(skill.getIcone());
-                    icon.setFitWidth(99);
-                    icon.setFitHeight(99);
-                    icon.setX(skillX);
-                    icon.setY(skillY);
-
-                    Circle clip = new Circle(49.5, 49.5, 49.5);
-                    icon.setClip(clip);
-
-                    uiPanel.getChildren().add(icon);
-                }
+                uiPanel.getChildren().add(icon);
             }
 
             Text manaCost = new Text(String.valueOf(skill.getManaNeed()));
@@ -134,5 +124,28 @@ public class DisplayCurrentInfoAlly {
 
     public Group getSkillPanel() {
         return uiPanel;
+    }
+
+    public void onAllyClicked(Ally clickedAlly) {
+        if (isWaitingForSwapTarget && currentAlly != null && pendingSwapSkill != null) {
+            if (clickedAlly != currentAlly) {
+                List<com.exemple.character.Character> target = new ArrayList<>();
+                target.add(clickedAlly);
+
+                combatLogic.executeAction(currentAlly, pendingSwapSkill, target);
+
+                System.out.println("Swap exécuté entre " + currentAlly.getName() + " et " + clickedAlly.getName());
+            } else {
+                System.out.println("Vous ne pouvez pas swap avec vous-même !");
+            }
+
+            isWaitingForSwapTarget = false;
+            currentAlly = null;
+            pendingSwapSkill = null;
+        }
+    }
+
+    public boolean isWaitingForSwapTarget() {
+        return isWaitingForSwapTarget;
     }
 }

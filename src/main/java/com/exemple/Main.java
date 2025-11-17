@@ -1,76 +1,46 @@
 package com.exemple;
 
-import com.exemple.menu.PauseMenu;
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.control.Button;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
-import javafx.geometry.Pos;
-import javafx.geometry.Insets;
-import javafx.scene.Group;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.paint.Color;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
-import javafx.scene.input.KeyCode;
-import com.exemple.menu.MainMenu;
-import javafx.scene.paint.ImagePattern;
-
-import com.exemple.GameMode.fightTime;
-import com.exemple.GameMode.UiFight.SpritesDisplay;
-import com.exemple.GameMode.UiFight.DisplayCurrentInfoAlly;
-import com.exemple.GameMode.UiFight.IndicatorTurnUpdate;
+import com.exemple.menu.*;
+import com.exemple.GameMode.*;
+import com.exemple.GameMode.UiFight.*;
 import com.exemple.character.allies.*;
 import com.exemple.character.enemies.*;
 import com.exemple.character.skills.*;
 import com.exemple.character.Skills;
-
-// Import grid and tiles
 import com.exemple.grid.*;
-import com.exemple.tile.Tile;
 import com.exemple.tile.production.*;
-import com.exemple.tile.production.Forest;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-// Import needed for drag and drop
-import javafx.scene.input.ClipboardContent;
-import javafx.scene.input.DragEvent;
-import javafx.scene.input.Dragboard;
-import javafx.scene.input.TransferMode;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.SnapshotParameters;
-import javafx.scene.image.WritableImage;
-
-//Import gameMode
-import com.exemple.GameMode.*;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.image.*;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
+import javafx.stage.Stage;
+import javafx.scene.input.KeyCode;
+import javafx.scene.Group;
+import javafx.geometry.Pos;
 
 public class Main extends Application {
-    // Constantes pour les dimensions de la fenêtre
+
     private static final int WIDTH = 1920;
     private static final int HEIGHT = 1080;
-
     private Village village;
-
     private Grid grid;
-
     private Game game;
     private Scene sceneGestion;
     private Scene sceneFight;
     private Scene sceneMainMenu;
+    private Scene sceneVictory;
+    private Scene sceneDefeat;
     private Stage primaryStage;
     private Group combatRoot;
     private fightTime combatLogic;
-
     private SpritesDisplay spritesDisplay;
     private DisplayCurrentInfoAlly displayInfoAlly;
     private IndicatorTurnUpdate indicatorTurnUpdate;
     private Rectangle turnIndicator;
+    private DisplayTurn displayTurn;
 
     @Override
     public void start(Stage stage) {
@@ -82,36 +52,36 @@ public class Main extends Application {
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
 
+        VictoryScene victorySceneBuilder = new VictoryScene(this);
+        sceneVictory = victorySceneBuilder.getScene();
+
+        DefeatScene defeatSceneBuilder = new DefeatScene(this);
+        sceneDefeat = defeatSceneBuilder.getScene();
+
         stage.setTitle("Shadow of the Kingdom");
         stage.setScene(sceneMainMenu);
         stage.show();
     }
 
     private Scene buildMainMenuScene() {
-        // Image de fond
         ImageView background = new ImageView(new Image("/assets/MenuStart.png"));
         background.setPreserveRatio(false);
         background.setSmooth(true);
 
         MainMenu menu = new MainMenu(primaryStage);
 
-        // Récupérer les boutons depuis MainMenu
         Button[] buttons = menu.implementButtons(this::switchToGestion);
         Button startButton = buttons[0];
         Button quitButton = buttons[1];
 
-        // Conteneur pour les boutons
         VBox buttonContainer = new VBox(20);
         buttonContainer.setAlignment(javafx.geometry.Pos.CENTER);
 
-        // Ajouter les boutons au conteneur
         buttonContainer.getChildren().addAll(startButton, quitButton);
 
-        // StackPane pour superposer l'image et les boutons
         StackPane root = new StackPane();
         root.getChildren().addAll(background, buttonContainer);
 
-        // Create scene before using it
         Scene scene = new Scene(root, WIDTH, HEIGHT);
 
         menu.implementKeyListener(scene, this::switchToGestion);
@@ -129,11 +99,9 @@ public class Main extends Application {
         background.setFitHeight(HEIGHT);
         background.setPreserveRatio(false);
 
-        // Mise en place de la gride au démarrage
         grid = new Grid(4, 4);
         GridPane gridPane = grid.setGridPane(village);
 
-        // Créer un Pane pour le contenu principal (background + grid)
         Pane centerPane = new Pane();
         centerPane.getChildren().addAll(background, gridPane);
 
@@ -141,17 +109,14 @@ public class Main extends Application {
         root.setCenter(centerPane);
         root.setBottom(village.getInventoryMenu());
 
-        // Créer un overlay de pause (invisible au départ)
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
 
-        // Ajouter l'overlay au root
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(root, pauseOverlay);
 
         Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
 
-        // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
             System.out.println("Touche appuyée: " + event.getCode());
             if (event.getCode() == KeyCode.C) {
@@ -206,11 +171,6 @@ public class Main extends Application {
 
     private StackPane createPauseOverlay() {
 
-        // avoir une image dans le background
-        // Image image = new
-        // Image(getClass().getResource("/assets/MenuPause.png").toExternalForm());
-        // menuBackground.setFill(new ImagePattern(image));
-
         Rectangle darkOverlay = new Rectangle();
         darkOverlay.setFill(Color.rgb(0, 0, 0, 0.5));
         darkOverlay.widthProperty().bind(primaryStage.widthProperty());
@@ -224,7 +184,6 @@ public class Main extends Application {
 
         StackPane pauseContainer = new StackPane();
 
-        // Initiation des 3 boutons
         PauseMenu pauseMenu = new PauseMenu(primaryStage);
         Button[] buttons = pauseMenu.implementButtons(pauseContainer, this::switchToStartMenu);
         Button resumeButton = buttons[0];
@@ -234,7 +193,6 @@ public class Main extends Application {
         VBox buttonContainer = new VBox(20);
         buttonContainer.setAlignment(Pos.CENTER);
 
-        // Ajout des 3 boutons dans un container
         buttonContainer.getChildren().addAll(resumeButton, returnHomeMenu, quitButton);
 
         StackPane menuStack = new StackPane();
@@ -256,25 +214,34 @@ public class Main extends Application {
 
         combatLogic.getEnnemiesList()
                 .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(), new skillHeal() }, 1,
+                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
                         new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
                 .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(), new skillHeal() }, 1,
+                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
                         new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
                 .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(), new skillHeal() }, 1,
+                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
                         new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
                 .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(), new skillHeal() }, 1,
+                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
                         new Image("/assets/sprite-heal-fight.png")));
+
+        DisplayActionTchat actionChat = new DisplayActionTchat(combatRoot);
+        combatLogic.setActionChat(actionChat);
 
         combatLogic.startFight();
 
         spritesDisplay = new SpritesDisplay(combatLogic, combatRoot);
         displayInfoAlly = new DisplayCurrentInfoAlly(combatRoot, combatLogic);
+
+        spritesDisplay.setDisplayInfoAlly(displayInfoAlly);
+
+        DamageDisplay damageDisplay = new DamageDisplay(combatRoot);
+        combatLogic.setDamageDisplay(damageDisplay);
+        combatLogic.setSpritesDisplay(spritesDisplay);
 
         spritesDisplay.displaySprites();
 
@@ -284,6 +251,16 @@ public class Main extends Application {
 
         indicatorTurnUpdate = new IndicatorTurnUpdate(combatLogic, combatRoot, turnIndicator, displayInfoAlly);
         indicatorTurnUpdate.updateTurnIndicator();
+
+        displayTurn = new DisplayTurn(combatRoot, combatLogic);
+    }
+
+    public void switchToVictory() {
+        primaryStage.setScene(sceneVictory);
+    }
+
+    public void switchToDefeat() {
+        primaryStage.setScene(sceneDefeat);
     }
 
     public void updateCombat() {
@@ -291,18 +268,21 @@ public class Main extends Application {
         spritesDisplay.displaySprites();
         indicatorTurnUpdate.updateTurnIndicator();
 
+        if (displayTurn != null) {
+            displayTurn.updateDisplay();
+        }
+
         if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
             combatLogic.autoPlayEnemyTurn();
         }
     }
 
-    // Méthode pour passer à la scène de combat
     private void switchToFight() {
         initializeCombat();
         primaryStage.setScene(sceneFight);
     }
 
-    private void switchToGestion() {
+    public void switchToGestion() {
         primaryStage.setScene(sceneGestion);
         game.endCombat();
         System.out.println("Switched to Gestion scene");
@@ -310,8 +290,7 @@ public class Main extends Application {
         grid.startAllProduction();
     }
 
-    // Méthode pour passer à la scène du menu principal
-    private void switchToStartMenu() {
+    public void switchToStartMenu() {
         primaryStage.setScene(sceneMainMenu);
         game.startScene();
         System.out.println("Start Pause Menu scene");
