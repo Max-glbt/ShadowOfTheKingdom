@@ -39,7 +39,7 @@ public abstract class Skills{
         return nbTarget;
     }
 
-    public abstract void skillAction(Character target);
+    public abstract int skillAction(Character target);
 
     public Image getIcone(){
         return icone;

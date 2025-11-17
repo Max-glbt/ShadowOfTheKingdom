@@ -1,62 +1,46 @@
 package com.exemple.GameMode;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import com.exemple.character.Ally;
 import com.exemple.character.Ennemies;
 import com.exemple.character.Skills;
-import com.exemple.character.Skills.*;
 import com.exemple.character.Character;
 import com.exemple.Main;
 import javafx.application.Platform;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
+import com.exemple.GameMode.UiFight.DisplayActionTchat;
+import com.exemple.GameMode.UiFight.DamageDisplay;
+import com.exemple.GameMode.UiFight.SpritesDisplay;
 
 public class fightTime {
 
-    protected List<Ally> playerTeam = new ArrayList<>();
-    protected List<Ennemies> ennemiesList = new ArrayList<>();
-    protected List<Character> fightOrder = new ArrayList<>();
-    protected int currentTurn = 0;
-    protected CombatState combatState = CombatState.IN_PROGRESS;
+    private final List<Ally> playerTeam = new ArrayList<>();
+    private final List<Ennemies> ennemiesList = new ArrayList<>();
+    private final List<Character> fightOrder = new ArrayList<>();
+    private int currentTurn = 0;
+    private CombatState combatState = CombatState.PLAYER_TURN;
     private Main mainApp;
+    private DisplayActionTchat actionChat;
+    private DamageDisplay damageDisplay;
+    private SpritesDisplay spritesDisplay;
 
-    public void setMainApp(Main mainApp) {
-        this.mainApp = mainApp;
-    }
+    public enum CombatState { PLAYER_TURN, ENEMY_TURN }
 
-    public enum CombatState {
-        PLAYER_TURN,
-        ENEMY_TURN,
-        PLAYER_WIN,
-        PLAYER_LOSE,
-        IN_PROGRESS
-    }
-    /** Get la liste des alliés **/
-    public List<Ally> getPlayerTeam() {
-        return playerTeam;
-    }
-    /** Get la liste des ennemies **/
-    public List<Ennemies> getEnnemiesList() {
-        return ennemiesList;
-    }
-    /** Get la liste de l'ordre du tours par tours **/
-    public List<Character> getFightOrder() {
-        return fightOrder;
-    }
-    /** Get l'état du combat **/
-    public CombatState getCombatState() {
-        return combatState;
-    }
-    /** Get celui qui doit jouer (alliés / ennemies) **/
+    public void setMainApp(Main mainApp) { this.mainApp = mainApp; }
+    public void setActionChat(DisplayActionTchat actionChat) { this.actionChat = actionChat; }
+    public void setDamageDisplay(DamageDisplay damageDisplay) { this.damageDisplay = damageDisplay; }
+    public void setSpritesDisplay(SpritesDisplay spritesDisplay) { this.spritesDisplay = spritesDisplay; }
+
+    public List<Ally> getPlayerTeam() { return playerTeam; }
+    public List<Ennemies> getEnnemiesList() { return ennemiesList; }
+    public List<Character> getFightOrder() { return fightOrder; }
+    public CombatState getCombatState() { return combatState; }
+
     public Character getCurrentCharacterTurn() {
-        if (fightOrder.isEmpty()) {
-            return null;
-        }
-        if (currentTurn >= fightOrder.size()) {
-            return null;
-        }
-        return fightOrder.get(currentTurn);
+        return (fightOrder.isEmpty() || currentTurn >= fightOrder.size()) ? null : fightOrder.get(currentTurn);
     }
 
     /** Défini l'ordre de jeu en alternant alliés et ennemis par niveau **/
@@ -68,135 +52,156 @@ public class fightTime {
 
         fightOrder.clear();
         int maxSize = Math.max(sortedPlayers.size(), sortedEnemies.size());
-
         for (int i = 0; i < maxSize; i++) {
-            if (i < sortedPlayers.size()) {
-                fightOrder.add(sortedPlayers.get(i));
-            }
-            if (i < sortedEnemies.size()) {
-                fightOrder.add(sortedEnemies.get(i));
-            }
+            if (i < sortedPlayers.size()) fightOrder.add(sortedPlayers.get(i));
+            if (i < sortedEnemies.size()) fightOrder.add(sortedEnemies.get(i));
         }
     }
 
     /** Passe au tour suivant et vérifie victoire/défaite **/
     public void nextTurn() {
-        currentTurn++;
-        if (currentTurn >= fightOrder.size()) {
-            currentTurn = 0;
+
+        Character current = getCurrentCharacterTurn();
+        if (current != null && current.isStunned()) {
+            current.setStunned(false);
+            nextTurn();
         }
 
+        if (++currentTurn >= fightOrder.size()) currentTurn = 0;
+
         if (playerTeam.isEmpty()) {
-            combatState = CombatState.PLAYER_LOSE;
+            Platform.runLater(() -> mainApp.switchToDefeat());
             return;
         }
         if (ennemiesList.isEmpty()) {
-            combatState = CombatState.PLAYER_WIN;
+            Platform.runLater(() -> mainApp.switchToVictory());
             return;
         }
 
-        // Déterminer l'état en fonction du personnage actuel
-        Character current = getCurrentCharacterTurn();
-        if (current instanceof Ally) {
-            combatState = CombatState.PLAYER_TURN;
-        } else {
-            combatState = CombatState.ENEMY_TURN;
+        current = getCurrentCharacterTurn();
+        combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
+
+        if (current != null && current.isStunned()) {
+            actionChat.addMessage(current.GetName() + " est étourdi et ne peut pas agir !");
+
+            PauseTransition pause = new PauseTransition(Duration.seconds(1));
+            pause.setOnFinished(event -> nextTurn());
+            pause.play();
         }
     }
 
     /** Exécute une action de combat **/
     public void executeAction(Character actor, Skills skill, List<? extends Character> targets) {
         if (actor == null || targets == null || targets.isEmpty() || skill == null) return;
-        actor.useSkill(skill, targets);
+
+        if (skill.getName().equals("Swap")) {
+            if (actor instanceof Ally && !targets.isEmpty() && targets.get(0) instanceof Ally) {
+                executeSwap((Ally) actor, (Ally) targets.get(0));
+            }
+            return;
+        }
+
+        String actorName = actor instanceof Ally ? ((Ally) actor).getName() : actor.getClass().getSimpleName();
+
+        List<? extends Character> actualTargets = targets;
+        if (skill.getName().equals("Give mana") || skill.getName().equals("Give heal") ||
+            skill.getName().equals("Give shield") || skill.getName().equals("Give heal zone")) {
+            actualTargets = (actor instanceof Ally) ? playerTeam : ennemiesList;
+        }
+
+        List<Integer> hpBefore = new ArrayList<>();
+        int nbTargets = Math.min(skill.getNbTarget(), actualTargets.size());
+        for (int i = 0; i < nbTargets; i++) {
+            hpBefore.add(actualTargets.get(i).getHp());
+        }
+
+        if (!actor.useSkill(skill, actualTargets)) {
+            actionChat.addMessage(actorName + " n'a pas assez de mana pour " + skill.getName() + " !");
+            return;
+        }
+
+        for (int i = 0; i < nbTargets; i++) {
+            int hpDiff = hpBefore.get(i) - actualTargets.get(i).getHp();
+            if (hpDiff != 0 && damageDisplay != null && spritesDisplay != null) {
+                damageDisplay.showDamage(hpDiff, spritesDisplay.getCharacterX(actualTargets.get(i)), 380);
+            }
+        }
+
+        actionChat.addMessage(actorName + " utilise " + skill.getName());
         checkDeaths();
         actor.setMana(actor.getMana() + 2);
+        Platform.runLater(() -> mainApp.updateCombat());
+    }
 
-        if (mainApp != null) {
-            Platform.runLater(() -> mainApp.updateCombat());
+    /** Swap les 2 alliés **/
+    private void executeSwap(Ally ally1, Ally ally2) {
+        int idx1 = playerTeam.indexOf(ally1);
+        int idx2 = playerTeam.indexOf(ally2);
+        if (idx1 == -1 || idx2 == -1) return;
+
+        playerTeam.set(idx1, ally2);
+        playerTeam.set(idx2, ally1);
+
+        int fIdx1 = fightOrder.indexOf(ally1);
+        int fIdx2 = fightOrder.indexOf(ally2);
+        if (fIdx1 != -1 && fIdx2 != -1) {
+            fightOrder.set(fIdx1, ally2);
+            fightOrder.set(fIdx2, ally1);
         }
+
+        Platform.runLater(() -> mainApp.updateCombat());
     }
 
     /** Retire les personnages morts **/
-    public void checkDeaths() {
-        List<Ally> deadAllies = new ArrayList<>();
-        List<Ennemies> deadEnemies = new ArrayList<>();
-
-        for (Ally ally : playerTeam) {
+    private void checkDeaths() {
+        playerTeam.removeIf(ally -> {
             if (ally.getHp() <= 0) {
-                deadAllies.add(ally);
+                actionChat.addMessage(ally.getName() + " est mort !");
+                fightOrder.remove(ally);
+                return true;
             }
-        }
-        for (Ennemies enemy : ennemiesList) {
-            if (enemy.getHp() <= 0) {
-                deadEnemies.add(enemy);
-            }
-        }
+            return false;
+        });
 
-        for (Ally ally : deadAllies) {
-            playerTeam.remove(ally);
-            fightOrder.remove(ally);
-        }
-        for (Ennemies enemy : deadEnemies) {
-            ennemiesList.remove(enemy);
-            fightOrder.remove(enemy);
-        }
+        ennemiesList.removeIf(enemy -> {
+            if (enemy.getHp() <= 0) {
+                actionChat.addMessage(enemy.getClass().getSimpleName() + " est mort !");
+                fightOrder.remove(enemy);
+                return true;
+            }
+            return false;
+        });
     }
 
     /** IA simple pour le tour des ennemis **/
     public void autoPlayEnemyTurn() {
         PauseTransition pause = new PauseTransition(Duration.seconds(2));
         pause.setOnFinished(event -> {
-            Character currentEnemy = getCurrentCharacterTurn();
+            Character enemy = getCurrentCharacterTurn();
+            if (!(enemy instanceof Ennemies) || enemy.getSkills() == null) return;
 
-            if (!(currentEnemy instanceof Ennemies)) {
-                return;
-            }
-
-            if (playerTeam.isEmpty()) {
-                return;
-            }
-
-            Skills[] skills = currentEnemy.getSkills();
             List<Skills> availableSkills = new ArrayList<>();
-
-            // Parcourir tous les skills pour trouver ceux utilisables
-            if (skills != null) {
-                for (Skills skill : skills) {
-                    if (skill != null && currentEnemy.getMana() >= skill.getManaNeed()) {
-                        availableSkills.add(skill);
-                    }
+            for (Skills skill : enemy.getSkills()) {
+                if (skill != null && enemy.getMana() >= skill.getManaNeed()) {
+                    availableSkills.add(skill);
                 }
             }
 
-            if (availableSkills.isEmpty()) {
-                return;
+            if (!availableSkills.isEmpty() && !playerTeam.isEmpty()) {
+                Skills chosenSkill = availableSkills.get(new java.util.Random().nextInt(availableSkills.size()));
+                List<Character> targets = new ArrayList<>();
+                targets.add(playerTeam.get(0));
+                executeAction(enemy, chosenSkill, targets);
             }
-
-            java.util.Random random = new java.util.Random();
-            Skills chosenSkill = availableSkills.get(random.nextInt(availableSkills.size()));
-
-            List<Character> targets = new ArrayList<>();
-            Ally targetAlly = playerTeam.get(0);
-            targets.add(targetAlly);
-
-            executeAction(currentEnemy, chosenSkill, targets);
         });
         pause.play();
     }
 
-    /** Lance le combat et initialise tout **/
+    /** Lance le combat **/
     public void startFight() {
         currentTurn = 0;
-        combatState = CombatState.IN_PROGRESS;
         setFightOrder();
-
         Character current = getCurrentCharacterTurn();
-        if (current instanceof Ally) {
-            combatState = CombatState.PLAYER_TURN;
-        } else {
-            combatState = CombatState.ENEMY_TURN;
-        }
+        combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
     }
-
-
 }
