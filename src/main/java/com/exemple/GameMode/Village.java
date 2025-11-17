@@ -65,6 +65,12 @@ public class Village {
     private Label woodLabel = new Label("0");
     private Label stoneLabel = new Label("0");
     private Label goldLabel = new Label("0");
+    
+    // Variables to display taxes
+    private Label waterTaxLabel = new Label("0");
+    private Label foodTaxLabel = new Label("0");
+    private Label woodTaxLabel = new Label("0");
+    private Label stoneTaxLabel = new Label("0");
 
     // --- Getters ---
     public int getWater() {
@@ -140,6 +146,14 @@ public class Village {
         taxes.set(1, taxes.get(1) + 75);
         taxes.set(2, taxes.get(2) + 75);
         taxes.set(3, taxes.get(3) + 50);
+        
+        // Mettre à jour l'affichage des taxes
+        Platform.runLater(() -> {
+            waterTaxLabel.setText("-" + taxes.get(0));
+            foodTaxLabel.setText("-" + taxes.get(1));
+            woodTaxLabel.setText("-" + taxes.get(2));
+            stoneTaxLabel.setText("-" + taxes.get(3));
+        });
     }
     // --- End Setters ---
 
@@ -208,9 +222,9 @@ public class Village {
 
     public Village(Main main){
         this.main = main;
+        taxes.addAll(Arrays.asList(100,150,150,0));
         initInventory();
         initRessourceBar();
-        taxes.addAll(Arrays.asList(100,150,150,0));
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new Forest());
@@ -231,7 +245,7 @@ public class Village {
     public void initRessourceBar(){
         ressourceBar.setPadding(new Insets(10));
         ressourceBar.setStyle("-fx-background-color: #dddddd;");
-        ressourceBar.setPrefHeight(50);
+        ressourceBar.setPrefHeight(80);
         
         HBox statsContainer = new HBox(50);
         statsContainer.setMaxWidth(Double.MAX_VALUE);
@@ -242,57 +256,80 @@ public class Village {
         stoneLabel.setStyle("-fx-font-size: 18px;");
         goldLabel.setStyle("-fx-font-size: 18px;");
         
+        // Style des taxes (plus petit et rouge)
+        waterTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
+        foodTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
+        woodTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
+        stoneTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
+        
+        // Initialiser les valeurs des taxes
+        waterTaxLabel.setText("-" + taxes.get(0));
+        foodTaxLabel.setText("-" + taxes.get(1));
+        woodTaxLabel.setText("-" + taxes.get(2));
+        stoneTaxLabel.setText("-" + taxes.get(3));
+        
         // Water
-        HBox waterBox = new HBox(50);
-        waterBox.setMaxWidth(Double.MAX_VALUE);
+        VBox waterContainer = new VBox(5);
+        waterContainer.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox waterBox = new HBox(10);
         waterBox.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox.setHgrow(waterBox, javafx.scene.layout.Priority.ALWAYS);
         ImageView waterIcon = new ImageView(new Image("/assets/ressources/water_drop.png"));
         waterIcon.setFitWidth(50);
         waterIcon.setFitHeight(50);
         waterBox.getChildren().addAll(waterIcon, waterLabel);
+        waterContainer.getChildren().addAll(waterBox, waterTaxLabel);
         
         // Food
-        HBox foodBox = new HBox(50);
-        foodBox.setMaxWidth(Double.MAX_VALUE);
+        VBox foodContainer = new VBox(5);
+        foodContainer.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox foodBox = new HBox(10);
         foodBox.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox.setHgrow(foodBox, javafx.scene.layout.Priority.ALWAYS);
         ImageView foodIcon = new ImageView(new Image("/assets/ressources/wheat.png"));
         foodIcon.setFitWidth(50);
         foodIcon.setFitHeight(50);
         foodBox.getChildren().addAll(foodIcon, foodLabel);
+        foodContainer.getChildren().addAll(foodBox, foodTaxLabel);
         
         // Wood
-        HBox woodBox = new HBox(50);
-        woodBox.setMaxWidth(Double.MAX_VALUE);
+        VBox woodContainer = new VBox(5);
+        woodContainer.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox woodBox = new HBox(10);
         woodBox.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox.setHgrow(woodBox, javafx.scene.layout.Priority.ALWAYS);
         ImageView woodIcon = new ImageView(new Image("/assets/ressources/wood_log.png"));
         woodIcon.setFitWidth(50);
         woodIcon.setFitHeight(50);
         woodBox.getChildren().addAll(woodIcon, woodLabel);
+        woodContainer.getChildren().addAll(woodBox, woodTaxLabel);
         
         // Stone
-        HBox stoneBox = new HBox(50);
-        stoneBox.setMaxWidth(Double.MAX_VALUE);
+        VBox stoneContainer = new VBox(5);
+        stoneContainer.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox stoneBox = new HBox(10);
         stoneBox.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox.setHgrow(stoneBox, javafx.scene.layout.Priority.ALWAYS);
         ImageView stoneIcon = new ImageView(new Image("/assets/ressources/stone.png"));
         stoneIcon.setFitWidth(50);
         stoneIcon.setFitHeight(50);
         stoneBox.getChildren().addAll(stoneIcon, stoneLabel);
+        stoneContainer.getChildren().addAll(stoneBox, stoneTaxLabel);
         
-        // Gold
-        HBox goldBox = new HBox(50);
-        goldBox.setMaxWidth(Double.MAX_VALUE);
+        // Gold (pas de taxe)
+        VBox goldContainer = new VBox(5);
+        goldContainer.setAlignment(javafx.geometry.Pos.CENTER);
+        HBox goldBox = new HBox(10);
         goldBox.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox.setHgrow(goldBox, javafx.scene.layout.Priority.ALWAYS);
         ImageView goldIcon = new ImageView(new Image("/assets/ressources/gold.png"));
         goldIcon.setFitWidth(50);
         goldIcon.setFitHeight(50);
         goldBox.getChildren().addAll(goldIcon, goldLabel);
+        goldContainer.getChildren().add(goldBox);
         
-        statsContainer.getChildren().addAll(waterBox, foodBox, woodBox, stoneBox, goldBox);
+        HBox.setHgrow(waterContainer, javafx.scene.layout.Priority.ALWAYS);
+        HBox.setHgrow(foodContainer, javafx.scene.layout.Priority.ALWAYS);
+        HBox.setHgrow(woodContainer, javafx.scene.layout.Priority.ALWAYS);
+        HBox.setHgrow(stoneContainer, javafx.scene.layout.Priority.ALWAYS);
+        HBox.setHgrow(goldContainer, javafx.scene.layout.Priority.ALWAYS);
+        
+        statsContainer.getChildren().addAll(waterContainer, foodContainer, woodContainer, stoneContainer, goldContainer);
         ressourceBar.getChildren().add(statsContainer);
     }
 
