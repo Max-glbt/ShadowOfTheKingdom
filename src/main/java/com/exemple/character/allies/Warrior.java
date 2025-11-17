@@ -18,7 +18,7 @@ public class Warrior extends Ally{
                 15, // defense
                 8, // mana
                 12, // mana max
-                new Skills[]{new skillAttack(18), new skillSlash(), new skillSlashZone()},
+                new Skills[]{new skillAttack(18), new skillSlash(10), new skillSlashZone(10), new skillSwap()},
                 1, // level
                 new Image("/assets/sprite-warrior-fight.png"), // placeholder for sprite image
                 null, // placeholder for shop sprite image

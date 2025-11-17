@@ -18,7 +18,7 @@ public class Healer extends Ally{
                 8, // defense
                 8, // mana
                 12, // mana max
-                new Skills[]{new skillAttack(5),new skillHeal(), new skillHealZone()}, //sort qui heal une personne, sort qui heal 2 à 3 personnes
+                new Skills[]{new skillAttack(5),new skillHeal(10), new skillHealZone(10),new skillSwap()}, //sort qui heal une personne, sort qui heal 2 à 3 personnes
                 1, // level
                 new Image("/assets/sprite-heal-fight.png"), // sprite image
                 null, // shop sprite image

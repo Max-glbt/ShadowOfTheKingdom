@@ -17,12 +17,13 @@ public class skillAttack extends Skills{
     }
 
     @Override
-    public void skillAction(Character target) {
+    public int skillAction(Character target) {
         int damageDealt = this.damage - (this.damage * target.getDefense() / 100);
         if (damageDealt < 0) {
             damageDealt = 0;
         }
         target.setHp(target.getHp() - damageDealt);
         System.out.println("Attaque basique ! " + damageDealt + " dégâts infligés !");
+        return damageDealt;
     }
 }

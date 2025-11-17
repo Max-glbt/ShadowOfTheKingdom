@@ -17,7 +17,7 @@ public class Mage extends Ally{
                 5, // defense
                 8, // mana
                 12, // mana max
-                new Skills[]{new skillAttack(10) , new skillFireBall(), new skillStunt()}, // sort qui fait des degats magiques, sort qui donne du mana
+                new Skills[]{new skillAttack(10) , new skillFireBall(10), new skillStunt(10), new skillSwap()}, // sort qui fait des degats magiques, sort qui donne du mana
                 1, // level
                 new Image("/assets/sprite-mage-fight.png"), // placeholder for sprite image
                 null, // placeholder for shop sprite image

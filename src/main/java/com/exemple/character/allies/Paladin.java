@@ -18,7 +18,7 @@ public class Paladin extends Ally{
                 20, // defense
                 8, // mana
                 12, // mana max
-                new Skills[]{new skillAttack(15), new skillGiveShield(), new skillHeal()}, //  sort qui stunt l'ennemi,  sort qui augmente la défense
+                new Skills[]{new skillAttack(15), new skillGiveShield(10), new skillStunt(0), new skillSwap()}, //  sort qui stunt l'ennemi,  sort qui augmente la défense
                 1, // level
                 new Image("/assets/sprite-paladin-fight.png"), // placeholder for sprite image
                 null, // placeholder for shop sprite image
