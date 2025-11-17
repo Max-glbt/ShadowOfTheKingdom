@@ -46,6 +46,7 @@ import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 
 // Import gameMode
+import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
 import com.exemple.GameMode.Village;
@@ -169,7 +170,9 @@ public class Main extends Application {
             if (event.getCode() == KeyCode.C) {
                 switchToFight();
             } else if (event.getCode() == KeyCode.H) {
-                openTavernMenu();  // <-- Appuie sur H pour ouvrir la taverne
+                openTavernMenu();
+            } else if (event.getCode() == KeyCode.K) {
+                openShopMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
@@ -310,6 +313,15 @@ public class Main extends Application {
     private void switchToStartMenu() {
         primaryStage.setScene(sceneMainMenu);
         game.startScene();
+    }
+
+    public void openShopMenu() {
+        Shop shop = new Shop();
+        shop.setVillage(game.getVillage());
+        if (game.getVillage().getGoldLabel() != null) {
+            shop.setGoldLabel(game.getVillage().getGoldLabel());
+        }
+        afficherMenuTile(shop);
     }
 
     public static void main(String[] args) {

@@ -13,6 +13,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 
 import java.util.ArrayList;
 
@@ -29,18 +30,17 @@ public class Village {
     private int stone;
     private int gold = 999;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
-    // mettre les variables pour les alliés
     private int week;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private ScrollPane inventoryScrollPane = new ScrollPane();
     private FlowPane inventoryMenu = new FlowPane(10, 10);
-    // Liste des alliés recrutés
     private ArrayList<Ally> allies = new ArrayList<>();
     private Button currentDraggedButton;
     private Tile currentDraggedTile;
     private boolean dropSuccessful = false;
     private int indexButtonMenu;
     private Main main;
+    private Label goldLabel;
 
     // --- Getters ---
     public int getWater() {
@@ -63,6 +63,10 @@ public class Village {
         return gold;
     }
 
+    public Label getGoldLabel() {
+        return goldLabel;
+    }
+
     public int getWeek() {
         return week;
     }
@@ -78,8 +82,11 @@ public class Village {
     public ScrollPane getInventoryMenu() {
         return inventoryScrollPane;
     }
-    // --- End getters ---
 
+    public ArrayList<Ally> getAllies() {
+        return allies;
+    }
+    // --- End getters ---
 
     // --- Setters ---
     public void setWater(int water) {
@@ -100,6 +107,18 @@ public class Village {
 
     public void setGold(int gold) {
         this.gold += gold;
+        // Mettre à jour le label si il existe
+        if (goldLabel != null) {
+            goldLabel.setText("Or : " + this.gold);
+        }
+    }
+
+    public void setGoldLabel(Label goldLabel) {
+        this.goldLabel = goldLabel;
+        // Initialiser le texte du label
+        if (goldLabel != null) {
+            goldLabel.setText("Or : " + this.gold);
+        }
     }
     // --- End Setters ---
 
@@ -114,10 +133,6 @@ public class Village {
         System.out.println("Allié recruté : " + ally.getClass().getSimpleName());
     }
 
-    public ArrayList<Ally> getAllies() {
-        return allies;
-    }
-
     public void removeInventory(Tile tile) {
         inventory.remove(tile);
     }
@@ -125,19 +140,20 @@ public class Village {
     public void initInventory() {
         inventoryMenu.setPadding(new Insets(10));
         inventoryMenu.setStyle("-fx-background-color: #dddddd;");
-        inventoryMenu.setPrefWrapLength(400); // Largeur avant retour à la ligne
-        
+        inventoryMenu.setPrefWrapLength(400);
+
         inventoryScrollPane.setContent(inventoryMenu);
         inventoryScrollPane.setPrefHeight(100);
         inventoryScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         inventoryScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         inventoryScrollPane.setFitToWidth(true);
     }
+
     public void notifyDropSuccess() {
         dropSuccessful = true;
     }
 
-    public void setInventory(Tile tile){
+    public void setInventory(Tile tile) {
         String name = tile.getName();
         Button tileButton = new Button();
         tileButton.setMinSize(80, 80);
@@ -176,7 +192,7 @@ public class Village {
         main.refreshTileMenu();
     }
 
-    public Village(Main main){
+    public Village(Main main) {
         this.main = main;
         initInventory();
         addInventory(new Well());
