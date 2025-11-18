@@ -3,9 +3,31 @@ package com.exemple;
 public class Game {
 
     private boolean isInCombat;
+    private boolean isPaused;
 
     public Game() {
         this.isInCombat = false;
+        this.isPaused = false;
+    }
+
+    public void startScene() {
+        System.out.println("Game scene started");
+    }
+
+    public void pauseGame() {
+        isPaused = true;
+        System.out.println("Game paused");
+        // Ajoutez ici la logique pour mettre en pause votre jeu
+        // (arrêter les timers, animations, etc.)
+    }
+
+    public void resumeGame() {
+        isPaused = false;
+        System.out.println("Game resumed");
+    }
+
+    public boolean isPaused() {
+        return isPaused;
     }
 
     /**
@@ -48,4 +70,3 @@ public class Game {
         return isInCombat;
     }
 }
-

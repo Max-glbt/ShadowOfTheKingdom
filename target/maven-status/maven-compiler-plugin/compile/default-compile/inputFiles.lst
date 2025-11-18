@@ -1,30 +1,60 @@
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/Village.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/Permanent/Tavern.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/menu/CityHallMenu.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/Tile.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/Forest.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Enemy.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/menu/MainMenu.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Enemy3.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/WheatField.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/ProductiveTile.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Enemy2.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Healer.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/Well.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Character.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/Permanent/CityHall.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Ally.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/grid/Cell.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/Permanent/Shop.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/PermanentTiles.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/Game.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Mage.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/grid/Grid.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/menu/PauseMenu.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Enemy1.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/Fight.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/TrainingGround.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/Main.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Warrior.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Paladin.java
-/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/Mine.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\WheatField.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Enemy3.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\Main.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Well.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Mage.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Paladin.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Village.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Character.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Cell.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\PermanentTiles.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Warrior.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\menu\PauseMenu.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\TrainingGround.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Enemy1.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Enemy.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Permanent\CityHall.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Mine.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ally.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Permanent\Shop.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Forest.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\menu\CityHallMenu.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Grid.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Enemy2.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Fight.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Tile.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Healer.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\menu\MainMenu.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\Game.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Permanent\Tavern.java
+C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\ProductiveTile.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Shop.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Well.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ally.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Enemy.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Enemy1.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Tile.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\menu\MainMenu.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\PermanentTiles.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\TrainingGround.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Enemy2.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\menu\PauseMenu.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Enemy3.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\ProductiveTile.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\Game.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Village.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\menu\CityHallMenu.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\Main.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\CityHall.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Tavern.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Character.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Healer.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Fight.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\WheatField.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Mage.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Grid.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Forest.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Warrior.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Paladin.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Mine.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Cell.java
