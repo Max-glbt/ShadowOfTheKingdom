@@ -19,7 +19,7 @@ public class Grid {
     private static final int H_GAP = 33;
     private static final int V_GAP = 21;
     private static final int LAYOUT_X = 94;
-    private static final int LAYOUT_Y = 33;
+    private static final int LAYOUT_Y = 15;
 
     public Grid(int rows, int cols) {
         this.rows = rows;
@@ -58,6 +58,7 @@ public class Grid {
         gridPane.setHgap(H_GAP);
         gridPane.setVgap(V_GAP);
 
+        int index = 0;
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
@@ -66,6 +67,20 @@ public class Grid {
                 btn.setMinSize(CELL_SIZE, CELL_SIZE);
                 btn.setMaxSize(CELL_SIZE, CELL_SIZE);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
+                switch (index) {
+                    case 0:
+                        cell.setTile(new CityHall(village));
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                    case 1:
+                        cell.setTile(new Tavern());
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                    case 2:
+                        cell.setTile(new Shop());
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                }
 
                 // Drag over: indique qu'on peut déposer ici
                 btn.setOnDragOver((DragEvent event) -> {
@@ -112,9 +127,12 @@ public class Grid {
                     }
                 });
                 btn.setOnAction(e -> {
-                    //mettre les actions quand les tuiles sont clické
+                    if (cell.getTile() instanceof CityHall){
+                        ((CityHall) cell.getTile()).lvlUp();
+                    }
                 });
                 gridPane.add(btn, c, r);
+                index++;
             }
         }
 

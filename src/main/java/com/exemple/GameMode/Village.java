@@ -30,11 +30,11 @@ import com.exemple.tile.production.*;
 import com.exemple.Main;
 
 public class Village {
-    private int water = 0;
-    private int food = 0;
-    private int wood = 0;
-    private int stone = 0;
-    private int gold = 0;
+    private int water = 10000;
+    private int food = 10000;
+    private int wood = 10000;
+    private int stone = 10000;
+    private int gold = 10000;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     // mettre les variables pour les alliés
     private int week;
@@ -54,7 +54,7 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 10000;
+    protected static final long weekCycle = 100000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
@@ -225,6 +225,11 @@ public class Village {
         taxes.addAll(Arrays.asList(100,150,150,0));
         initInventory();
         initRessourceBar();
+        Platform.runLater(() -> waterLabel.setText(String.valueOf(this.water)));
+        Platform.runLater(() -> foodLabel.setText(String.valueOf(this.food)));
+        Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
+        Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
+        Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new Forest());
