@@ -1,0 +1,1046 @@
+{
+  "allies": {
+    "Healer": {
+      "baseStats": {
+        "name": "Mortadon",
+        "mana": 6,
+        "manaMax": 12,
+        "sprite": "/assets/sprite-heal-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 23,
+          "attack": 5,
+          "defense": 8,
+          "weeklyCost": 15,
+          "trainingCost": 20,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 5},
+            {"type": "skillHeal", "heal": 2},
+            {"type": "skillHealZone", "heal": 1},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "2": {
+          "hp": 25,
+          "attack": 5,
+          "defense": 8,
+          "weeklyCost": 20,
+          "trainingCost": 30,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 5},
+            {"type": "skillHeal", "heal": 3},
+            {"type": "skillHealZone", "heal": 2},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "3": {
+          "hp": 27,
+          "attack": 6,
+          "defense": 9,
+          "weeklyCost": 25,
+          "trainingCost": 40,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 6},
+            {"type": "skillHeal", "heal": 4},
+            {"type": "skillHealZone", "heal": 3},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "4": {
+          "hp": 29,
+          "attack": 6,
+          "defense": 9,
+          "weeklyCost": 30,
+          "trainingCost": 50,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 6},
+            {"type": "skillHeal", "heal": 5},
+            {"type": "skillHealZone", "heal": 4},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "5": {
+          "hp": 31,
+          "attack": 7,
+          "defense": 10,
+          "weeklyCost": 35,
+          "trainingCost": 60,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 7},
+            {"type": "skillHeal", "heal": 7},
+            {"type": "skillHealZone", "heal": 6},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "6": {
+          "hp": 33,
+          "attack": 7,
+          "defense": 10,
+          "weeklyCost": 40,
+          "trainingCost": 70,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 7},
+            {"type": "skillHeal", "heal": 8},
+            {"type": "skillHealZone", "heal": 7},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "7": {
+          "hp": 35,
+          "attack": 8,
+          "defense": 11,
+          "weeklyCost": 45,
+          "trainingCost": 80,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillHeal", "heal": 9},
+            {"type": "skillHealZone", "heal": 8},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "8": {
+          "hp": 37,
+          "attack": 8,
+          "defense": 11,
+          "weeklyCost": 50,
+          "trainingCost": 90,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillHeal", "heal": 10},
+            {"type": "skillHealZone", "heal": 9},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "9": {
+          "hp": 39,
+          "attack": 9,
+          "defense": 12,
+          "weeklyCost": 55,
+          "trainingCost": 100,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillHeal", "heal": 11},
+            {"type": "skillHealZone", "heal": 10},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "10": {
+          "hp": 41,
+          "attack": 9,
+          "defense": 12,
+          "weeklyCost": 60,
+          "trainingCost": 110,
+          "shopCost": 100,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillHeal", "heal": 13},
+            {"type": "skillHealZone", "heal": 12},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        }
+      }
+    },
+    "Warrior": {
+      "baseStats": {
+        "name": "Warrior",
+        "mana": 8,
+        "manaMax": 15,
+        "sprite": "/assets/sprite-warrior-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 30,
+          "attack": 8,
+          "defense": 10,
+          "weeklyCost": 20,
+          "trainingCost": 25,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillSlash", "damage": 8},
+            {"type": "skillSlashZone", "damage": 7},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "2": {
+          "hp": 32,
+          "attack": 8,
+          "defense": 10,
+          "weeklyCost": 25,
+          "trainingCost": 35,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillSlash", "damage": 9},
+            {"type": "skillSlashZone", "damage": 8},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "3": {
+          "hp": 34,
+          "attack": 9,
+          "defense": 11,
+          "weeklyCost": 30,
+          "trainingCost": 45,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillSlash", "damage": 10},
+            {"type": "skillSlashZone", "damage": 9},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "4": {
+          "hp": 36,
+          "attack": 9,
+          "defense": 11,
+          "weeklyCost": 35,
+          "trainingCost": 55,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillSlash", "damage": 11},
+            {"type": "skillSlashZone", "damage": 10},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "5": {
+          "hp": 38,
+          "attack": 10,
+          "defense": 12,
+          "weeklyCost": 40,
+          "trainingCost": 65,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillSlash", "damage": 13},
+            {"type": "skillSlashZone", "damage": 12},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "6": {
+          "hp": 40,
+          "attack": 10,
+          "defense": 12,
+          "weeklyCost": 45,
+          "trainingCost": 75,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillSlash", "damage": 14},
+            {"type": "skillSlashZone", "damage": 13},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "7": {
+          "hp": 42,
+          "attack": 11,
+          "defense": 13,
+          "weeklyCost": 50,
+          "trainingCost": 85,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillSlash", "damage": 15},
+            {"type": "skillSlashZone", "damage": 14},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "8": {
+          "hp": 44,
+          "attack": 11,
+          "defense": 13,
+          "weeklyCost": 55,
+          "trainingCost": 95,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillSlash", "damage": 16},
+            {"type": "skillSlashZone", "damage": 15},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "9": {
+          "hp": 46,
+          "attack": 12,
+          "defense": 14,
+          "weeklyCost": 60,
+          "trainingCost": 105,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillSlash", "damage": 17},
+            {"type": "skillSlashZone", "damage": 16},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "10": {
+          "hp": 48,
+          "attack": 12,
+          "defense": 14,
+          "weeklyCost": 65,
+          "trainingCost": 115,
+          "shopCost": 150,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillSlash", "damage": 19},
+            {"type": "skillSlashZone", "damage": 18},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        }
+      }
+    },
+    "Paladin": {
+      "baseStats": {
+        "name": "Paladin",
+        "mana": 10,
+        "manaMax": 18,
+        "sprite": "/assets/sprite-paladin-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 35,
+          "attack": 7,
+          "defense": 12,
+          "weeklyCost": 25,
+          "trainingCost": 30,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 7},
+            {"type": "skillShieldBash", "damage": 12},
+            {"type": "skillGiveShield", "shield": 20},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "2": {
+          "hp": 37,
+          "attack": 7,
+          "defense": 12,
+          "weeklyCost": 30,
+          "trainingCost": 40,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 7},
+            {"type": "skillShieldBash", "damage": 13},
+            {"type": "skillGiveShield", "shield": 21},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "3": {
+          "hp": 39,
+          "attack": 8,
+          "defense": 13,
+          "weeklyCost": 35,
+          "trainingCost": 50,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillShieldBash", "damage": 14},
+            {"type": "skillGiveShield", "shield": 22},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "4": {
+          "hp": 41,
+          "attack": 8,
+          "defense": 13,
+          "weeklyCost": 40,
+          "trainingCost": 60,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillShieldBash", "damage": 15},
+            {"type": "skillGiveShield", "shield": 23},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "5": {
+          "hp": 43,
+          "attack": 9,
+          "defense": 14,
+          "weeklyCost": 45,
+          "trainingCost": 70,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillShieldBash", "damage": 17},
+            {"type": "skillGiveShield", "shield": 25},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "6": {
+          "hp": 45,
+          "attack": 9,
+          "defense": 14,
+          "weeklyCost": 50,
+          "trainingCost": 80,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillShieldBash", "damage": 18},
+            {"type": "skillGiveShield", "shield": 26},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "7": {
+          "hp": 47,
+          "attack": 10,
+          "defense": 15,
+          "weeklyCost": 55,
+          "trainingCost": 90,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillShieldBash", "damage": 19},
+            {"type": "skillGiveShield", "shield": 27},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "8": {
+          "hp": 49,
+          "attack": 10,
+          "defense": 15,
+          "weeklyCost": 60,
+          "trainingCost": 100,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillShieldBash", "damage": 20},
+            {"type": "skillGiveShield", "shield": 28},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "9": {
+          "hp": 51,
+          "attack": 11,
+          "defense": 16,
+          "weeklyCost": 65,
+          "trainingCost": 110,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillShieldBash", "damage": 21},
+            {"type": "skillGiveShield", "shield": 29},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "10": {
+          "hp": 53,
+          "attack": 11,
+          "defense": 16,
+          "weeklyCost": 70,
+          "trainingCost": 120,
+          "shopCost": 200,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillShieldBash", "damage": 23},
+            {"type": "skillGiveShield", "shield": 31},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        }
+      }
+    },
+    "Mage": {
+      "baseStats": {
+        "name": "Mage",
+        "mana": 12,
+        "manaMax": 20,
+        "sprite": "/assets/sprite-mage-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 20,
+          "attack": 10,
+          "defense": 6,
+          "weeklyCost": 30,
+          "trainingCost": 35,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillFireBall", "damage": 16},
+            {"type": "skillStunt", "damage": 7},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "2": {
+          "hp": 22,
+          "attack": 10,
+          "defense": 6,
+          "weeklyCost": 35,
+          "trainingCost": 45,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillFireBall", "damage": 17},
+            {"type": "skillStunt", "damage": 8},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "3": {
+          "hp": 24,
+          "attack": 11,
+          "defense": 7,
+          "weeklyCost": 40,
+          "trainingCost": 55,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillFireBall", "damage": 18},
+            {"type": "skillStunt", "damage": 9},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "4": {
+          "hp": 26,
+          "attack": 11,
+          "defense": 7,
+          "weeklyCost": 45,
+          "trainingCost": 65,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillFireBall", "damage": 19},
+            {"type": "skillStunt", "damage": 10},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "5": {
+          "hp": 28,
+          "attack": 12,
+          "defense": 8,
+          "weeklyCost": 50,
+          "trainingCost": 75,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillFireBall", "damage": 21},
+            {"type": "skillStunt", "damage": 12},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "6": {
+          "hp": 30,
+          "attack": 12,
+          "defense": 8,
+          "weeklyCost": 55,
+          "trainingCost": 85,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillFireBall", "damage": 22},
+            {"type": "skillStunt", "damage": 13},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "7": {
+          "hp": 32,
+          "attack": 13,
+          "defense": 9,
+          "weeklyCost": 60,
+          "trainingCost": 95,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 13},
+            {"type": "skillFireBall", "damage": 23},
+            {"type": "skillStunt", "damage": 14},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "8": {
+          "hp": 34,
+          "attack": 13,
+          "defense": 9,
+          "weeklyCost": 65,
+          "trainingCost": 105,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 13},
+            {"type": "skillFireBall", "damage": 24},
+            {"type": "skillStunt", "damage": 15},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "9": {
+          "hp": 36,
+          "attack": 14,
+          "defense": 10,
+          "weeklyCost": 70,
+          "trainingCost": 115,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 14},
+            {"type": "skillFireBall", "damage": 25},
+            {"type": "skillStunt", "damage": 16},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        },
+        "10": {
+          "hp": 38,
+          "attack": 14,
+          "defense": 10,
+          "weeklyCost": 75,
+          "trainingCost": 125,
+          "shopCost": 180,
+          "skills": [
+            {"type": "skillAttack", "damage": 14},
+            {"type": "skillFireBall", "damage": 27},
+            {"type": "skillStunt", "damage": 18},
+            {"type": "skillSwap", "damage": 0}
+          ]
+        }
+      }
+    }
+  },
+  "enemies": {
+    "Ennemie1": {
+      "baseStats": {
+        "name": "Goblin",
+        "mana": 8,
+        "manaMax": 12,
+        "sprite": "/assets/sprite-heal-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 25,
+          "attack": 6,
+          "defense": 8,
+          "skills": [
+            {"type": "skillAttack", "damage": 6},
+            {"type": "skillFireBall", "damage": 10},
+            {"type": "skillHeal", "heal": 2}
+          ]
+        },
+        "2": {
+          "hp": 27,
+          "attack": 6,
+          "defense": 8,
+          "skills": [
+            {"type": "skillAttack", "damage": 6},
+            {"type": "skillFireBall", "damage": 11},
+            {"type": "skillHeal", "heal": 3}
+          ]
+        },
+        "3": {
+          "hp": 29,
+          "attack": 7,
+          "defense": 9,
+          "skills": [
+            {"type": "skillAttack", "damage": 7},
+            {"type": "skillFireBall", "damage": 12},
+            {"type": "skillHeal", "heal": 4}
+          ]
+        },
+        "4": {
+          "hp": 31,
+          "attack": 7,
+          "defense": 9,
+          "skills": [
+            {"type": "skillAttack", "damage": 7},
+            {"type": "skillFireBall", "damage": 13},
+            {"type": "skillHeal", "heal": 5}
+          ]
+        },
+        "5": {
+          "hp": 33,
+          "attack": 8,
+          "defense": 10,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillFireBall", "damage": 15},
+            {"type": "skillHeal", "heal": 7}
+          ]
+        },
+        "6": {
+          "hp": 35,
+          "attack": 8,
+          "defense": 10,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillFireBall", "damage": 16},
+            {"type": "skillHeal", "heal": 8}
+          ]
+        },
+        "7": {
+          "hp": 37,
+          "attack": 9,
+          "defense": 11,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillFireBall", "damage": 17},
+            {"type": "skillHeal", "heal": 9}
+          ]
+        },
+        "8": {
+          "hp": 39,
+          "attack": 9,
+          "defense": 11,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillFireBall", "damage": 18},
+            {"type": "skillHeal", "heal": 10}
+          ]
+        },
+        "9": {
+          "hp": 41,
+          "attack": 10,
+          "defense": 12,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillFireBall", "damage": 19},
+            {"type": "skillHeal", "heal": 11}
+          ]
+        },
+        "10": {
+          "hp": 43,
+          "attack": 10,
+          "defense": 12,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillFireBall", "damage": 21},
+            {"type": "skillHeal", "heal": 13}
+          ]
+        }
+      }
+    },
+    "Ennemie2": {
+      "baseStats": {
+        "name": "Orc",
+        "mana": 10,
+        "manaMax": 15,
+        "sprite": "/assets/sprite-warrior-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 33,
+          "attack": 9,
+          "defense": 11,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillSlash", "damage": 9},
+            {"type": "skillSlashZone", "damage": 8}
+          ]
+        },
+        "2": {
+          "hp": 35,
+          "attack": 9,
+          "defense": 11,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillSlash", "damage": 10},
+            {"type": "skillSlashZone", "damage": 9}
+          ]
+        },
+        "3": {
+          "hp": 37,
+          "attack": 10,
+          "defense": 12,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillSlash", "damage": 11},
+            {"type": "skillSlashZone", "damage": 10}
+          ]
+        },
+        "4": {
+          "hp": 39,
+          "attack": 10,
+          "defense": 12,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillSlash", "damage": 12},
+            {"type": "skillSlashZone", "damage": 11}
+          ]
+        },
+        "5": {
+          "hp": 41,
+          "attack": 11,
+          "defense": 13,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillSlash", "damage": 14},
+            {"type": "skillSlashZone", "damage": 13}
+          ]
+        },
+        "6": {
+          "hp": 43,
+          "attack": 11,
+          "defense": 13,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillSlash", "damage": 15},
+            {"type": "skillSlashZone", "damage": 14}
+          ]
+        },
+        "7": {
+          "hp": 45,
+          "attack": 12,
+          "defense": 14,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillSlash", "damage": 16},
+            {"type": "skillSlashZone", "damage": 15}
+          ]
+        },
+        "8": {
+          "hp": 47,
+          "attack": 12,
+          "defense": 14,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillSlash", "damage": 17},
+            {"type": "skillSlashZone", "damage": 16}
+          ]
+        },
+        "9": {
+          "hp": 49,
+          "attack": 13,
+          "defense": 15,
+          "skills": [
+            {"type": "skillAttack", "damage": 13},
+            {"type": "skillSlash", "damage": 18},
+            {"type": "skillSlashZone", "damage": 17}
+          ]
+        },
+        "10": {
+          "hp": 51,
+          "attack": 13,
+          "defense": 15,
+          "skills": [
+            {"type": "skillAttack", "damage": 13},
+            {"type": "skillSlash", "damage": 20},
+            {"type": "skillSlashZone", "damage": 19}
+          ]
+        }
+      }
+    },
+    "Ennemie3": {
+      "baseStats": {
+        "name": "Dark Knight",
+        "mana": 12,
+        "manaMax": 18,
+        "sprite": "/assets/sprite-paladin-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 38,
+          "attack": 8,
+          "defense": 13,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillShieldBash", "damage": 13},
+            {"type": "skillGiveShield", "shield": 21}
+          ]
+        },
+        "2": {
+          "hp": 40,
+          "attack": 8,
+          "defense": 13,
+          "skills": [
+            {"type": "skillAttack", "damage": 8},
+            {"type": "skillShieldBash", "damage": 14},
+            {"type": "skillGiveShield", "shield": 22}
+          ]
+        },
+        "3": {
+          "hp": 42,
+          "attack": 9,
+          "defense": 14,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillShieldBash", "damage": 15},
+            {"type": "skillGiveShield", "shield": 23}
+          ]
+        },
+        "4": {
+          "hp": 44,
+          "attack": 9,
+          "defense": 14,
+          "skills": [
+            {"type": "skillAttack", "damage": 9},
+            {"type": "skillShieldBash", "damage": 16},
+            {"type": "skillGiveShield", "shield": 24}
+          ]
+        },
+        "5": {
+          "hp": 46,
+          "attack": 10,
+          "defense": 15,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillShieldBash", "damage": 18},
+            {"type": "skillGiveShield", "shield": 26}
+          ]
+        },
+        "6": {
+          "hp": 48,
+          "attack": 10,
+          "defense": 15,
+          "skills": [
+            {"type": "skillAttack", "damage": 10},
+            {"type": "skillShieldBash", "damage": 19},
+            {"type": "skillGiveShield", "shield": 27}
+          ]
+        },
+        "7": {
+          "hp": 50,
+          "attack": 11,
+          "defense": 16,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillShieldBash", "damage": 20},
+            {"type": "skillGiveShield", "shield": 28}
+          ]
+        },
+        "8": {
+          "hp": 52,
+          "attack": 11,
+          "defense": 16,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillShieldBash", "damage": 21},
+            {"type": "skillGiveShield", "shield": 29}
+          ]
+        },
+        "9": {
+          "hp": 54,
+          "attack": 12,
+          "defense": 17,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillShieldBash", "damage": 22},
+            {"type": "skillGiveShield", "shield": 30}
+          ]
+        },
+        "10": {
+          "hp": 56,
+          "attack": 12,
+          "defense": 17,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillShieldBash", "damage": 24},
+            {"type": "skillGiveShield", "shield": 32}
+          ]
+        }
+      }
+    },
+    "Ennemie4": {
+      "baseStats": {
+        "name": "Warlock",
+        "mana": 14,
+        "manaMax": 20,
+        "sprite": "/assets/sprite-mage-fight.png"
+      },
+      "levels": {
+        "1": {
+          "hp": 22,
+          "attack": 11,
+          "defense": 6,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillFireBall", "damage": 17},
+            {"type": "skillGiveMana", "mana": 3}
+          ]
+        },
+        "2": {
+          "hp": 24,
+          "attack": 11,
+          "defense": 6,
+          "skills": [
+            {"type": "skillAttack", "damage": 11},
+            {"type": "skillFireBall", "damage": 18},
+            {"type": "skillGiveMana", "mana": 3}
+          ]
+        },
+        "3": {
+          "hp": 26,
+          "attack": 12,
+          "defense": 7,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillFireBall", "damage": 19},
+            {"type": "skillGiveMana", "mana": 4}
+          ]
+        },
+        "4": {
+          "hp": 28,
+          "attack": 12,
+          "defense": 7,
+          "skills": [
+            {"type": "skillAttack", "damage": 12},
+            {"type": "skillFireBall", "damage": 20},
+            {"type": "skillGiveMana", "mana": 4}
+          ]
+        },
+        "5": {
+          "hp": 30,
+          "attack": 13,
+          "defense": 8,
+          "skills": [
+            {"type": "skillAttack", "damage": 13},
+            {"type": "skillFireBall", "damage": 22},
+            {"type": "skillGiveMana", "mana": 5}
+          ]
+        },
+        "6": {
+          "hp": 32,
+          "attack": 13,
+          "defense": 8,
+          "skills": [
+            {"type": "skillAttack", "damage": 13},
+            {"type": "skillFireBall", "damage": 23},
+            {"type": "skillGiveMana", "mana": 5}
+          ]
+        },
+        "7": {
+          "hp": 34,
+          "attack": 14,
+          "defense": 9,
+          "skills": [
+            {"type": "skillAttack", "damage": 14},
+            {"type": "skillFireBall", "damage": 24},
+            {"type": "skillGiveMana", "mana": 6}
+          ]
+        },
+        "8": {
+          "hp": 36,
+          "attack": 14,
+          "defense": 9,
+          "skills": [
+            {"type": "skillAttack", "damage": 14},
+            {"type": "skillFireBall", "damage": 25},
+            {"type": "skillGiveMana", "mana": 6}
+          ]
+        },
+        "9": {
+          "hp": 38,
+          "attack": 15,
+          "defense": 10,
+          "skills": [
+            {"type": "skillAttack", "damage": 15},
+            {"type": "skillFireBall", "damage": 26},
+            {"type": "skillGiveMana", "mana": 7}
+          ]
+        },
+        "10": {
+          "hp": 40,
+          "attack": 15,
+          "defense": 10,
+          "skills": [
+            {"type": "skillAttack", "damage": 15},
+            {"type": "skillFireBall", "damage": 28},
+            {"type": "skillGiveMana", "mana": 8}
+          ]
+        }
+      }
+    }
+  }
+}

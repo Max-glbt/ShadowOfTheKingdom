@@ -13,6 +13,7 @@ public abstract class Character {
     protected int level;
     protected Image sprite;
     protected int defaultDefense;
+    protected boolean isStunned;
 
     public Character(int hp,
                      int attack,
@@ -31,6 +32,7 @@ public abstract class Character {
         this.level = level;
         this.sprite = sprite;
         this.defaultDefense = defense;
+        this.isStunned = false;
     }
 
     public int getHp(){
@@ -65,9 +67,9 @@ public abstract class Character {
         return skills;
     }
 
-    public void useSkill(Skills skill, List<? extends Character> targets) {
+    public boolean useSkill(Skills skill, List<? extends Character> targets) {
         if (this.mana < skill.getManaNeed()) {
-            return;
+            return false;
         }
 
         this.mana -= skill.getManaNeed();
@@ -76,6 +78,7 @@ public abstract class Character {
         for (int i = 0; i < nbTargetsToHit; i++) {
             skill.skillAction(targets.get(i));
         }
+        return true;
     }
 
     public int getLevel(){
@@ -84,5 +87,13 @@ public abstract class Character {
 
     public Image getSprite(){
         return sprite;
+    }
+
+    public boolean isStunned() {
+        return isStunned;
+    }
+
+    public void setStunned(boolean stunned) {
+        this.isStunned = stunned;
     }
 }

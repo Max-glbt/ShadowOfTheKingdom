@@ -50,4 +50,8 @@ public class IndicatorTurnUpdate {
             displayInfoAlly.hideSkillPanel();
         }
     }
+
+    public void hide() {
+        turnIndicator.setVisible(false);
+    }
 }
