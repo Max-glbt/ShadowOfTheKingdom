@@ -115,7 +115,6 @@ public class Village {
 
     public void setGoldLabel(Label goldLabel) {
         this.goldLabel = goldLabel;
-        // Initialiser le texte du label
         if (goldLabel != null) {
             goldLabel.setText("Or : " + this.gold);
         }
@@ -127,7 +126,6 @@ public class Village {
         setInventory(tile);
     }
 
-    // Ajouter un allié recruté depuis une taverne
     public void addAlly(Ally ally) {
         allies.add(ally);
         System.out.println("Allié recruté : " + ally.getClass().getSimpleName());
@@ -178,7 +176,6 @@ public class Village {
             event.consume();
         });
 
-        // Drag terminé - remettre la tuile si le drop a échoué
         tileButton.setOnDragDone(event -> {
             if (currentDraggedButton != null && !dropSuccessful) {
                 inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);

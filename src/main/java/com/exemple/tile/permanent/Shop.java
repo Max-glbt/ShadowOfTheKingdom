@@ -5,14 +5,17 @@ import com.exemple.tile.production.*;
 import com.exemple.GameMode.Village;
 import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
 import javafx.geometry.Pos;
+import javafx.geometry.Insets;
 import javafx.scene.paint.ImagePattern;
 
 import java.util.*;
@@ -30,6 +33,12 @@ public class Shop extends PermanentTiles {
     private static final int FOOD_SELL_PRICE = 5;
     private static final int WOOD_SELL_PRICE = 10;
     private static final int STONE_SELL_PRICE = 15;
+
+    // Attributs pour le mode vente de tuiles
+    private StackPane overlayVente;
+    private Set<Tile> tilesSelectionnees;
+    private Set<Button> boutonsSelectionnes;
+    private boolean modeVenteActif = false;
 
     public Shop() {
         imagePath = "/assets/ShopBackground.png";
@@ -148,6 +157,7 @@ public class Shop extends PermanentTiles {
                     goldLabel.setText("Or : " + village.getGold());
                 }
 
+                village.addInventory(tile);
                 TilesActuel.remove(tile);
                 afficherTiles();
 
@@ -192,8 +202,6 @@ public class Shop extends PermanentTiles {
         container.setPrefWidth(70);
 
         int quantiteDispo = obtenirQuantiteRessource(typeRessource);
-
-        System.out.println("Création slider pour : " + nomRessource + " avec " + quantiteDispo + " disponible");
 
         Label nom = new Label(nomRessource);
         nom.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 8px;");
@@ -241,7 +249,6 @@ public class Shop extends PermanentTiles {
             int quantiteAVendre = (int) slider.getValue();
             if (quantiteAVendre > 0) {
                 vendreRessource(typeRessource, prixUnitaire, quantiteAVendre);
-
 
                 slider.setValue(0);
                 int nouvelleQuantite = obtenirQuantiteRessource(typeRessource);
@@ -300,6 +307,319 @@ public class Shop extends PermanentTiles {
         }
     }
 
+    public void activerModeVente(StackPane mainContainer) {
+        if (village == null) {
+            System.out.println("Village non défini");
+            return;
+        }
+
+        modeVenteActif = true;
+        tilesSelectionnees = new HashSet<>();
+        boutonsSelectionnes = new HashSet<>();
+
+        overlayVente = creerOverlayVente();
+        mainContainer.getChildren().add(overlayVente);
+    }
+
+    private StackPane creerOverlayVente() {
+        StackPane overlay = new StackPane();
+
+        Rectangle fondOpaque = new Rectangle(1920, 1080);
+        fondOpaque.setStyle("-fx-fill: rgba(0, 0, 0, 0.8);");
+
+        VBox conteneurPrincipal = new VBox(20);
+        conteneurPrincipal.setAlignment(Pos.CENTER);
+        conteneurPrincipal.setStyle(
+                "-fx-background-color: rgba(40, 40, 40, 0.95);" +
+                        "-fx-background-radius: 15;" +
+                        "-fx-padding: 30;" +
+                        "-fx-border-color: #ffd700;" +
+                        "-fx-border-width: 3;" +
+                        "-fx-border-radius: 15;"
+        );
+        conteneurPrincipal.setMaxWidth(900);
+        conteneurPrincipal.setMaxHeight(600);
+
+        Label titre = new Label("Mode Vente - Cliquez sur les tuiles à vendre");
+        titre.setStyle(
+                "-fx-text-fill: white;" +
+                        "-fx-font-size: 22px;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        Label infoSelection = new Label("Tuiles sélectionnées : 0 | Valeur totale : 0 gold");
+        infoSelection.setStyle(
+                "-fx-text-fill: #ffd700;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        Label instruction = new Label("Les tuiles se vendent à 50% de leur prix d'achat");
+        instruction.setStyle(
+                "-fx-text-fill: lightgray;" +
+                        "-fx-font-size: 12px;" +
+                        "-fx-font-style: italic;"
+        );
+
+        ScrollPane scrollInventaire = creerInventaireSelectionnable(infoSelection);
+
+        HBox boutons = new HBox(20);
+        boutons.setAlignment(Pos.CENTER);
+
+
+        Button btnVendre = new Button("Vendre les tuiles");
+        btnVendre.setStyle(
+                "-fx-background-color: #98920e;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-padding: 12 25;" +
+                        "-fx-background-radius: 8;" +
+                        "-fx-cursor: hand;"
+        );
+        btnVendre.setOnMouseEntered(e -> btnVendre.setStyle(
+                "-fx-background-color: #98920e;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-padding: 12 25;" +
+                        "-fx-background-radius: 8;" +
+                        "-fx-cursor: hand;"
+        ));
+
+        btnVendre.setOnAction(e -> vendreSelection());
+
+        Button btnAnnuler = new Button("Annuler");
+        btnAnnuler.setStyle(
+                "-fx-background-color: #7c0000;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-padding: 12 25;" +
+                        "-fx-background-radius: 8;" +
+                        "-fx-cursor: hand;"
+        );
+        btnAnnuler.setOnMouseEntered(e -> btnAnnuler.setStyle(
+                "-fx-background-color: #7c0000;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-padding: 12 25;" +
+                        "-fx-background-radius: 8;" +
+                        "-fx-cursor: hand;"
+        ));
+        btnAnnuler.setOnAction(e -> fermerModeVente());
+
+        boutons.getChildren().addAll(btnVendre, btnAnnuler);
+
+        conteneurPrincipal.getChildren().addAll(
+                titre,
+                instruction,
+                infoSelection,
+                scrollInventaire,
+                boutons
+        );
+
+        overlay.getChildren().addAll(fondOpaque, conteneurPrincipal);
+
+        return overlay;
+    }
+
+    private ScrollPane creerInventaireSelectionnable(Label infoSelection) {
+        FlowPane inventaireFlow = new FlowPane(15, 15);
+        inventaireFlow.setAlignment(Pos.CENTER);
+        inventaireFlow.setPadding(new Insets(20));
+        inventaireFlow.setStyle(
+                "-fx-background-color: rgba(255, 255, 255, 0.1);" +
+                        "-fx-background-radius: 10;"
+        );
+
+        ArrayList<Tile> tilesInventaire = village.getInventory();
+
+        if (tilesInventaire.isEmpty()) {
+            Label aucuneTuile = new Label("Aucune tuile disponible à vendre");
+            aucuneTuile.setStyle(
+                    "-fx-text-fill: white;" +
+                            "-fx-font-size: 16px;" +
+                            "-fx-font-style: italic;"
+            );
+            inventaireFlow.getChildren().add(aucuneTuile);
+        } else {
+            for (Tile tile : tilesInventaire) {
+                if (tile instanceof ProductiveTile) {
+                    Button tileButton = creerBoutonTileSelectionnable((ProductiveTile) tile, infoSelection);
+                    inventaireFlow.getChildren().add(tileButton);
+                }
+            }
+        }
+
+        ScrollPane scrollPane = new ScrollPane(inventaireFlow);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefHeight(350);
+        scrollPane.setStyle(
+                "-fx-background: transparent;" +
+                        "-fx-background-color: transparent;"
+        );
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
+        return scrollPane;
+    }
+
+    private Button creerBoutonTileSelectionnable(ProductiveTile tile, Label infoSelection) {
+        VBox tileContent = new VBox(5);
+        tileContent.setAlignment(Pos.CENTER);
+
+        ImageView imageView = new ImageView();
+        if (tile.getImagePath() != null) {
+            try {
+                imageView.setImage(new Image(getClass().getResourceAsStream(tile.getImagePath())));
+            } catch (Exception e) {
+                System.err.println("Erreur chargement image: " + e.getMessage());
+            }
+        }
+        imageView.setFitWidth(60);
+        imageView.setFitHeight(60);
+        imageView.setPreserveRatio(true);
+
+        Label nom = new Label(tile.getName());
+        nom.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px;");
+
+        int prixVente = tile.getPrice() / 2;
+        Label prix = new Label("💰 " + prixVente + "g");
+        prix.setStyle("-fx-text-fill: #FFD700; -fx-font-size: 11px; -fx-font-weight: bold;");
+
+        tileContent.getChildren().addAll(imageView, nom, prix);
+
+        Button button = new Button();
+        button.setGraphic(tileContent);
+        button.setMinSize(100, 120);
+        button.setMaxSize(100, 120);
+
+        String styleNonSelectionne =
+                "-fx-background-color: rgba(255, 255, 255, 0.15);" +
+                        "-fx-background-radius: 10;" +
+                        "-fx-padding: 10;" +
+                        "-fx-border-color: rgba(255, 255, 255, 0.15)" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 10;" +
+                        "-fx-cursor: hand;";
+
+        String styleSelectionne =
+                "-fx-background-color: rgba(76, 175, 80, 0.5);" +
+                        "-fx-background-radius: 10;" +
+                        "-fx-padding: 10;" +
+                        "-fx-border-color: #4CAF50;" +
+                        "-fx-border-width: 4;" +
+                        "-fx-border-radius: 10;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-effect: dropshadow(gaussian, #4CAF50, 10, 0.7, 0, 0);";
+
+        button.setStyle(styleNonSelectionne);
+
+        button.setOnMouseEntered(e -> {
+            if (!boutonsSelectionnes.contains(button)) {
+                button.setStyle(
+                        "-fx-background-color: rgba(255, 255, 255, 0.25);" +
+                                "-fx-background-radius: 10;" +
+                                "-fx-padding: 10;" +
+                                "-fx-border-color: rgba(255, 255, 255, 0.15)" +
+                                "-fx-border-width: 2;" +
+                                "-fx-border-radius: 10;" +
+                                "-fx-cursor: hand;"
+                );
+            }
+        });
+
+        button.setOnMouseExited(e -> {
+            if (!boutonsSelectionnes.contains(button)) {
+                button.setStyle(styleNonSelectionne);
+            }
+        });
+
+        button.setOnAction(e -> {
+            if (tilesSelectionnees.contains(tile)) {
+                tilesSelectionnees.remove(tile);
+                boutonsSelectionnes.remove(button);
+                button.setStyle(styleNonSelectionne);
+            } else {
+                tilesSelectionnees.add(tile);
+                boutonsSelectionnes.add(button);
+                button.setStyle(styleSelectionne);
+            }
+
+            mettreAJourInfoSelection(infoSelection);
+        });
+
+        return button;
+    }
+
+    private void mettreAJourInfoSelection(Label infoSelection) {
+        int nombreTuiles = tilesSelectionnees.size();
+        int valeurTotale = 0;
+
+        for (Tile tile : tilesSelectionnees) {
+            if (tile instanceof ProductiveTile) {
+                valeurTotale += ((ProductiveTile) tile).getPrice() / 2;
+            }
+        }
+
+        infoSelection.setText(
+                "Tuiles sélectionnées : " + nombreTuiles +
+                        " | Valeur totale : " + valeurTotale + " gold"
+        );
+    }
+
+    private void vendreSelection() {
+        if (tilesSelectionnees.isEmpty()) {
+            System.out.println("Aucune tuile sélectionnée");
+            return;
+        }
+
+        int gainTotal = 0;
+        ArrayList<Tile> tilesARetirer = new ArrayList<>(tilesSelectionnees);
+
+        for (Tile tile : tilesARetirer) {
+            if (tile instanceof ProductiveTile) {
+                int prixVente = ((ProductiveTile) tile).getPrice() / 2;
+                gainTotal += prixVente;
+
+                village.removeInventory(tile);
+
+                System.out.println(tile.getName() + " vendu pour " + prixVente + " gold");
+            }
+        }
+
+        village.setGold(gainTotal);
+        if (goldLabel != null) {
+            goldLabel.setText("Or : " + village.getGold());
+        }
+
+        System.out.println("=================================");
+        System.out.println("Vente réussie !");
+        System.out.println("Tuiles vendues : " + tilesARetirer.size());
+        System.out.println("Gain total : " + gainTotal + " gold");
+        System.out.println("Nouvel or : " + village.getGold());
+        System.out.println("=================================");
+
+        fermerModeVente();
+    }
+
+    private void fermerModeVente() {
+        modeVenteActif = false;
+        tilesSelectionnees.clear();
+        boutonsSelectionnes.clear();
+
+        if (overlayVente != null) {
+            overlayVente.setVisible(false);
+            overlayVente.setManaged(false);
+
+            if (overlayVente.getParent() instanceof javafx.scene.layout.Pane) {
+                ((javafx.scene.layout.Pane) overlayVente.getParent()).getChildren().remove(overlayVente);
+            }
+        }
+    }
+
     @Override
     public StackPane MenuTile(double widthFinal, double height) {
         Rectangle bg = createBackground(imagePath, 700, 450);
@@ -338,6 +658,41 @@ public class Shop extends PermanentTiles {
             }
         });
 
+        Label tileVente = new Label("Vendre des tuiles");
+        tileVente.setStyle("-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;");
+
+        Button vendreTilesButton = new Button("Vendre des tuiles de l'inventaire");
+        vendreTilesButton.setStyle(
+                "-fx-background-color: rgba(255,215,0,0.3);" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 6;" +
+                        "-fx-padding: 8 15;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-font-size: 12px;"
+        );
+        vendreTilesButton.setOnMouseEntered(e -> {
+            vendreTilesButton.setStyle(
+                    "-fx-background-color: rgba(255,215,0,0.3);" +
+                            "-fx-text-fill: white;" +
+                            "-fx-font-weight: bold;" +
+                            "-fx-background-radius: 6;" +
+                            "-fx-padding: 8 15;" +
+                            "-fx-cursor: hand;" +
+                            "-fx-font-size: 12px;"
+            );
+        });
+        final StackPane[] containerRef = new StackPane[1];
+
+        vendreTilesButton.setOnAction(e -> {
+            if (containerRef[0] != null && containerRef[0].getParent() instanceof StackPane) {
+                StackPane mainContainer = (StackPane) containerRef[0].getParent();
+                containerRef[0].setVisible(false);
+                containerRef[0].setManaged(false);
+                activerModeVente(mainContainer);
+            }
+        });
+
         VBox venteSection = creerSectionVente();
 
         Button closeButton = new Button("✕");
@@ -350,20 +705,30 @@ public class Shop extends PermanentTiles {
         );
 
         StackPane.setAlignment(closeButton, Pos.TOP_RIGHT);
-        StackPane.setMargin(closeButton, new javafx.geometry.Insets(10, 10, 0, 0));
+        StackPane.setMargin(closeButton, new Insets(10, 10, 0, 0));
 
-        mainContent.getChildren().addAll(label, labelAchat, boutonsContainer, refreshButton, venteSection);
-
+        mainContent.getChildren().addAll(
+                label,
+                labelAchat,
+                boutonsContainer,
+                refreshButton,
+                venteSection,
+                tileVente,
+                vendreTilesButton
+        );
 
         StackPane container = new StackPane();
         container.getChildren().addAll(bg, mainContent, closeButton);
         container.setLayoutX(widthFinal);
         container.setLayoutY(height);
 
+        containerRef[0] = container;
+
         closeButton.setOnAction(e -> {
             container.setVisible(false);
             container.setManaged(false);
         });
+
         return container;
     }
 }
