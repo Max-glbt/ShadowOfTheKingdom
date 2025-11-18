@@ -3,6 +3,8 @@ package com.exemple;
 import com.exemple.menu.PauseMenu;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
@@ -71,6 +73,7 @@ public class Main extends Application {
     private DisplayCurrentInfoAlly displayInfoAlly;
     private IndicatorTurnUpdate indicatorTurnUpdate;
     private Rectangle turnIndicator;
+    private BorderPane gestionRoot;
 
     @Override
     public void start(Stage stage) {
@@ -82,7 +85,19 @@ public class Main extends Application {
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
 
+        // Détecter la taille de l'écran
+        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+        double screenWidth = screenBounds.getWidth();
+        double screenHeight = screenBounds.getHeight();
+        
+        // Utiliser 90% de la taille de l'écran
+        double windowWidth = Math.min(WIDTH, screenWidth * 0.9);
+        double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
+
         stage.setTitle("Shadow of the Kingdom");
+        stage.setWidth(windowWidth);
+        stage.setHeight(windowHeight);
+        stage.setResizable(true);
         stage.setScene(sceneMainMenu);
         stage.show();
     }
@@ -112,7 +127,7 @@ public class Main extends Application {
         root.getChildren().addAll(background, buttonContainer);
 
         // Create scene before using it
-        Scene scene = new Scene(root, WIDTH, HEIGHT);
+        Scene scene = new Scene(root);
 
         menu.implementKeyListener(scene, this::switchToGestion);
 
@@ -125,31 +140,36 @@ public class Main extends Application {
 
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
-        background.setFitWidth(WIDTH);
-        background.setFitHeight(HEIGHT);
         background.setPreserveRatio(false);
+        background.setSmooth(true);
+        background.setMouseTransparent(true);
 
         // Mise en place de la gride au démarrage
         grid = new Grid(4, 4);
         GridPane gridPane = grid.setGridPane(village);
 
-        // Créer un Pane pour le contenu principal (background + grid)
+        // Créer un Pane pour la grid au centre
         Pane centerPane = new Pane();
-        centerPane.getChildren().addAll(background, gridPane);
+        centerPane.getChildren().add(gridPane);
 
-        BorderPane root = new BorderPane();
-        root.setCenter(centerPane);
-        root.setBottom(village.getInventoryMenu());
+        gestionRoot = new BorderPane();
+        gestionRoot.setCenter(centerPane);
+        gestionRoot.setBottom(village.getInventoryMenu());
+        gestionRoot.setTop(village.getRessourceBar());
 
         // Créer un overlay de pause (invisible au départ)
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
 
-        // Ajouter l'overlay au root
+        // Mettre le background derrière tout
         StackPane mainContainer = new StackPane();
-        mainContainer.getChildren().addAll(root, pauseOverlay);
+        mainContainer.getChildren().addAll(background, gestionRoot, pauseOverlay);
 
-        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
+        Scene scene = new Scene(mainContainer);
+
+        // Binding dynamique pour le background
+        background.fitWidthProperty().bind(scene.widthProperty());
+        background.fitHeightProperty().bind(scene.heightProperty());
 
         // TOUCHES CLAVIER pour changer de scène
         scene.setOnKeyPressed(event -> {
@@ -161,8 +181,12 @@ public class Main extends Application {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
                     game.pauseGame();
+                    grid.stopAllProduction();
+                    village.pauseWeekTimer();
                 } else {
                     game.resumeGame();
+                    grid.startAllProduction();
+                    village.startWeek();
                 }
             }
         });
@@ -176,8 +200,8 @@ public class Main extends Application {
         combatRoot = new Group();
 
         ImageView background = new ImageView(new Image("/assets/scene2DFight.png"));
-        background.setFitWidth(WIDTH);
-        background.setFitHeight(HEIGHT);
+        background.setPreserveRatio(false);
+        background.setSmooth(true);
         combatRoot.getChildren().add(background);
 
         Button toGestionButton = new Button("Back to Gestion (ESC)");
@@ -192,10 +216,16 @@ public class Main extends Application {
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(combatRoot, pauseOverlay);
 
-        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
+        Scene scene = new Scene(mainContainer);
+        
+        // Binding dynamique pour le background
+        background.fitWidthProperty().bind(scene.widthProperty());
+        background.fitHeightProperty().bind(scene.heightProperty());
+        
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
+                System.out.println("pauseOverlay.isVisible() = " + pauseOverlay.isVisible());
             }
         });
 
@@ -225,7 +255,7 @@ public class Main extends Application {
         StackPane pauseContainer = new StackPane();
 
         // Initiation des 3 boutons
-        PauseMenu pauseMenu = new PauseMenu(primaryStage);
+        PauseMenu pauseMenu = new PauseMenu(primaryStage, grid, village);
         Button[] buttons = pauseMenu.implementButtons(pauseContainer, this::switchToStartMenu);
         Button resumeButton = buttons[0];
         Button returnHomeMenu = buttons[1];
@@ -297,8 +327,9 @@ public class Main extends Application {
     }
 
     // Méthode pour passer à la scène de combat
-    private void switchToFight() {
+    public void switchToFight() {
         initializeCombat();
+        grid.stopAllProduction();
         primaryStage.setScene(sceneFight);
     }
 
@@ -308,6 +339,7 @@ public class Main extends Application {
         System.out.println("Switched to Gestion scene");
         village.addInventory(new Well());
         grid.startAllProduction();
+        village.startWeek();
     }
 
     // Méthode pour passer à la scène du menu principal
@@ -326,14 +358,15 @@ public class Main extends Application {
     }
 
     public void refreshTileMenu() {
-        if (village == null)
-            return;
-        ScrollPane tileMenu = village.getInventoryMenu();
-        BorderPane root = (BorderPane) sceneGestion.getRoot();
-        root.setBottom(tileMenu);
+        if (gestionRoot != null) {
+            gestionRoot.setBottom(village.getInventoryMenu());
+        }
     }
+
+
 
     public static void main(String[] args) {
         launch(args);
     }
+
 }

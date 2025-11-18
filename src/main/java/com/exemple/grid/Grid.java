@@ -15,11 +15,11 @@ public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int CELL_SIZE = 140;  // Augmenté de 100 à 180
-    private static final int H_GAP = 46;       // Espacement horizontal
-    private static final int V_GAP = 46;       // Espacement vertical
-    private static final int LAYOUT_X = 130;   // Position X sur l'écran
-    private static final int LAYOUT_Y = 160;   // Position Y sur l'écran
+    private static final int CELL_SIZE = 120;
+    private static final int H_GAP = 33;
+    private static final int V_GAP = 21;
+    private static final int LAYOUT_X = 94;
+    private static final int LAYOUT_Y = 15;
 
     public Grid(int rows, int cols) {
         this.rows = rows;
@@ -58,13 +58,29 @@ public class Grid {
         gridPane.setHgap(H_GAP);
         gridPane.setVgap(V_GAP);
 
+        int index = 0;
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
                 Button btn = new Button();
+                cell.setButtonAttributed(btn);
                 btn.setMinSize(CELL_SIZE, CELL_SIZE);
                 btn.setMaxSize(CELL_SIZE, CELL_SIZE);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
+                switch (index) {
+                    case 0:
+                        cell.setTile(new CityHall(village));
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                    case 1:
+                        cell.setTile(new Tavern());
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                    case 2:
+                        cell.setTile(new Shop());
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                }
 
                 // Drag over: indique qu'on peut déposer ici
                 btn.setOnDragOver((DragEvent event) -> {
@@ -93,24 +109,30 @@ public class Grid {
                                 cell.setTile(tile);
                                 if (tile instanceof ProductiveTile) {
                                     ((ProductiveTile) tile).startProduction();
+                                    ((ProductiveTile) tile).setVillage(village);
+                                    ((ProductiveTile) tile).setCellAttributed(cell);
+                                    btn.setWrapText(true);
+                                    btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();
                             }
                         }
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;";
+                        if (cell.getTile() instanceof ProductiveTile) {
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 20px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                        }
+                        btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
                     }
                 });
-
-                // Click = retirer la tuile
                 btn.setOnAction(e -> {
-                    if (cell.isOccupied()) {
-                        cell.setTile(null);
-                        btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black;");
+                    if (cell.getTile() instanceof CityHall){
+                        ((CityHall) cell.getTile()).lvlUp();
                     }
                 });
                 gridPane.add(btn, c, r);
+                index++;
             }
         }
 
@@ -124,8 +146,10 @@ public class Grid {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
-                if (cell.isOccupied() && cell.getTile() instanceof ProductiveTile) {
-                    ((ProductiveTile) cell.getTile()).stopProduction();
+                if (cell.isOccupied()) {
+                    if (cell.getTile() instanceof ProductiveTile) {
+                        ((ProductiveTile) cell.getTile()).forceStopProduction();
+                    }
                 }
             }
         }
