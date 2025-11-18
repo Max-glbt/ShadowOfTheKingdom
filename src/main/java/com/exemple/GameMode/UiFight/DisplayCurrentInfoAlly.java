@@ -92,11 +92,13 @@ public class DisplayCurrentInfoAlly {
                 icon.setClip(clip);
 
                 icon.setOnMouseClicked(e -> {
-                    if (skill.getName().equals("Swap")) {
+                    if (skill.getName().equals("Swap") || skill.getName().equals("Give mana")) {
                         currentAlly = ally;
                         pendingSwapSkill = skill;
                         isWaitingForSwapTarget = true;
-                    } else if (!combatLogic.getEnnemiesList().isEmpty()) {
+
+                    }
+                    else if (!combatLogic.getEnnemiesList().isEmpty()) {
                         combatLogic.executeAction(ally, skill, combatLogic.getEnnemiesList());
                     }
                 });
@@ -127,6 +129,7 @@ public class DisplayCurrentInfoAlly {
     }
 
     public void onAllyClicked(Ally clickedAlly) {
+        System.out.println("Ally cliqué: " + clickedAlly.getName());
         if (isWaitingForSwapTarget && currentAlly != null && pendingSwapSkill != null) {
             if (clickedAlly != currentAlly) {
                 List<com.exemple.character.Character> target = new ArrayList<>();

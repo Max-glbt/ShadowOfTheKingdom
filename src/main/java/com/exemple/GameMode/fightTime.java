@@ -82,7 +82,8 @@ public class fightTime {
         combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
 
         if (current != null && current.isStunned()) {
-            actionChat.addMessage(current.GetName() + " est étourdi et ne peut pas agir !");
+            String name = current instanceof Ally ? ((Ally) current).getName() : current.getClass().getSimpleName();
+            actionChat.addMessage(name + " est étourdi et ne peut pas agir !");
 
             PauseTransition pause = new PauseTransition(Duration.seconds(1));
             pause.setOnFinished(event -> nextTurn());
@@ -99,6 +100,10 @@ public class fightTime {
                 executeSwap((Ally) actor, (Ally) targets.get(0));
             }
             return;
+        }
+
+        if (skill.getName().equals("Give mana")){
+
         }
 
         String actorName = actor instanceof Ally ? ((Ally) actor).getName() : actor.getClass().getSimpleName();
