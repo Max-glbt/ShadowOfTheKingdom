@@ -24,5 +24,13 @@ public class Mage extends Ally{
                 new int[]{20, 25, 30}, // weekly cost
                 new int[]{30, 40, 50} // training cost
         );
+        setAllStats();
+    }
+
+    @Override
+    public void setAllStats(){
+        hp = (int)Math.floor(23 + (2 * level));
+        attack = (int)Math.floor(5 + (2 / level));
+        defense = (int)Math.floor(8 + (2 / level));
     }
 }

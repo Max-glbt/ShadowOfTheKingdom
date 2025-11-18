@@ -96,4 +96,6 @@ public abstract class Character {
     public void setStunned(boolean stunned) {
         this.isStunned = stunned;
     }
+
+    public void setAllStats(){}
 }

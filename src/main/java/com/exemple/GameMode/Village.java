@@ -258,6 +258,7 @@ public class Village {
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
         addInventory(new Well());
         addInventory(new Mine());
+        addInventory(new TrainingGround());
         addInventory(new Forest());
         addInventory(new Forest());
         addInventory(new Forest());

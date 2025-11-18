@@ -4,20 +4,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 import com.exemple.character.Ally;
-import com.exemple.GameMode.Village;
 
 public class TrainingGround extends ProductiveTile{
-    private Village village;
     private Ally allyInTraining;
 
     public TrainingGround(){
         super(0, new ArrayList<>(Arrays.asList(0,0,0,0)), 40, 0, "TrainingGround");
-        stopTottalyProduction();
         imagePath = "/assets/tiles/productiveTiles/trainingGround.png";
-    }
-
-    public void setVillage(Village village){
-        this.village = village;
     }
 
     public void setAllyInTraining(Ally allyInTraining) {
@@ -28,6 +21,18 @@ public class TrainingGround extends ProductiveTile{
     public void removeAllyInTraining(){
         allyInTraining = null;
         stopTottalyProduction();
+    }
+
+    public String getAllyName(){
+        if (allyInTraining == null){
+            return "Personne n'";
+        } else {
+            return allyInTraining.getName()+" ";
+        }
+    }
+
+    public void giveExp(){
+        allyInTraining.gainExp(1);
     }
 
     public void stopTottalyProduction(){

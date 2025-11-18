@@ -134,11 +134,16 @@ public class Grid {
                                 cell.setTile(tile);
 
                                 if (tile instanceof ProductiveTile) {
-                                    ((ProductiveTile) tile).startProduction();
+                                    if (tile instanceof TrainingGround){
+                                        ((TrainingGround) tile).setVillage(village);
+                                        btn.setText(((TrainingGround) tile).getAllyName() + "est en entraînement");
+                                    } else {
+                                        ((ProductiveTile) tile).startProduction();
+                                        btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                                    }
                                     ((ProductiveTile) tile).setVillage(village);
                                     ((ProductiveTile) tile).setCellAttributed(cell);
                                     btn.setWrapText(true);
-                                    btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();
@@ -146,7 +151,7 @@ public class Grid {
                         }
                         String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;";
                         if (cell.getTile() instanceof ProductiveTile) {
-                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 20px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 18px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
                         }
                         btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
