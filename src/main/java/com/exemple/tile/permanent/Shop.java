@@ -1,4 +1,6 @@
 package com.exemple.tile.permanent;
+import com.exemple.Main;
+
 
 import com.exemple.tile.*;
 import com.exemple.tile.production.*;
@@ -28,6 +30,7 @@ public class Shop extends PermanentTiles {
     private Village village;
     private Random random;
     private Label goldLabel;
+    private Main main;
 
     private static final int WATER_SELL_PRICE = 5;
     private static final int FOOD_SELL_PRICE = 5;
@@ -61,6 +64,10 @@ public class Shop extends PermanentTiles {
 
     public void setGoldLabel(Label goldLabel) {
         this.goldLabel = goldLabel;
+    }
+
+    public void setMain(Main main) {
+        this.main = main;
     }
 
     public List<ProductiveTile> randomTiles() {
@@ -234,7 +241,7 @@ public class Shop extends PermanentTiles {
             gainLabel.setText("+" + gainTotal + "g");
         });
 
-        Button venteButton = new Button("$");
+        Button venteButton = new Button("Vendre");
         venteButton.setStyle(
                 "-fx-background-color: rgba(76,175,80,0.6);" +
                         "-fx-text-fill: white;" +
@@ -585,6 +592,11 @@ public class Shop extends PermanentTiles {
                 gainTotal += prixVente;
 
                 village.removeInventory(tile);
+
+                // Rafraîchir le menu des tuiles si main est disponible
+                if (main != null) {
+                    main.refreshTileMenu();
+                }
 
                 System.out.println(tile.getName() + " vendu pour " + prixVente + " gold");
             }

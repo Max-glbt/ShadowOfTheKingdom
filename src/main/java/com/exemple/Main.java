@@ -401,6 +401,7 @@ public class Main extends Application {
     public void openShopMenu() {
         Shop shop = new Shop();
         shop.setVillage(game.getVillage());
+        shop.setMain(this);
         if (game.getVillage().getGoldLabel() != null) {
             shop.setGoldLabel(game.getVillage().getGoldLabel());
         }

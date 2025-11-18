@@ -21,6 +21,7 @@ import javafx.scene.control.Label;
 import javafx.application.Platform;
 import java.util.Timer;
 import java.util.TimerTask;
+import com.exemple.tile.permanent.shop;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -149,10 +150,6 @@ public class Village {
     public void setGold(int gold) {
         this.gold += gold;
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
-        // Mettre à jour le label si il existe
-        //if (goldLabel != null) {
-            //goldLabel.setText("Or : " + this.gold);
-        //}
     }
 
     public void setGoldLabel(Label goldLabel) {
@@ -191,6 +188,7 @@ public class Village {
 
     public void removeInventory(Tile tile) {
         inventory.remove(tile);
+        refreshInventoryDisplay(); // ← AJOUTÉ : Rafraîchir l'affichage après suppression
     }
 
     public void initInventory() {
@@ -243,7 +241,53 @@ public class Village {
             event.consume();
         });
         inventoryMenu.getChildren().add(tileButton);
-        main.refreshTileMenu();
+    }
+
+    // ← NOUVELLE MÉTHODE : Rafraîchir l'affichage de l'inventaire
+    public void refreshInventoryDisplay() {
+        Platform.runLater(() -> {
+            // Vider le menu actuel
+            inventoryMenu.getChildren().clear();
+
+            // Recréer tous les boutons à partir de l'inventaire
+            for (Tile tile : inventory) {
+                String name = tile.getName();
+                Button tileButton = new Button();
+                tileButton.setMinSize(80, 80);
+                tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+
+                // Drag détecté
+                tileButton.setOnDragDetected(event -> {
+                    currentDraggedButton = tileButton;
+                    currentDraggedTile = tile;
+                    Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
+                    ClipboardContent content = new ClipboardContent();
+                    content.putString(name);
+                    db.setContent(content);
+
+                    // Créer une image du bouton pour le drag
+                    SnapshotParameters params = new SnapshotParameters();
+                    params.setFill(Color.TRANSPARENT);
+                    WritableImage snapshot = tileButton.snapshot(params, null);
+                    db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
+                    indexButtonMenu = inventoryMenu.getChildren().indexOf(tileButton);
+                    inventoryMenu.getChildren().remove(tileButton);
+                    event.consume();
+                });
+
+                tileButton.setOnDragDone(event -> {
+                    if (currentDraggedButton != null && !dropSuccessful) {
+                        inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
+                        removeInventory(currentDraggedTile);
+                    }
+                    currentDraggedButton = null;
+                    dropSuccessful = false;
+                    event.consume();
+                });
+
+                inventoryMenu.getChildren().add(tileButton);
+            }
+        });
     }
 
     public Village(Main main){
@@ -391,6 +435,8 @@ public class Village {
             weekTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
+                    lastTimePassingTime = System.currentTimeMillis();
+                    randomTiles();
                     endWeek();
                     System.out.println("Week ended");
                 }
