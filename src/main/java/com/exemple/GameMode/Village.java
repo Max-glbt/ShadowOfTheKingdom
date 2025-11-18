@@ -17,6 +17,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.application.Platform;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -66,7 +67,7 @@ public class Village {
     private Label woodLabel = new Label("0");
     private Label stoneLabel = new Label("0");
     private Label goldLabel = new Label("0");
-    
+
     // Variables to display taxes
     private Label waterTaxLabel = new Label("0");
     private Label foodTaxLabel = new Label("0");
@@ -92,6 +93,10 @@ public class Village {
 
     public int getGold() {
         return gold;
+    }
+
+    public Label getGoldLabel() {
+        return goldLabel;
     }
 
     public int getWeek() {
@@ -120,7 +125,6 @@ public class Village {
 
     // --- End getters ---
 
-
     // --- Setters ---
     public void setWater(int water) {
         this.water += water;
@@ -145,6 +149,17 @@ public class Village {
     public void setGold(int gold) {
         this.gold += gold;
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
+        // Mettre à jour le label si il existe
+        //if (goldLabel != null) {
+            //goldLabel.setText("Or : " + this.gold);
+        //}
+    }
+
+    public void setGoldLabel(Label goldLabel) {
+        this.goldLabel = goldLabel;
+        if (goldLabel != null) {
+            goldLabel.setText("Or : " + this.gold);
+        }
     }
 
     public void setTaxes(){
@@ -152,7 +167,7 @@ public class Village {
         taxes.set(1, taxes.get(1) + 75);
         taxes.set(2, taxes.get(2) + 75);
         taxes.set(3, taxes.get(3) + 50);
-        
+
         // Mettre à jour l'affichage des taxes
         Platform.runLater(() -> {
             waterTaxLabel.setText("-" + taxes.get(0));
@@ -161,11 +176,17 @@ public class Village {
             stoneTaxLabel.setText("-" + taxes.get(3));
         });
     }
+
     // --- End Setters ---
 
     public void addInventory(Tile tile) {
         inventory.add(tile);
         setInventory(tile);
+    }
+
+    public void addAlly(Ally ally) {
+        allies.add(ally);
+        System.out.println("Allié recruté : " + ally.getClass().getSimpleName());
     }
 
     public void removeInventory(Tile tile) {
@@ -175,14 +196,14 @@ public class Village {
     public void initInventory() {
         inventoryMenu.setPadding(new Insets(10));
         inventoryMenu.setStyle("-fx-background-color: #dddddd;");
-        inventoryMenu.setPrefWrapLength(400); // Largeur avant retour à la ligne
-        
+        inventoryMenu.setPrefWrapLength(400);
         inventoryScrollPane.setContent(inventoryMenu);
         inventoryScrollPane.setPrefHeight(100);
         inventoryScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         inventoryScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         inventoryScrollPane.setFitToWidth(true);
     }
+
     public void notifyDropSuccess() {
         dropSuccessful = true;
     }
@@ -212,7 +233,6 @@ public class Village {
             event.consume();
         });
 
-        // Drag terminé - remettre la tuile si le drop a échoué
         tileButton.setOnDragDone(event -> {
             if (currentDraggedButton != null && !dropSuccessful) {
                 inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
@@ -257,7 +277,7 @@ public class Village {
         ressourceBar.setPadding(new Insets(10));
         ressourceBar.setStyle("-fx-background-color: #dddddd;");
         ressourceBar.setPrefHeight(80);
-        
+
         HBox statsContainer = new HBox(50);
         statsContainer.setMaxWidth(Double.MAX_VALUE);
 
@@ -266,19 +286,19 @@ public class Village {
         woodLabel.setStyle("-fx-font-size: 18px;");
         stoneLabel.setStyle("-fx-font-size: 18px;");
         goldLabel.setStyle("-fx-font-size: 18px;");
-        
+
         // Style des taxes (plus petit et rouge)
         waterTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
         foodTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
         woodTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
         stoneTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
-        
+
         // Initialiser les valeurs des taxes
         waterTaxLabel.setText("-" + taxes.get(0));
         foodTaxLabel.setText("-" + taxes.get(1));
         woodTaxLabel.setText("-" + taxes.get(2));
         stoneTaxLabel.setText("-" + taxes.get(3));
-        
+
         // Water
         VBox waterContainer = new VBox(5);
         waterContainer.setAlignment(javafx.geometry.Pos.CENTER);
@@ -289,7 +309,7 @@ public class Village {
         waterIcon.setFitHeight(50);
         waterBox.getChildren().addAll(waterIcon, waterLabel);
         waterContainer.getChildren().addAll(waterBox, waterTaxLabel);
-        
+
         // Food
         VBox foodContainer = new VBox(5);
         foodContainer.setAlignment(javafx.geometry.Pos.CENTER);
@@ -300,7 +320,7 @@ public class Village {
         foodIcon.setFitHeight(50);
         foodBox.getChildren().addAll(foodIcon, foodLabel);
         foodContainer.getChildren().addAll(foodBox, foodTaxLabel);
-        
+
         // Wood
         VBox woodContainer = new VBox(5);
         woodContainer.setAlignment(javafx.geometry.Pos.CENTER);
@@ -311,7 +331,7 @@ public class Village {
         woodIcon.setFitHeight(50);
         woodBox.getChildren().addAll(woodIcon, woodLabel);
         woodContainer.getChildren().addAll(woodBox, woodTaxLabel);
-        
+
         // Stone
         VBox stoneContainer = new VBox(5);
         stoneContainer.setAlignment(javafx.geometry.Pos.CENTER);
@@ -322,7 +342,7 @@ public class Village {
         stoneIcon.setFitHeight(50);
         stoneBox.getChildren().addAll(stoneIcon, stoneLabel);
         stoneContainer.getChildren().addAll(stoneBox, stoneTaxLabel);
-        
+
         // Gold (pas de taxe)
         VBox goldContainer = new VBox(5);
         goldContainer.setAlignment(javafx.geometry.Pos.CENTER);
@@ -333,13 +353,13 @@ public class Village {
         goldIcon.setFitHeight(50);
         goldBox.getChildren().addAll(goldIcon, goldLabel);
         goldContainer.getChildren().add(goldBox);
-        
+
         HBox.setHgrow(waterContainer, javafx.scene.layout.Priority.ALWAYS);
         HBox.setHgrow(foodContainer, javafx.scene.layout.Priority.ALWAYS);
         HBox.setHgrow(woodContainer, javafx.scene.layout.Priority.ALWAYS);
         HBox.setHgrow(stoneContainer, javafx.scene.layout.Priority.ALWAYS);
         HBox.setHgrow(goldContainer, javafx.scene.layout.Priority.ALWAYS);
-        
+
         statsContainer.getChildren().addAll(waterContainer, foodContainer, woodContainer, stoneContainer, goldContainer);
         ressourceBar.getChildren().add(statsContainer);
     }

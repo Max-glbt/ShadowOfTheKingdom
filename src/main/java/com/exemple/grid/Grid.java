@@ -10,6 +10,7 @@ import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.GameMode.*;
+import com.exemple.Main;
 
 public class Grid {
     private final int rows;
@@ -21,12 +22,13 @@ public class Grid {
     private static final int LAYOUT_X = 94;
     private static final int LAYOUT_Y = 15;
 
+    private Main mainApp; // Référence vers Main
+
     public Grid(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.cells = new Cell[rows][cols];
 
-        // Initialiser chaque cellule
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 cells[r][c] = new Cell(r, c);
@@ -34,9 +36,14 @@ public class Grid {
         }
     }
 
+    // AJOUT : setter pour Main
+    public void setMainApp(Main mainApp) {
+        this.mainApp = mainApp;
+    }
+
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
-            return false; // impossible de placer ici
+            return false;
         }
         cells[row][col].setTile(tile);
         return true;
@@ -82,7 +89,7 @@ public class Grid {
                         break;
                 }
 
-                // Drag over: indique qu'on peut déposer ici
+                // Drag over
                 btn.setOnDragOver((DragEvent event) -> {
                     if (event.getGestureSource() != btn && event.getDragboard().hasString()) {
                         event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
@@ -98,15 +105,34 @@ public class Grid {
                     }
                     if (db.hasString()) {
                         String tileName = db.getString();
+                        Tile tile = null;
+
                         try {
+                            // Essayer permanent d'abord
                             Class<?> tileClass = Class.forName("com.exemple.tile.permanent." + tileName);
-                            Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                            tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                             cell.setTile(tile);
+
+                            if (tile instanceof PermanentTiles) {
+                                PermanentTiles permTile = (PermanentTiles) tile;
+
+                                if (permTile instanceof Tavern) {
+                                    ((Tavern) permTile).setVillage(village);
+                                }
+                                btn.setOnMouseClicked(e -> {
+                                    if (mainApp != null) {
+                                        mainApp.afficherMenuTile(permTile);
+                                    }
+                                });
+                            }
+
                         } catch (Exception ex1) {
                             try {
+                                // Sinon essayer production
                                 Class<?> tileClass = Class.forName("com.exemple.tile.production." + tileName);
-                                Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                                tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                                 cell.setTile(tile);
+
                                 if (tile instanceof ProductiveTile) {
                                     ((ProductiveTile) tile).startProduction();
                                     ((ProductiveTile) tile).setVillage(village);
@@ -131,6 +157,7 @@ public class Grid {
                         ((CityHall) cell.getTile()).lvlUp();
                     }
                 });
+
                 gridPane.add(btn, c, r);
                 index++;
             }

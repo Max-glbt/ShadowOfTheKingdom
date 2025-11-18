@@ -8,6 +8,8 @@ import com.exemple.character.enemies.*;
 import com.exemple.character.skills.*;
 import com.exemple.character.Skills;
 import com.exemple.grid.*;
+import com.exemple.tile.Tile;
+import com.exemple.tile.PermanentTiles;
 import com.exemple.tile.production.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -23,6 +25,22 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.Group;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
+import com.exemple.tile.production.Forest;
+
+// Import needed for drag and drop
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
+
+// Import gameMode
+import com.exemple.tile.permanent.Shop;
+import com.exemple.GameMode.*;
+import com.exemple.tile.permanent.Tavern;
+import com.exemple.GameMode.Village;
 
 public class Main extends Application {
 
@@ -51,6 +69,7 @@ public class Main extends Application {
         this.primaryStage = stage;
         this.game = new Game();
         this.village = new Village(this);
+        game.setVillage(village);
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
@@ -99,15 +118,37 @@ public class Main extends Application {
         root.getChildren().addAll(background, buttonContainer);
 
         Scene scene = new Scene(root, WIDTH, HEIGHT);
-
         menu.implementKeyListener(scene, this::switchToGestion);
 
         background.fitWidthProperty().bind(scene.widthProperty());
         background.fitHeightProperty().bind(scene.heightProperty());
 
-
         return scene;
     }
+
+
+    public void afficherMenuTile(PermanentTiles tile) {
+        // Récupérer le conteneur principal de la scène de gestion
+        StackPane mainContainer = (StackPane) sceneGestion.getRoot();
+
+        // Créer le menu overlay
+        StackPane menuOverlay = tile.MenuTile(0, 0);
+
+        // Ajouter le menu AU-DESSUS de tout
+        mainContainer.getChildren().add(menuOverlay);
+
+        // Le menu se ferme automatiquement via le bouton ✕ dans Tavern.java
+        // qui fait : overlay.setVisible(false); overlay.setManaged(false);
+
+        // Optionnel : retirer complètement le menu quand il devient invisible
+        menuOverlay.visibleProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal) {
+                mainContainer.getChildren().remove(menuOverlay);
+            }
+        });
+    }
+
+// ET dans buildGestionScene(), modifiez la partie clavier comme ceci :
 
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
@@ -129,12 +170,15 @@ public class Main extends Application {
         gestionRoot.setBottom(village.getInventoryMenu());
         gestionRoot.setTop(village.getRessourceBar());
 
+        // Créer un overlay de pause (invisible au départ)
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
 
         // Mettre le background derrière tout
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(background, gestionRoot, pauseOverlay);
+        mainContainer.setFocusTraversable(true);
+        mainContainer.requestFocus();
 
         Scene scene = new Scene(mainContainer);
 
@@ -147,6 +191,10 @@ public class Main extends Application {
             if (event.getCode() == KeyCode.C) {
                 System.out.println("Touche C détectée !");
                 switchToFight();
+            } else if (event.getCode() == KeyCode.H) {
+                openTavernMenu();
+            } else if (event.getCode() == KeyCode.K) {
+                openShopMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
@@ -162,6 +210,7 @@ public class Main extends Application {
         });
 
         scene.getRoot().setFocusTraversable(true);
+        scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
         return scene;
     }
@@ -195,11 +244,11 @@ public class Main extends Application {
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
-                System.out.println("pauseOverlay.isVisible() = " + pauseOverlay.isVisible());
             }
         });
 
-        scene.getRoot().setFocusTraversable(true);
+        mainContainer.setFocusTraversable(true);
+        mainContainer.requestFocus();
 
         return scene;
     }
@@ -228,14 +277,12 @@ public class Main extends Application {
 
         VBox buttonContainer = new VBox(20);
         buttonContainer.setAlignment(Pos.CENTER);
-
         buttonContainer.getChildren().addAll(resumeButton, returnHomeMenu, quitButton);
 
         StackPane menuStack = new StackPane();
         menuStack.getChildren().addAll(menuBackground, buttonContainer);
 
         pauseContainer.getChildren().addAll(darkOverlay, menuStack);
-
         return pauseContainer;
     }
 
@@ -313,6 +360,12 @@ public class Main extends Application {
         }
     }
 
+    public void openTavernMenu() {
+        Tavern tavern = new Tavern();
+        tavern.setVillage(game.getVillage());
+        afficherMenuTile(tavern);
+    }
+
     public void switchToFight() {
         initializeCombat();
         grid.stopAllProduction();
@@ -322,8 +375,6 @@ public class Main extends Application {
     public void switchToGestion() {
         primaryStage.setScene(sceneGestion);
         game.endCombat();
-        System.out.println("Switched to Gestion scene");
-        village.addInventory(new Well());
         grid.startAllProduction();
         village.startWeek();
     }
@@ -331,7 +382,6 @@ public class Main extends Application {
     public void switchToStartMenu() {
         primaryStage.setScene(sceneMainMenu);
         game.startScene();
-        System.out.println("Start Pause Menu scene");
 
     }
 
@@ -348,6 +398,14 @@ public class Main extends Application {
         }
     }
 
+    public void openShopMenu() {
+        Shop shop = new Shop();
+        shop.setVillage(game.getVillage());
+        if (game.getVillage().getGoldLabel() != null) {
+            shop.setGoldLabel(game.getVillage().getGoldLabel());
+        }
+        afficherMenuTile(shop);
+    }
 
 
     public static void main(String[] args) {
