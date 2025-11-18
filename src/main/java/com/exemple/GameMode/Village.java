@@ -28,6 +28,7 @@ import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.Main;
+import com.exemple.character.Ally;
 
 public class Village {
     private int water = 10000;
@@ -36,7 +37,7 @@ public class Village {
     private int stone = 10000;
     private int gold = 10000;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
-    // mettre les variables pour les alliés
+    private ArrayList<Ally> allies = new ArrayList<Ally>();
     private int week;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private ScrollPane inventoryScrollPane = new ScrollPane();
@@ -112,6 +113,11 @@ public class Village {
     public VBox getRessourceBar() {
         return ressourceBar;
     }
+
+    public ArrayList<Ally> getAllies() {
+        return allies;
+    }
+
     // --- End getters ---
 
 
