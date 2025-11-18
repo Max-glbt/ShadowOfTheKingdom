@@ -17,6 +17,8 @@ import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.stage.Screen;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.input.KeyCode;
 import javafx.scene.Group;
 import javafx.geometry.Pos;
@@ -217,7 +219,6 @@ public class Main extends Application {
 
         StackPane pauseContainer = new StackPane();
 
-        PauseMenu pauseMenu = new PauseMenu(primaryStage);
         // Initiation des 3 boutons
         PauseMenu pauseMenu = new PauseMenu(primaryStage, grid, village);
         Button[] buttons = pauseMenu.implementButtons(pauseContainer, this::switchToStartMenu);
