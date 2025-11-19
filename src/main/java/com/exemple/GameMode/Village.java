@@ -30,6 +30,7 @@ import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.Main;
 import com.exemple.character.Ally;
+import com.exemple.character.allies.*;
 
 public class Village {
     private int water = 10000;
@@ -56,7 +57,7 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 100000;
+    protected static final long weekCycle = 10000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
@@ -256,6 +257,7 @@ public class Village {
         Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
         Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
+        addAlly(new Paladin(1));
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new TrainingGround());
@@ -366,10 +368,14 @@ public class Village {
     }
 
     public void consumeRessources(ArrayList<Integer> ressources){
-        setWater(-ressources.get(0));
-        setFood(-ressources.get(1));
-        setWood(-ressources.get(2));
-        setStone(-ressources.get(3));
+        if (ressources.size() >= 4) {
+            setWater(-ressources.get(0));
+            setFood(-ressources.get(1));
+            setWood(-ressources.get(2));
+            setStone(-ressources.get(3));
+        } else {
+            System.err.println("Erreur: La liste des ressources doit contenir au moins 4 éléments. Taille actuelle: " + ressources.size());
+        }
     }
 
     public void startWeek(){

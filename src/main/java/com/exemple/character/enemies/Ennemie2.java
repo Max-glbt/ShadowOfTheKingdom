@@ -1,18 +1,25 @@
 package com.exemple.character.enemies;
 import com.exemple.character.Ennemies;
 import com.exemple.character.Skills;
+import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
 
 public class Ennemie2 extends Ennemies {
 
-    public Ennemie2(int hp,
-                    int attack,
-                    int defense,
-                    int mana,
-                    Skills[] skills,
-                    int level,
-                    Image sprite) {
-        super(hp, attack, defense, mana, skills, level, sprite);
+    public Ennemie2(int level, Image sprite) {
+        super(33, 9, 11, 10, new Skills[]{new skillAttack(9), new skillSlash(9), new skillSlashZone(8)}, level, sprite);
+        setAllStats();
+    }
+
+    @Override
+    public void setAllStats(){
+        buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
+        hp = (int)Math.floor(33 + (2 * level));
+        attack = (int)Math.floor(9 + (level / 2));
+        defense = (int)Math.floor(11 + (level / 2));
+        skills[0].setDamage((int)Math.floor(9 + (level / 2)));
+        skills[1].setDamage((int)Math.floor(9 + (1 * level) + buffStatEveryFiveLvl));
+        skills[2].setDamage((int)Math.floor(8 + (1 * level) + buffStatEveryFiveLvl));
     }
 }

@@ -158,7 +158,7 @@ public class Main extends Application {
         background.setSmooth(true);
         background.setMouseTransparent(true);
 
-        grid = new Grid(4, 4);
+        grid = new Grid(4, 4, this);
         GridPane gridPane = grid.setGridPane(village);
 
         // Créer un Pane pour la grid au centre
@@ -290,27 +290,17 @@ public class Main extends Application {
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
 
-        combatLogic.getPlayerTeam().add(new Paladin());
-        combatLogic.getPlayerTeam().add(new Warrior());
-        combatLogic.getPlayerTeam().add(new Healer());
-        combatLogic.getPlayerTeam().add(new Mage());
+        combatLogic.setPLayerTeam(village.getAllies());
+
 
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie1(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie2(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie3(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie4(7, new Image("/assets/sprite-heal-fight.png")));
 
         DisplayActionTchat actionChat = new DisplayActionTchat(combatRoot);
         combatLogic.setActionChat(actionChat);

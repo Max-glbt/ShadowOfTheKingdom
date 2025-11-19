@@ -24,10 +24,11 @@ public class Grid {
 
     private Main mainApp; // Référence vers Main
 
-    public Grid(int rows, int cols) {
+    public Grid(int rows, int cols, Main mainApp) {
         this.rows = rows;
         this.cols = cols;
         this.cells = new Cell[rows][cols];
+        this.mainApp = mainApp;
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -160,6 +161,11 @@ public class Grid {
                 btn.setOnAction(e -> {
                     if (cell.getTile() instanceof CityHall){
                         ((CityHall) cell.getTile()).lvlUp();
+                    } else if (cell.getTile() instanceof TrainingGround) {
+                        ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
+                        System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
+                    } else if (cell.getTile() instanceof Tavern) {
+                        mainApp.openTavernMenu();
                     }
                 });
 

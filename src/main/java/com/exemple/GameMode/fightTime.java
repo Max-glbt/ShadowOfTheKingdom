@@ -43,6 +43,11 @@ public class fightTime {
         return (fightOrder.isEmpty() || currentTurn >= fightOrder.size()) ? null : fightOrder.get(currentTurn);
     }
 
+    public void setPLayerTeam(List<Ally> playerTeam) {
+        this.playerTeam.clear();
+        this.playerTeam.addAll(playerTeam);
+    }
+
     /** Défini l'ordre de jeu en alternant alliés et ennemis par niveau **/
     public void setFightOrder() {
         List<Ally> sortedPlayers = new ArrayList<>(playerTeam);

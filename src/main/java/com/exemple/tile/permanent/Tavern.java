@@ -58,8 +58,10 @@ public class Tavern extends PermanentTiles {
 
         for (int i = 0; i < Math.min(3, copie.size()); i++) {
             try {
-                Ally personnage = copie.get(i).getDeclaredConstructor().newInstance();
+                int level = random.nextInt(village != null ? village.getWeek() : 1) + 1;
+                Ally personnage = copie.get(i).getDeclaredConstructor(int.class).newInstance(level);
                 personnages.add(personnage);
+                System.out.println("Personnage créé : " + personnage.getName() + " (Level " + level + ")");
             } catch (Exception e) {
                 System.err.println("Erreur lors de la création du personnage : " + e.getMessage());
             }

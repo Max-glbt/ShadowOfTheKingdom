@@ -74,11 +74,16 @@ public class Ally extends Character{
         return trainingCost;
     }
 
+
+    public void setIsTraining(boolean isTraining){
+        this.isTraining = isTraining;
+    }
+
     public void setExp(int exp){
         this.exp = exp;
         if (this.exp >= this.maxExp){
             levelUp();
-        })
+        }
     }
 
     public void levelUp(){

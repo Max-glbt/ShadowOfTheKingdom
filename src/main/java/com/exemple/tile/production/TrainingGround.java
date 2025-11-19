@@ -15,10 +15,14 @@ public class TrainingGround extends ProductiveTile{
 
     public void setAllyInTraining(Ally allyInTraining) {
         this.allyInTraining = allyInTraining;
+        allyInTraining.setIsTraining(true);
+        cost = new ArrayList<>(Arrays.asList(Arrays.stream(allyInTraining.getTrainingCost()).boxed().toArray(Integer[]::new)));
+        cellAttributed.changeTextButton();
         startProduction();
     }
 
     public void removeAllyInTraining(){
+        allyInTraining.setIsTraining(false);
         allyInTraining = null;
         stopTottalyProduction();
     }
@@ -32,7 +36,7 @@ public class TrainingGround extends ProductiveTile{
     }
 
     public void giveExp(){
-        allyInTraining.gainExp(1);
+        allyInTraining.setExp(allyInTraining.getMaxExp() / 2);
     }
 
     public void stopTottalyProduction(){
@@ -50,6 +54,6 @@ public class TrainingGround extends ProductiveTile{
     @Override
     public void getRessources() {
         super.getRessources();
-
+        giveExp();
     }
 }
