@@ -12,6 +12,7 @@ import com.exemple.tile.Tile;
 import com.exemple.tile.PermanentTiles;
 import com.exemple.tile.production.*;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.image.*;
 import javafx.scene.control.*;
@@ -44,8 +45,8 @@ import com.exemple.GameMode.Village;
 
 public class Main extends Application {
 
-    private static final int WIDTH = 1920;
-    private static final int HEIGHT = 1080;
+    private static final int WIDTH = 1280;
+    private static final int HEIGHT = 720;
     private Village village;
     private Grid grid;
     private Game game;
@@ -86,14 +87,10 @@ public class Main extends Application {
         double screenWidth = screenBounds.getWidth();
         double screenHeight = screenBounds.getHeight();
 
-        // Utiliser 90% de la taille de l'écran
-        double windowWidth = Math.min(WIDTH, screenWidth * 0.9);
-        double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
-
         stage.setTitle("Shadow of the Kingdom");
-        stage.setWidth(windowWidth);
-        stage.setHeight(windowHeight);
-        stage.setResizable(true);
+        stage.setWidth(WIDTH);
+        stage.setHeight(HEIGHT);
+        stage.setResizable(false);
         stage.setScene(sceneMainMenu);
         stage.show();
     }
@@ -161,12 +158,9 @@ public class Main extends Application {
         grid = new Grid(4, 4, this);
         GridPane gridPane = grid.setGridPane(village);
 
-        // Créer un Pane pour la grid au centre
-        Pane centerPane = new Pane();
-        centerPane.getChildren().add(gridPane);
-
         gestionRoot = new BorderPane();
-        gestionRoot.setCenter(centerPane);
+        gestionRoot.setCenter(gridPane);
+        BorderPane.setMargin(gridPane, new Insets(120, 0, 0, 236));
         gestionRoot.setBottom(village.getInventoryMenu());
         gestionRoot.setTop(village.getRessourceBar());
 
@@ -177,12 +171,9 @@ public class Main extends Application {
         // Mettre le background derrière tout
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(background, gestionRoot, pauseOverlay);
-        mainContainer.setFocusTraversable(true);
-        mainContainer.requestFocus();
 
-        Scene scene = new Scene(mainContainer);
-
-        // Binding dynamique pour le background
+        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
+        
         background.fitWidthProperty().bind(scene.widthProperty());
         background.fitHeightProperty().bind(scene.heightProperty());
 
@@ -209,7 +200,7 @@ public class Main extends Application {
             }
         });
 
-        scene.getRoot().setFocusTraversable(true);
+        mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
         return scene;
@@ -396,7 +387,6 @@ public class Main extends Application {
         }
         afficherMenuTile(shop);
     }
-
 
     public static void main(String[] args) {
         launch(args);

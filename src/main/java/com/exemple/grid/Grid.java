@@ -16,9 +16,9 @@ public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int CELL_SIZE = 120;
-    private static final int H_GAP = 33;
-    private static final int V_GAP = 21;
+    private static final int CELL_SIZE = 80;
+    private static final int H_GAP = 15;
+    private static final int V_GAP = 10;
     private static final int LAYOUT_X = 94;
     private static final int LAYOUT_Y = 15;
 
@@ -173,9 +173,6 @@ public class Grid {
                 index++;
             }
         }
-
-        gridPane.setLayoutX(LAYOUT_X);
-        gridPane.setLayoutY(LAYOUT_Y);
 
         return gridPane;
     }
