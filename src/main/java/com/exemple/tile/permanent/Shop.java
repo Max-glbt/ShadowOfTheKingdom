@@ -1,4 +1,5 @@
 package com.exemple.tile.permanent;
+import com.exemple.Main;
 
 import com.exemple.tile.*;
 import com.exemple.tile.production.*;
@@ -28,13 +29,15 @@ public class Shop extends PermanentTiles {
     private Village village;
     private Random random;
     private Label goldLabel;
+    private Main main;
+
+    private int lastRefreshWeek = -1;
 
     private static final int WATER_SELL_PRICE = 5;
     private static final int FOOD_SELL_PRICE = 5;
     private static final int WOOD_SELL_PRICE = 10;
     private static final int STONE_SELL_PRICE = 15;
 
-    // Attributs pour le mode vente de tuiles
     private StackPane overlayVente;
     private Set<Tile> tilesSelectionnees;
     private Set<Button> boutonsSelectionnes;
@@ -55,7 +58,7 @@ public class Shop extends PermanentTiles {
                 WheatField.class
         );
 
-        TilesActuel = randomTiles();
+        TilesActuel = new ArrayList<>();
     }
 
     public String getBackgroundImage(){
@@ -68,6 +71,27 @@ public class Shop extends PermanentTiles {
 
     public void setGoldLabel(Label goldLabel) {
         this.goldLabel = goldLabel;
+    }
+
+    public void setMain(Main main) {
+        this.main = main;
+    }
+
+    private void verifierEtRafraichirSiNouvelleSemai() {
+        if (village == null) return;
+
+        int semaineActuelle = village.getWeek();
+
+        if (lastRefreshWeek == -1 || semaineActuelle > lastRefreshWeek) {
+            System.out.println("   Ancienne semaine: " + lastRefreshWeek + " → Nouvelle: " + semaineActuelle);
+
+            TilesActuel = randomTiles();
+            lastRefreshWeek = semaineActuelle;
+
+            System.out.println("Shop rafraîchi pour la semaine " + semaineActuelle);
+        } else {
+            System.out.println("Même semaine (" + semaineActuelle + "), tuiles conservées");
+        }
     }
 
     public List<ProductiveTile> randomTiles() {
@@ -88,10 +112,16 @@ public class Shop extends PermanentTiles {
 
     public void refreshTiles() {
         TilesActuel = randomTiles();
+
+        if (village != null) {
+            lastRefreshWeek = village.getWeek();
+        }
         afficherTiles();
     }
 
     public void afficherTiles() {
+        verifierEtRafraichirSiNouvelleSemai();
+
         if (boutonsContainer == null) {
             boutonsContainer = new HBox(15);
             boutonsContainer.setAlignment(Pos.CENTER);
@@ -241,7 +271,7 @@ public class Shop extends PermanentTiles {
             gainLabel.setText("+" + gainTotal + "g");
         });
 
-        Button venteButton = new Button("$");
+        Button venteButton = new Button("Vendre");
         venteButton.setStyle(
                 "-fx-background-color: rgba(76,175,80,0.6);" +
                         "-fx-text-fill: white;" +
@@ -373,7 +403,6 @@ public class Shop extends PermanentTiles {
         HBox boutons = new HBox(20);
         boutons.setAlignment(Pos.CENTER);
 
-
         Button btnVendre = new Button("Vendre les tuiles");
         btnVendre.setStyle(
                 "-fx-background-color: #98920e;" +
@@ -384,15 +413,6 @@ public class Shop extends PermanentTiles {
                         "-fx-background-radius: 8;" +
                         "-fx-cursor: hand;"
         );
-        btnVendre.setOnMouseEntered(e -> btnVendre.setStyle(
-                "-fx-background-color: #98920e;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-font-size: 16px;" +
-                        "-fx-padding: 12 25;" +
-                        "-fx-background-radius: 8;" +
-                        "-fx-cursor: hand;"
-        ));
 
         btnVendre.setOnAction(e -> vendreSelection());
 
@@ -406,15 +426,6 @@ public class Shop extends PermanentTiles {
                         "-fx-background-radius: 8;" +
                         "-fx-cursor: hand;"
         );
-        btnAnnuler.setOnMouseEntered(e -> btnAnnuler.setStyle(
-                "-fx-background-color: #7c0000;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-font-size: 16px;" +
-                        "-fx-padding: 12 25;" +
-                        "-fx-background-radius: 8;" +
-                        "-fx-cursor: hand;"
-        ));
         btnAnnuler.setOnAction(e -> fermerModeVente());
 
         boutons.getChildren().addAll(btnVendre, btnAnnuler);
@@ -507,7 +518,7 @@ public class Shop extends PermanentTiles {
                 "-fx-background-color: rgba(255, 255, 255, 0.15);" +
                         "-fx-background-radius: 10;" +
                         "-fx-padding: 10;" +
-                        "-fx-border-color: rgba(255, 255, 255, 0.15)" +
+                        "-fx-border-color: rgba(255, 255, 255, 0.15);" +
                         "-fx-border-width: 2;" +
                         "-fx-border-radius: 10;" +
                         "-fx-cursor: hand;";
@@ -530,7 +541,7 @@ public class Shop extends PermanentTiles {
                         "-fx-background-color: rgba(255, 255, 255, 0.25);" +
                                 "-fx-background-radius: 10;" +
                                 "-fx-padding: 10;" +
-                                "-fx-border-color: rgba(255, 255, 255, 0.15)" +
+                                "-fx-border-color: rgba(255, 255, 255, 0.15);" +
                                 "-fx-border-width: 2;" +
                                 "-fx-border-radius: 10;" +
                                 "-fx-cursor: hand;"
@@ -593,6 +604,10 @@ public class Shop extends PermanentTiles {
 
                 village.removeInventory(tile);
 
+                if (main != null) {
+                    main.refreshTileMenu();
+                }
+
                 System.out.println(tile.getName() + " vendu pour " + prixVente + " gold");
             }
         }
@@ -629,7 +644,17 @@ public class Shop extends PermanentTiles {
 
     @Override
     public StackPane MenuTile(double widthFinal, double height) {
-        Rectangle bg = createBackground(backgroundImage, 700, 450);
+        Rectangle bg;
+        try {
+            bg = createBackground(backgroundImage, 700, 450);
+        } catch (Exception e) {
+            bg = new Rectangle(700, 450);
+            bg.setArcWidth(20);
+            bg.setArcHeight(20);
+            bg.setFill(javafx.scene.paint.Color.rgb(40, 40, 60, 0.95));
+            bg.setStroke(javafx.scene.paint.Color.GOLD);
+            bg.setStrokeWidth(3);
+        }
 
         VBox mainContent = new VBox(12);
         mainContent.setAlignment(Pos.CENTER);
@@ -659,7 +684,7 @@ public class Shop extends PermanentTiles {
                     goldLabel.setText("Or : " + village.getGold());
                 }
                 refreshTiles();
-                System.out.println("Shop rafraîchi!");
+                System.out.println("Shop rafraîchi manuellement !");
             } else {
                 System.out.println("Pas assez d'or pour rafraîchir le shop");
             }
@@ -678,17 +703,7 @@ public class Shop extends PermanentTiles {
                         "-fx-cursor: hand;" +
                         "-fx-font-size: 12px;"
         );
-        vendreTilesButton.setOnMouseEntered(e -> {
-            vendreTilesButton.setStyle(
-                    "-fx-background-color: rgba(255,215,0,0.3);" +
-                            "-fx-text-fill: white;" +
-                            "-fx-font-weight: bold;" +
-                            "-fx-background-radius: 6;" +
-                            "-fx-padding: 8 15;" +
-                            "-fx-cursor: hand;" +
-                            "-fx-font-size: 12px;"
-            );
-        });
+
         final StackPane[] containerRef = new StackPane[1];
 
         vendreTilesButton.setOnAction(e -> {

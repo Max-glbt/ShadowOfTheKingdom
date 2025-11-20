@@ -14,6 +14,9 @@ import javafx.util.Duration;
 import com.exemple.GameMode.UiFight.DisplayActionTchat;
 import com.exemple.GameMode.UiFight.DamageDisplay;
 import com.exemple.GameMode.UiFight.SpritesDisplay;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.io.File;
 
 public class fightTime {
 
@@ -26,6 +29,7 @@ public class fightTime {
     private DisplayActionTchat actionChat;
     private DamageDisplay damageDisplay;
     private SpritesDisplay spritesDisplay;
+    private MediaPlayer MusicPlayer;
 
     public enum CombatState { PLAYER_TURN, ENEMY_TURN }
 
@@ -103,6 +107,11 @@ public class fightTime {
         if (skill.getName().equals("Swap")) {
             if (actor instanceof Ally && !targets.isEmpty() && targets.get(0) instanceof Ally) {
                 executeSwap((Ally) actor, (Ally) targets.get(0));
+                String musicFile = "src/main/resources/assets/sound/swap3.m4a";
+                Media sound = new Media(new File(musicFile).toURI().toString());
+                MusicPlayer = new MediaPlayer(sound);
+                MusicPlayer.play();
+                System.out.println("Play music swap");
             }
             return;
         }

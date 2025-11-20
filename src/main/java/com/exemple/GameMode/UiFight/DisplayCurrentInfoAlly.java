@@ -23,10 +23,17 @@ public class DisplayCurrentInfoAlly {
     private Ally currentAlly;
     private Skills pendingSwapSkill;
     private boolean isWaitingForSwapTarget = false;
+    private SpritesDisplay spritesDisplay;
+    private HighlightAllies highlightAllies;
 
     public DisplayCurrentInfoAlly(Group combatRoot, fightTime combatLogic) {
         this.combatRoot = combatRoot;
         this.combatLogic = combatLogic;
+        this.highlightAllies = new HighlightAllies();
+    }
+
+    public void setSpritesDisplay(SpritesDisplay spritesDisplay) {
+        this.spritesDisplay = spritesDisplay;
     }
 
     public void displayInfoAlly(Ally ally) {
@@ -96,7 +103,7 @@ public class DisplayCurrentInfoAlly {
                         currentAlly = ally;
                         pendingSwapSkill = skill;
                         isWaitingForSwapTarget = true;
-
+                        highlightAllies.highlightClickableAllies(spritesDisplay.getAllySprites());
                     }
                     else if (!combatLogic.getEnnemiesList().isEmpty()) {
                         combatLogic.executeAction(ally, skill, combatLogic.getEnnemiesList());
@@ -141,7 +148,7 @@ public class DisplayCurrentInfoAlly {
             } else {
                 System.out.println("Vous ne pouvez pas swap avec vous-même !");
             }
-
+            highlightAllies.removeHighlight(spritesDisplay.getAllySprites());
             isWaitingForSwapTarget = false;
             currentAlly = null;
             pendingSwapSkill = null;
