@@ -43,10 +43,11 @@ public class Shop extends PermanentTiles {
     private Set<Button> boutonsSelectionnes;
     private boolean modeVenteActif = false;
 
-    private String shopBackgroundPath = "/assets/ShopBackground.png";
+    private String backgroundImage;
 
     public Shop() {
         imagePath = "/assets/tiles/permanentTiles/shop.png";
+        backgroundImage = "/assets/ShopBackground.png";
         random = new Random();
 
         TilesDispo = Arrays.asList(
@@ -58,6 +59,10 @@ public class Shop extends PermanentTiles {
         );
 
         TilesActuel = new ArrayList<>();
+    }
+
+    public String getBackgroundImage(){
+        return backgroundImage;
     }
 
     public void setVillage(Village village) {
@@ -641,7 +646,7 @@ public class Shop extends PermanentTiles {
     public StackPane MenuTile(double widthFinal, double height) {
         Rectangle bg;
         try {
-            bg = createBackground(shopBackgroundPath, 700, 450);
+            bg = createBackground(backgroundImage, 700, 450);
         } catch (Exception e) {
             bg = new Rectangle(700, 450);
             bg.setArcWidth(20);
