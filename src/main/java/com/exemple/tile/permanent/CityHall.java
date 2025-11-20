@@ -44,6 +44,7 @@ public class CityHall extends PermanentTiles {
                 village.setStone(-cost.get(3));
                 lvl++;
                 setNewCost();
+                village.setTaxes();
             }
         }
     }
@@ -55,11 +56,12 @@ public class CityHall extends PermanentTiles {
             cost.set(2, cost.get(2) + 600);
             cost.set(3, cost.get(3) + 300);
         }
+
     }
 
     public CityHall(Village village) {
         cost.addAll(Arrays.asList(100, 150, 150, 100));
-        imagePath = "/assets/tiles/permanentTiles/cityHall.png";
+        imagePath = "/assets/tiles/permanentTiles/cityHallN1.png";
         this.village = village;
     }
 

@@ -53,7 +53,7 @@ public class Cell {
             ProgressBarUpdater.getInstance().removeCell(this);
         }
         this.tile = null;
-        buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
+        buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;  -fx-background-insets: 0;");
         buttonAttributed.setText("");
         System.out.println("Tile removed from cell at row " + row + ", column " + col);
     }

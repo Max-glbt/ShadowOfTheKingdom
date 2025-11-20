@@ -8,7 +8,7 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
@@ -18,6 +18,7 @@ import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.application.Platform;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -41,10 +42,10 @@ public class Village {
     private int gold = 10000;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     private ArrayList<Ally> allies = new ArrayList<Ally>();
-    private int week;
+    private int week = 1;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
-    private ScrollPane inventoryScrollPane = new ScrollPane();
     private HBox inventoryMenu = new HBox(10);
+    private Label inventoryCountLabel = new Label("0/12");
     private Button currentDraggedButton;
     private Tile currentDraggedTile;
     private boolean dropSuccessful = false;
@@ -58,12 +59,12 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 1000000;
+    protected static final long weekCycle = 10000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
     // Variables to display ressources
-    private VBox ressourceBar = new VBox(10);
+    private VBox ressourceBar = new VBox(0);
     private Label waterLabel = new Label("0");
     private Label foodLabel = new Label("0");
     private Label woodLabel = new Label("0");
@@ -75,6 +76,10 @@ public class Village {
     private Label foodTaxLabel = new Label("0");
     private Label woodTaxLabel = new Label("0");
     private Label stoneTaxLabel = new Label("0");
+
+    // Variables to display week progress
+    private Label weekLabel = new Label("Semaine : 1");
+    private ProgressBar weekProgressBar = new ProgressBar(0);
 
     // --- Getters ---
     public int getWater() {
@@ -115,6 +120,21 @@ public class Village {
 
     public HBox getInventoryMenu() {
         return inventoryMenu;
+    }
+
+    public Label getInventoryCountLabel() {
+        return inventoryCountLabel;
+    }
+
+    private void updateInventoryCount() {
+        Platform.runLater(() -> {
+            inventoryCountLabel.setText(inventory.size() + "/12");
+            if (inventory.size() == 12) {
+                inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: red; -fx-font-weight: bold;");
+            } else {
+                inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;");
+            }
+        });
     }
 
     public VBox getRessourceBar() {
@@ -178,8 +198,12 @@ public class Village {
     // --- End Setters ---
 
     public void addInventory(Tile tile) {
+        if (inventory.size() >= 12) {
+            return;
+        }
         inventory.add(tile);
         setInventory(tile);
+        updateInventoryCount();
     }
 
     public void addAlly(Ally ally) {
@@ -189,7 +213,7 @@ public class Village {
 
     public void removeInventory(Tile tile) {
         inventory.remove(tile);
-        refreshInventoryDisplay();
+        updateInventoryCount();
     }
 
     public void initInventory() {
@@ -198,6 +222,10 @@ public class Village {
         inventoryMenu.setPrefHeight(100);
         inventoryMenu.setMaxHeight(100);
         inventoryMenu.setFillHeight(false);
+        
+        inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;");
+        StackPane.setAlignment(inventoryCountLabel, javafx.geometry.Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(inventoryCountLabel, new Insets(0, 10, 5, 0));
     }
 
     public void notifyDropSuccess() {
@@ -208,7 +236,7 @@ public class Village {
         String name = tile.getName();
         Button tileButton = new Button();
         tileButton.setMinSize(80, 80);
-        tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+        tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
 
         // Drag détecté
         tileButton.setOnDragDetected(event -> {
@@ -245,52 +273,6 @@ public class Village {
         inventoryMenu.getChildren().add(tileButton);
     }
 
-    public void refreshInventoryDisplay() {
-        Platform.runLater(() -> {
-            // Vider le menu actuel
-            inventoryMenu.getChildren().clear();
-
-            // Recréer tous les boutons à partir de l'inventaire
-            for (Tile tile : inventory) {
-                String name = tile.getName();
-                Button tileButton = new Button();
-                tileButton.setMinSize(80, 80);
-                tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
-
-                // Drag détecté
-                tileButton.setOnDragDetected(event -> {
-                    currentDraggedButton = tileButton;
-                    currentDraggedTile = tile;
-                    Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
-                    ClipboardContent content = new ClipboardContent();
-                    content.putString(name);
-                    db.setContent(content);
-
-                    // Créer une image du bouton pour le drag
-                    SnapshotParameters params = new SnapshotParameters();
-                    params.setFill(Color.TRANSPARENT);
-                    WritableImage snapshot = tileButton.snapshot(params, null);
-                    db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
-                    indexButtonMenu = inventoryMenu.getChildren().indexOf(tileButton);
-                    inventoryMenu.getChildren().remove(tileButton);
-                    event.consume();
-                });
-
-                tileButton.setOnDragDone(event -> {
-                    if (currentDraggedButton != null && !dropSuccessful) {
-                        inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
-                        removeInventory(currentDraggedTile);
-                    }
-                    currentDraggedButton = null;
-                    dropSuccessful = false;
-                    event.consume();
-                });
-
-                inventoryMenu.getChildren().add(tileButton);
-            }
-        });
-    }
-
     public Village(Main main){
         this.main = main;
         taxes.addAll(Arrays.asList(100,150,150,0));
@@ -320,17 +302,17 @@ public class Village {
         HBox statsContainer = new HBox(20);
         statsContainer.setMaxWidth(Double.MAX_VALUE);
 
-        waterLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
-        foodLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
-        woodLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
-        stoneLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
-        goldLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
+        waterLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
+        foodLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
+        woodLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
+        stoneLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
+        goldLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
 
         // Style des taxes (plus petit et rouge)
-        waterTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
-        foodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
-        woodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
-        stoneTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
+        waterTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
+        foodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
+        woodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
+        stoneTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
 
         // Initialiser les valeurs des taxes
         waterTaxLabel.setText("-" + taxes.get(0));
@@ -339,7 +321,7 @@ public class Village {
         stoneTaxLabel.setText("-" + taxes.get(3));
 
         // Water
-        VBox waterContainer = new VBox(2);
+        VBox waterContainer = new VBox(0);
         waterContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox waterBox = new HBox(5);
         waterBox.setAlignment(javafx.geometry.Pos.CENTER);
@@ -350,7 +332,7 @@ public class Village {
         waterContainer.getChildren().addAll(waterBox, waterTaxLabel);
 
         // Food
-        VBox foodContainer = new VBox(2);
+        VBox foodContainer = new VBox(0);
         foodContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox foodBox = new HBox(5);
         foodBox.setAlignment(javafx.geometry.Pos.CENTER);
@@ -361,7 +343,7 @@ public class Village {
         foodContainer.getChildren().addAll(foodBox, foodTaxLabel);
 
         // Wood
-        VBox woodContainer = new VBox(2);
+        VBox woodContainer = new VBox(0);
         woodContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox woodBox = new HBox(5);
         woodBox.setAlignment(javafx.geometry.Pos.CENTER);
@@ -372,7 +354,7 @@ public class Village {
         woodContainer.getChildren().addAll(woodBox, woodTaxLabel);
 
         // Stone
-        VBox stoneContainer = new VBox(2);
+        VBox stoneContainer = new VBox(0);
         stoneContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox stoneBox = new HBox(5);
         stoneBox.setAlignment(javafx.geometry.Pos.CENTER);
@@ -401,6 +383,18 @@ public class Village {
 
         statsContainer.getChildren().addAll(waterContainer, foodContainer, woodContainer, stoneContainer, goldContainer);
         ressourceBar.getChildren().add(statsContainer);
+
+        // Week info
+        weekLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding : 10 0 0 0;");
+        weekLabel.setMaxWidth(Double.MAX_VALUE);
+        weekLabel.setAlignment(javafx.geometry.Pos.CENTER);
+        weekProgressBar.setMinWidth(150);
+        weekProgressBar.setPrefWidth(200);
+        weekProgressBar.setMaxWidth(Double.MAX_VALUE);
+        weekProgressBar.setMinHeight(10);
+        weekProgressBar.setPrefHeight(10);
+        weekProgressBar.setStyle("-fx-accent: gold; -fx-control-inner-background: #404040;");
+        ressourceBar.getChildren().addAll(weekLabel, weekProgressBar);
     }
 
     public void consumeRessources(ArrayList<Integer> ressources){
@@ -434,11 +428,19 @@ public class Village {
             weekTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
+                    long elapsed = System.currentTimeMillis() - weekStartTime;
+                    double progress = Math.min(1.0, (double) elapsed / weekCycle);
+                    Platform.runLater(() -> weekProgressBar.setProgress(progress));
+                }
+            }, 0, 10);
+            weekTimer.schedule(new TimerTask() {
+                @Override
+                public void run() {
                     lastTimePassingTime = System.currentTimeMillis();
                     endWeek();
                     System.out.println("Week ended");
                 }
-            }, delay, weekCycle);
+            }, delay);
         }
     }
 
@@ -449,6 +451,10 @@ public class Village {
         }
         isTimePassing = false;
         week ++;
+        Platform.runLater(() -> {
+            weekLabel.setText("Semaine : " + week);
+            weekProgressBar.setProgress(0);
+        });
         payTaxes();
         Platform.runLater(() -> main.switchToFight());
     }
