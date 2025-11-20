@@ -43,45 +43,46 @@ public class DisplayCurrentInfoAlly {
         uiPanel = new Group();
 
         ImageView panelBackground = new ImageView(new Image("/assets/interface-combat.png"));
-        panelBackground.setFitWidth(1000);
-        panelBackground.setFitHeight(220);
-        panelBackground.setX(390);
-        panelBackground.setY(620);
+        panelBackground.setFitWidth(640);
+        panelBackground.setFitHeight(144);
+        double centerX = (1280 - 640) / 2;
+        panelBackground.setX(centerX);
+        panelBackground.setY(500);
         uiPanel.getChildren().add(panelBackground);
 
         Text nameText = new Text(ally.getName());
-        nameText.setX(650);
-        nameText.setY(698);
-        nameText.setFont(Font.font("Arial", FontWeight.BOLD, 20));
-        nameText.setFill(Color.WHITE);
+        nameText.setX(centerX + 170);
+        nameText.setY(553);
+        nameText.setFont(Font.font("Arial", FontWeight.BOLD, 11));
+        nameText.setFill(Color.web("#E3CBA3"));
         uiPanel.getChildren().add(nameText);
 
-        Text hpText = new Text("HP: " + ally.getHp());
-        hpText.setX(650);
-        hpText.setY(633);
-        hpText.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        hpText.setFill(Color.WHITE);
+        Text hpText = new Text(ally.getHp() + "");
+        hpText.setX(centerX + 170);
+        hpText.setY(570);
+        hpText.setFont(Font.font("Arial", FontWeight.BOLD, 11));
+        hpText.setFill(Color.web("#E3CBA3"));
         uiPanel.getChildren().add(hpText);
 
-        Text manaText = new Text("Mana: " + ally.getMana() + " / 12");
-        manaText.setX(650);
-        manaText.setY(968);
-        manaText.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        manaText.setFill(Color.WHITE);
+        Text manaText = new Text(ally.getMana() + " / 12");
+        manaText.setX(centerX + 170);
+        manaText.setY(587);
+        manaText.setFont(Font.font("Arial", FontWeight.BOLD, 11));
+        manaText.setFill(Color.web("#E3CBA3"));
         uiPanel.getChildren().add(manaText);
 
-        Text DefenseText = new Text("Defense: " + ally.getDefense());
-        DefenseText.setX(650);
-        DefenseText.setY(995);
-        DefenseText.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        DefenseText.setFill(Color.WHITE);
+        Text DefenseText = new Text(ally.getDefense() + "");
+        DefenseText.setX(centerX + 170);
+        DefenseText.setY(605);
+        DefenseText.setFont(Font.font("Arial", FontWeight.BOLD, 11));
+        DefenseText.setFill(Color.web("#E3CBA3"));
         uiPanel.getChildren().add(DefenseText);
 
         Skills[] skills = ally.getSkills();
-        int startX = 779;
-        int skillY = 882;
-        int skillSize = 99;
-        double spacing = 135.5;
+        double startX = (double)(centerX + 249);
+        double skillY = 541.8;
+        double skillSize = 63.5;
+        double spacing = 87;
 
         for (int i = 0; i < skills.length; i++) {
             Skills skill = skills[i];
@@ -116,7 +117,7 @@ public class DisplayCurrentInfoAlly {
             Text manaCost = new Text(String.valueOf(skill.getManaNeed()));
             manaCost.setX(skillX + skillSize - 12);
             manaCost.setY(skillY + skillSize - 5);
-            manaCost.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+            manaCost.setFont(Font.font("Arial", FontWeight.BOLD, 12));
             manaCost.setFill(Color.WHITE);
             uiPanel.getChildren().add(manaCost);
         }

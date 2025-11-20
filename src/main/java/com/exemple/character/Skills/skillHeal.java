@@ -4,6 +4,7 @@ import com.exemple.character.Character;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import javafx.scene.image.Image;
 
 public class skillHeal extends Skills{
 
@@ -14,7 +15,7 @@ public class skillHeal extends Skills{
                 3, //mana
                 "Give heal", //name
                 "Restores heal to a single ally.", //description
-                null, //icone
+                new Image("/assets/SkillHeal.png"), //icone
                 damage, //damage
                 1  // nbTarget - monocible
         );

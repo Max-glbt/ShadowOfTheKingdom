@@ -16,10 +16,13 @@ public class DisplayActionTchat {
     private Group tchatPanel;
     private List<String> tchatMessages = new ArrayList<>();
     private static final int MAX_MESSAGES = 10;
-    private static final int TCHAT_WIDTH = 450;
-    private static final int TCHAT_HEIGHT = 250;
-    private static final int TCHAT_X = 1280;
-    private static final int TCHAT_Y = 54;
+    private static final int TCHAT_WIDTH = 180;
+    private static final int TCHAT_HEIGHT = 150;
+    private static final int TCHAT_X = 1080;
+    private static final int TCHAT_Y = 40;
+    private static final int PADDING = 10;
+    private static final int LINE_HEIGHT = 15;
+    private static final int FONT_SIZE = 9;
 
     public DisplayActionTchat(Group combatRoot) {
         this.combatRoot = combatRoot;
@@ -32,7 +35,7 @@ public class DisplayActionTchat {
         Rectangle background = new Rectangle(TCHAT_WIDTH, TCHAT_HEIGHT);
         background.setX(TCHAT_X);
         background.setY(TCHAT_Y);
-        background.setFill(Color.rgb(0, 0, 0, 0.3));
+        background.setFill(Color.rgb(0, 0, 0, 0.7));
 
         tchatPanel.getChildren().add(background);
         combatRoot.getChildren().add(tchatPanel);
@@ -53,19 +56,19 @@ public class DisplayActionTchat {
             tchatPanel.getChildren().remove(1);
         }
 
-        int yOffset = TCHAT_Y + 15;
+        int currentY = TCHAT_Y + PADDING;
 
         for (String message : tchatMessages) {
             Text messageText = new Text(message);
-            messageText.setX(TCHAT_X + 15);
-            messageText.setY(yOffset);
-            messageText.setFont(Font.font("Arial", FontWeight.NORMAL, 14));
+            messageText.setX(TCHAT_X + PADDING);
+            messageText.setY(currentY);
+            messageText.setFont(Font.font("Arial", FontWeight.NORMAL, FONT_SIZE));
             messageText.setFill(Color.WHITE);
-            messageText.setWrappingWidth(TCHAT_WIDTH - 30);
+            messageText.setWrappingWidth(TCHAT_WIDTH - (2 * PADDING));
 
             tchatPanel.getChildren().add(messageText);
 
-            yOffset += 25;
+            currentY += LINE_HEIGHT;
         }
     }
 

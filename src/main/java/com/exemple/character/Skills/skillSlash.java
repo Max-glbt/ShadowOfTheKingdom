@@ -4,6 +4,7 @@ import com.exemple.character.Character;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import javafx.scene.image.Image;
 
 public class skillSlash extends Skills{
 
@@ -14,7 +15,7 @@ public class skillSlash extends Skills{
                 4, // mana
                 "Slash", // name
                 "Slash one ennemy.", // description
-                null, // icone
+                new Image("/assets/SkillSlash.png"), // icone
                 damage, // damage
                 1  // nbTarget - monocible
         );

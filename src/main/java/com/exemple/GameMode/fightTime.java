@@ -3,8 +3,13 @@ package com.exemple.GameMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Random;
 import com.exemple.character.Ally;
 import com.exemple.character.Ennemies;
+import com.exemple.character.enemies.Ennemie1;
+import com.exemple.character.enemies.Ennemie2;
+import com.exemple.character.enemies.Ennemie3;
+import com.exemple.character.enemies.Ennemie4;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
 import com.exemple.Main;
@@ -16,6 +21,7 @@ import com.exemple.GameMode.UiFight.DamageDisplay;
 import com.exemple.GameMode.UiFight.SpritesDisplay;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.image.Image;
 import java.io.File;
 
 public class fightTime {
@@ -142,7 +148,7 @@ public class fightTime {
         for (int i = 0; i < nbTargets; i++) {
             int hpDiff = hpBefore.get(i) - actualTargets.get(i).getHp();
             if (hpDiff != 0 && damageDisplay != null && spritesDisplay != null) {
-                damageDisplay.showDamage(hpDiff, spritesDisplay.getCharacterX(actualTargets.get(i)), 380);
+                damageDisplay.showDamage(hpDiff, spritesDisplay.getCharacterX(actualTargets.get(i)), 240);
             }
         }
 
@@ -216,11 +222,36 @@ public class fightTime {
         pause.play();
     }
 
+    public List<Ennemies> getLevelEnemies(int week) {
+        List<Ennemies> levelEnemies = new ArrayList<>();
+        Random random = new Random();
+
+        int level1 = week + random.nextInt(4) + 2;
+        int level2 = week + random.nextInt(4) + 2;
+        int level3 = week + random.nextInt(4) + 2;
+        int level4 = week + random.nextInt(4) + 2;
+
+        levelEnemies.add(new Ennemie1(level1, new Image("/assets/ennemie1.png")));
+        levelEnemies.add(new Ennemie2(level2, new Image("/assets/ennemie2.png")));
+        levelEnemies.add(new Ennemie3(level3, new Image("/assets/ennemie3.png")));
+        levelEnemies.add(new Ennemie4(level4, new Image("/assets/ennemie4.png")));
+
+        return levelEnemies;
+    }
+
     /** Lance le combat **/
     public void startFight() {
         currentTurn = 0;
         setFightOrder();
         Character current = getCurrentCharacterTurn();
         combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
+    }
+
+    public void clearFight() {
+        playerTeam.clear();
+        ennemiesList.clear();
+        fightOrder.clear();
+        currentTurn = 0;
+        combatState = CombatState.PLAYER_TURN;
     }
 }

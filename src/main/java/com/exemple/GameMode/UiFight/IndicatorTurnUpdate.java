@@ -32,19 +32,20 @@ public class IndicatorTurnUpdate {
             int index = combatLogic.getPlayerTeam().indexOf((Ally) current);
             if (index >= 0) {
                 int visualIndex = combatLogic.getPlayerTeam().size() - 1 - index;
-                turnIndicator.setX(160 + (visualIndex * 160));
-                turnIndicator.setY(660);
-                turnIndicator.setWidth(120);
-                turnIndicator.setHeight(3);
+                turnIndicator.setX(110 + (visualIndex * 120));
+                turnIndicator.setY(425);
+                turnIndicator.setWidth(70);
+                turnIndicator.setHeight(2.5);
                 turnIndicator.setVisible(true);
             }
             displayInfoAlly.displayInfoAlly((Ally) current);
         } else if (current instanceof Ennemies) {
             int index = combatLogic.getEnnemiesList().indexOf((Ennemies) current);
             if (index >= 0) {
-                turnIndicator.setX(1100 + (index * 160));
-                turnIndicator.setY(665);
-                turnIndicator.setWidth(120);
+                turnIndicator.setX(800 + (index * 120));
+                turnIndicator.setY(425);
+                turnIndicator.setWidth(60);
+                turnIndicator.setHeight(2.5);
                 turnIndicator.setVisible(true);
             }
             displayInfoAlly.hideSkillPanel();
