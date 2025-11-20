@@ -63,7 +63,11 @@ public class TrainingGround extends ProductiveTile{
         giveExp();
     }
 
-    //public StackPane MenuTile(double widthFinal, double height){
-
-    //}
+    @Override
+    public void startProduction() {
+        if (allyInTraining == null){
+            return;
+        }
+        super.startProduction();
+    }
 }
