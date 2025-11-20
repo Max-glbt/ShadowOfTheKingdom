@@ -65,7 +65,6 @@ public class Game {
     public void endCombat() {
         this.isInCombat = false;
         System.out.println("Combat ended");
-        // TODO: Implémenter la logique de fin de combat
     }
 
     public boolean isInCombat() {

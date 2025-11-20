@@ -21,7 +21,7 @@ import javafx.scene.control.Label;
 import javafx.application.Platform;
 import java.util.Timer;
 import java.util.TimerTask;
-import com.exemple.tile.permanent.shop;
+import com.exemple.tile.permanent.Shop;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -436,7 +436,6 @@ public class Village {
                 @Override
                 public void run() {
                     lastTimePassingTime = System.currentTimeMillis();
-                    randomTiles();
                     endWeek();
                     System.out.println("Week ended");
                 }

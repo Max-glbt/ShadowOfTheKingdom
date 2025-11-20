@@ -5,6 +5,7 @@ import java.util.Arrays;
 import com.exemple.tile.*;
 import com.exemple.character.Ally;
 import com.exemple.GameMode.Village;
+import javafx.scene.layout.StackPane;
 
 public class TrainingGround extends ProductiveTile{
     private Village village;
@@ -45,6 +46,10 @@ public class TrainingGround extends ProductiveTile{
     @Override
     public void getRessources() {
         super.getRessources();
+
+    }
+
+    public StackPane MenuTile(double widthFinal, double height){
 
     }
 }

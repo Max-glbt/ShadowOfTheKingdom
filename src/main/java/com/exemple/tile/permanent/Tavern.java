@@ -29,13 +29,13 @@ public class Tavern extends PermanentTiles {
     private Village village;
     private Random random;
     private Label goldLabel;
+    private int lastRefreshWeek = -1;
 
     public Tavern() {
         super();
         imagePath = "/assets/tiles/permanentTiles/tavern.png";
         random = new Random();
 
-        // Liste de toutes les classes de personnages disponibles
         tousLesPersonnages = Arrays.asList(
                 Paladin.class,
                 Warrior.class,
@@ -43,14 +43,42 @@ public class Tavern extends PermanentTiles {
                 Mage.class
         );
 
-        personnagesActuels = randomPersonnages();
+        personnagesActuels = new ArrayList<>();
     }
 
     public void setVillage(Village village) {
         this.village = village;
     }
 
-    // Créer 3 instances aléatoires de personnages
+    private void verifierEtRafraichirSiNouvelleSemai() {
+        if (village == null) return;
+
+        int semaineActuelle = village.getWeek();
+
+        if (lastRefreshWeek == -1 && personnagesActuels.isEmpty()) {
+            System.out.println("Premier chargement de la taverne...");
+            personnagesActuels = randomPersonnages();
+            lastRefreshWeek = semaineActuelle;
+            System.out.println("Taverne initialisée pour la semaine " + semaineActuelle);
+        } else if (semaineActuelle > lastRefreshWeek) {
+            System.out.println("Nouvelle semaine détectée ! Rafraîchissement de la taverne...");
+            System.out.println("   Ancienne semaine: " + lastRefreshWeek + " → Nouvelle: " + semaineActuelle);
+            personnagesActuels = randomPersonnages();
+            lastRefreshWeek = semaineActuelle;
+            System.out.println("Taverne rafraîchie pour la semaine " + semaineActuelle);
+        } else {
+            System.out.println("Même semaine (" + semaineActuelle + "), personnages conservés");
+        }
+    }
+
+    public void refreshPerso() {
+        personnagesActuels = randomPersonnages();
+        if (village != null) {
+            lastRefreshWeek = village.getWeek();
+        }
+        afficherPersonnages();
+    }
+
     public List<Ally> randomPersonnages() {
         List<Ally> personnages = new ArrayList<>();
         List<Class<? extends Ally>> copie = new ArrayList<>(tousLesPersonnages);
@@ -91,6 +119,7 @@ public class Tavern extends PermanentTiles {
         goldLabel = new Label("Or : " + (village != null ? village.getGold() : 0));
         goldLabel.setStyle("-fx-text-fill: yellow; -fx-font-size: 18px; -fx-font-weight: bold;");
 
+        verifierEtRafraichirSiNouvelleSemai();
         afficherPersonnages();
 
         Button rerollButton = new Button("Reroll (10 gold)");
@@ -102,6 +131,7 @@ public class Tavern extends PermanentTiles {
             if (village.getGold() >= 10) {
                 village.setGold(-10);
                 personnagesActuels = randomPersonnages();
+                lastRefreshWeek = village.getWeek();
                 afficherPersonnages();
                 goldLabel.setText("Or : " + village.getGold());
             } else {
