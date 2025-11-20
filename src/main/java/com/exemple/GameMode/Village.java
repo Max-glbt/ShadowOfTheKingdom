@@ -9,7 +9,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
@@ -44,7 +43,6 @@ public class Village {
     private ArrayList<Ally> allies = new ArrayList<Ally>();
     private int week = 1;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
-    private ScrollPane inventoryScrollPane = new ScrollPane();
     private HBox inventoryMenu = new HBox(10);
     private Label inventoryCountLabel = new Label("0/12");
     private Button currentDraggedButton;
@@ -124,7 +122,14 @@ public class Village {
     }
 
     private void updateInventoryCount() {
-        Platform.runLater(() -> inventoryCountLabel.setText(inventory.size() + "/12"));
+        Platform.runLater(() -> {
+            inventoryCountLabel.setText(inventory.size() + "/12");
+            if (inventory.size() == 12) {
+                inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: red; -fx-font-weight: bold;");
+            } else {
+                inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;");
+            }
+        });
     }
 
     public VBox getRessourceBar() {
