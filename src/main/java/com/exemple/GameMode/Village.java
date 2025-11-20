@@ -414,16 +414,19 @@ public class Village {
                 weekTimer.cancel();
             }
             isTimePassing = true;
-            isPaused = false;
 
             long delay = weekCycle;
-            if (pauseTime > 0 && lastTimePassingTime > 0) {
-                long elapsed = pauseTime - lastTimePassingTime;
+            if (isPaused && pauseTime > 0 && weekStartTime > 0) {
+                long elapsed = pauseTime - weekStartTime;
                 delay = Math.max(0, weekCycle - elapsed);
+                weekStartTime = System.currentTimeMillis() - elapsed;
+            } else {
+                weekStartTime = System.currentTimeMillis();
             }
 
-            weekStartTime = System.currentTimeMillis() - (weekCycle - delay);
-            System.out.println("Week started");
+            isPaused = false;
+            pauseTime = 0;
+
             weekTimer = new Timer();
             weekTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
@@ -436,9 +439,7 @@ public class Village {
             weekTimer.schedule(new TimerTask() {
                 @Override
                 public void run() {
-                    lastTimePassingTime = System.currentTimeMillis();
                     endWeek();
-                    System.out.println("Week ended");
                 }
             }, delay);
         }

@@ -73,21 +73,23 @@ public class ProductiveTile extends Tile {
                 resourceCheckTimer.cancel();
             }
             isProducing = true;
-            isPaused = false;
             
             long delay = productionCycle;
-            if (pauseTime > 0 && lastProductionTime > 0) {
-                long elapsed = pauseTime - lastProductionTime;
+            if (isPaused && pauseTime > 0 && productionStartTime > 0) {
+                long elapsed = pauseTime - productionStartTime;
                 delay = Math.max(0, productionCycle - elapsed);
+                productionStartTime = System.currentTimeMillis() - elapsed;
+            } else {
+                productionStartTime = System.currentTimeMillis();
             }
             
-            productionStartTime = System.currentTimeMillis() - (productionCycle - delay);
+            isPaused = false;
+            pauseTime = 0;
             
             productionTimer = new Timer();
             productionTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
-                    lastProductionTime = System.currentTimeMillis();
                     productionStartTime = System.currentTimeMillis();
                     getRessources();
                 }
