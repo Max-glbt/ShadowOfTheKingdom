@@ -7,7 +7,7 @@ import javafx.scene.image.Image;
 
 public class Warrior extends Ally{
 
-    public Warrior(){
+    public Warrior(int level){
         super(
                 "Warrior", // name
                 150, // health
@@ -18,13 +18,24 @@ public class Warrior extends Ally{
                 15, // defense
                 8, // mana
                 12, // mana max
-                new Skills[]{new skillAttack(18), new skillSlash(), new skillSlashZone()},
-                1, // level
+                new Skills[]{new skillAttack(18), new skillSlash(10), new skillSlashZone(10), new skillSwap()},
+                level,
                 new Image("/assets/sprite-warrior-fight.png"), // placeholder for sprite image
                 null, // placeholder for shop sprite image
-                new int[]{20, 25, 30}, // weekly cost
-                new int[]{30, 40, 50} // training cost
+                new int[]{0, 70, 0, 0}, // weekly cost
+                new int[]{0, 15, 0, 0} // training cost
         );
+        setAllStats();
     }
 
+    @Override
+    public void setAllStats(){
+        buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
+        hp = (int)Math.floor(30 + (2 * level));
+        attack = (int)Math.floor(8 + (level / 2));
+        defense = (int)Math.floor(10 + (level / 2));
+        skills[0].setDamage((int)Math.floor(8 + (level / 2)));
+        skills[1].setDamage((int)Math.floor(8 + (1 * level) + buffStatEveryFiveLvl));
+        skills[2].setDamage((int)Math.floor(7 + (1 * level) + buffStatEveryFiveLvl));
+    }
 }

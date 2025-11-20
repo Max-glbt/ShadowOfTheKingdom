@@ -10,23 +10,26 @@ import com.exemple.tile.*;
 import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.GameMode.*;
+import com.exemple.Main;
 
 public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int CELL_SIZE = 140;  // Augmenté de 100 à 180
-    private static final int H_GAP = 46;       // Espacement horizontal
-    private static final int V_GAP = 46;       // Espacement vertical
-    private static final int LAYOUT_X = 130;   // Position X sur l'écran
-    private static final int LAYOUT_Y = 160;   // Position Y sur l'écran
+    private static final int CELL_SIZE = 80;
+    private static final int H_GAP = 15;
+    private static final int V_GAP = 10;
+    private static final int LAYOUT_X = 94;
+    private static final int LAYOUT_Y = 15;
 
-    public Grid(int rows, int cols) {
+    private Main mainApp; // Référence vers Main
+
+    public Grid(int rows, int cols, Main mainApp) {
         this.rows = rows;
         this.cols = cols;
         this.cells = new Cell[rows][cols];
+        this.mainApp = mainApp;
 
-        // Initialiser chaque cellule
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 cells[r][c] = new Cell(r, c);
@@ -34,9 +37,14 @@ public class Grid {
         }
     }
 
+    // AJOUT : setter pour Main
+    public void setMainApp(Main mainApp) {
+        this.mainApp = mainApp;
+    }
+
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
-            return false; // impossible de placer ici
+            return false;
         }
         cells[row][col].setTile(tile);
         return true;
@@ -58,15 +66,31 @@ public class Grid {
         gridPane.setHgap(H_GAP);
         gridPane.setVgap(V_GAP);
 
+        int index = 0;
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
                 Button btn = new Button();
+                cell.setButtonAttributed(btn);
                 btn.setMinSize(CELL_SIZE, CELL_SIZE);
                 btn.setMaxSize(CELL_SIZE, CELL_SIZE);
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
+                switch (index) {
+                    case 0:
+                        cell.setTile(new CityHall(village));
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                    case 1:
+                        cell.setTile(new Tavern());
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                    case 2:
+                        cell.setTile(new Shop());
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        break;
+                }
 
-                // Drag over: indique qu'on peut déposer ici
+                // Drag over
                 btn.setOnDragOver((DragEvent event) -> {
                     if (event.getGestureSource() != btn && event.getDragboard().hasString()) {
                         event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
@@ -82,40 +106,73 @@ public class Grid {
                     }
                     if (db.hasString()) {
                         String tileName = db.getString();
+                        Tile tile = null;
+
                         try {
+                            // Essayer permanent d'abord
                             Class<?> tileClass = Class.forName("com.exemple.tile.permanent." + tileName);
-                            Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                            tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                             cell.setTile(tile);
+
+                            if (tile instanceof PermanentTiles) {
+                                PermanentTiles permTile = (PermanentTiles) tile;
+
+                                if (permTile instanceof Tavern) {
+                                    ((Tavern) permTile).setVillage(village);
+                                }
+                                btn.setOnMouseClicked(e -> {
+                                    if (mainApp != null) {
+                                        mainApp.afficherMenuTile(permTile);
+                                    }
+                                });
+                            }
+
                         } catch (Exception ex1) {
                             try {
+                                // Sinon essayer production
                                 Class<?> tileClass = Class.forName("com.exemple.tile.production." + tileName);
-                                Tile tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
+                                tile = (Tile) tileClass.getDeclaredConstructor().newInstance();
                                 cell.setTile(tile);
+
                                 if (tile instanceof ProductiveTile) {
-                                    ((ProductiveTile) tile).startProduction();
+                                    if (tile instanceof TrainingGround){
+                                        ((TrainingGround) tile).setVillage(village);
+                                        btn.setText(((TrainingGround) tile).getAllyName() + "est en entraînement");
+                                    } else {
+                                        ((ProductiveTile) tile).startProduction();
+                                        btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                                    }
+                                    ((ProductiveTile) tile).setVillage(village);
+                                    ((ProductiveTile) tile).setCellAttributed(cell);
+                                    btn.setWrapText(true);
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();
                             }
                         }
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;";
+                        if (cell.getTile() instanceof ProductiveTile) {
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 18px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                        }
+                        btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
                     }
                 });
-
-                // Click = retirer la tuile
                 btn.setOnAction(e -> {
-                    if (cell.isOccupied()) {
-                        cell.setTile(null);
-                        btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black;");
+                    if (cell.getTile() instanceof CityHall){
+                        ((CityHall) cell.getTile()).lvlUp();
+                    } else if (cell.getTile() instanceof TrainingGround) {
+                        ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
+                        System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
+                    } else if (cell.getTile() instanceof Tavern) {
+                        mainApp.openTavernMenu();
                     }
                 });
+
                 gridPane.add(btn, c, r);
+                index++;
             }
         }
-
-        gridPane.setLayoutX(LAYOUT_X);
-        gridPane.setLayoutY(LAYOUT_Y);
 
         return gridPane;
     }
@@ -124,8 +181,10 @@ public class Grid {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 Cell cell = getCell(r, c);
-                if (cell.isOccupied() && cell.getTile() instanceof ProductiveTile) {
-                    ((ProductiveTile) cell.getTile()).stopProduction();
+                if (cell.isOccupied()) {
+                    if (cell.getTile() instanceof ProductiveTile) {
+                        ((ProductiveTile) cell.getTile()).forceStopProduction();
+                    }
                 }
             }
         }

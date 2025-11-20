@@ -1,9 +1,144 @@
 package com.exemple.tile.permanent;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import com.exemple.tile.*;
+import com.exemple.GameMode.Village;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.control.Label;
+import javafx.geometry.Pos;
 
-public class CityHall extends PermanentTiles{
-    public CityHall(){
+public class CityHall extends PermanentTiles {
+    private int lvl = 1;
+    private int maxLvl = 5;
+    private ArrayList<Integer> cost = new ArrayList<Integer>();
+    private Village village;
+
+    //--- Getters ---
+    public int getLvl() {
+        return lvl;
+    }
+
+    public int getMaxLvl() {
+        return maxLvl;
+    }
+
+    public ArrayList<Integer> getCost() {
+        return cost;
+    }
+    //--- End getters ---
+
+    public void lvlUp() {
+        if (lvl < maxLvl) {
+            if (village.getWater() >= cost.get(0) &&
+                    village.getFood() >= cost.get(1) &&
+                    village.getWood() >= cost.get(2) &&
+                    village.getStone() >= cost.get(3)) {
+
+                village.setWater(-cost.get(0));
+                village.setFood(-cost.get(1));
+                village.setWood(-cost.get(2));
+                village.setStone(-cost.get(3));
+                lvl++;
+                setNewCost();
+            }
+        }
+    }
+
+    public void setNewCost() {
+        if (lvl > 1 && lvl < 5) {
+            cost.set(0, cost.get(0) + 400);
+            cost.set(1, cost.get(1) + 600);
+            cost.set(2, cost.get(2) + 600);
+            cost.set(3, cost.get(3) + 300);
+        }
+    }
+
+    public CityHall(Village village) {
+        cost.addAll(Arrays.asList(100, 150, 150, 100));
         imagePath = "/assets/tiles/permanentTiles/cityHall.png";
+        this.village = village;
+    }
+
+    @Override
+    public StackPane MenuTile(double widthFinal, double height) {
+        // Tenter de charger l'image, sinon utiliser un fond de couleur
+        Rectangle bg;
+        try {
+            bg = createBackground("/assets/cityHallMenu.jpg", 700, 450);
+        } catch (Exception e) {
+            bg = new Rectangle(700, 450);
+            bg.setArcWidth(20);
+            bg.setArcHeight(20);
+            bg.setFill(javafx.scene.paint.Color.rgb(40, 40, 60, 0.95));
+            bg.setStroke(javafx.scene.paint.Color.GOLD);
+            bg.setStrokeWidth(3);
+        }
+
+        Label label = new Label("City Hall - Level " + lvl + "/" + maxLvl);
+        label.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        Label costLabel = new Label(String.format(
+                "Coût amélioration:\nEau: %d | Nourriture: %d\nBois: %d | Pierre: %d",
+                cost.get(0), cost.get(1), cost.get(2), cost.get(3)
+        ));
+        costLabel.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+        costLabel.setAlignment(Pos.CENTER);
+
+        Button upgradeButton = new Button("Améliorer");
+        upgradeButton.setStyle(
+                "-fx-background-color: rgba(255,215,0,0.6);" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 6;" +
+                        "-fx-padding: 10 20;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-font-size: 14px;"
+        );
+
+        upgradeButton.setOnAction(e -> {
+            lvlUp();
+            label.setText("City Hall - Level " + lvl + "/" + maxLvl);
+            costLabel.setText(String.format(
+                    "Coût amélioration:\nEau: %d | Nourriture: %d\nBois: %d | Pierre: %d",
+                    cost.get(0), cost.get(1), cost.get(2), cost.get(3)
+            ));
+            if (lvl >= maxLvl) {
+                upgradeButton.setDisable(true);
+                upgradeButton.setText("Niveau Max");
+            }
+        });
+
+        // Bouton de fermeture
+        Button closeButton = new Button("Fermer");
+        closeButton.setStyle(
+                "-fx-background-color: rgba(200,50,50,0.7);" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 6;" +
+                        "-fx-padding: 8 16;" +
+                        "-fx-cursor: hand;"
+        );
+
+        // Conteneur principal avec tous les éléments
+        VBox mainContent = new VBox(20);
+        mainContent.setAlignment(Pos.CENTER);
+        mainContent.getChildren().addAll(label, costLabel, upgradeButton, closeButton);
+
+        StackPane overlay = new StackPane();
+        overlay.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7);");
+        overlay.getChildren().addAll(bg, mainContent);
+
+        closeButton.setOnAction(e -> overlay.setVisible(false));
+        overlay.setOnMouseClicked(e -> {
+            if (e.getTarget() == overlay) {
+                overlay.setVisible(false);
+            }
+        });
+
+        return overlay;
     }
 }

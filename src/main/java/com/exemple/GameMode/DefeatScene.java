@@ -1,0 +1,51 @@
+package com.exemple.GameMode;
+
+import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.control.Button;
+import com.exemple.Main;
+
+public class DefeatScene {
+
+    private Main mainApp;
+    private Scene scene;
+
+    public DefeatScene(Main mainApp) {
+        this.mainApp = mainApp;
+        buildScene();
+    }
+
+    private void buildScene() {
+        StackPane root = new StackPane();
+
+        // Fond noir
+        Rectangle bg = new Rectangle(1920, 1080);
+        bg.setFill(Color.BLACK);
+
+        // Texte de défaite
+        Text defeatText = new Text("DÉFAITE");
+        defeatText.setFont(Font.font("Arial", FontWeight.BOLD, 72));
+        defeatText.setFill(Color.RED);
+        defeatText.setTranslateY(-200);
+
+        // Bouton retour
+        Button returnButton = new Button("Retour au Menu Principal");
+        returnButton.setPrefWidth(300);
+        returnButton.setPrefHeight(50);
+        returnButton.setStyle("-fx-font-size: 18px; -fx-background-color: #8B0000; -fx-text-fill: white;");
+        returnButton.setTranslateY(350);
+        returnButton.setOnAction(e -> mainApp.switchToStartMenu());
+
+        root.getChildren().addAll(bg, defeatText, returnButton);
+        scene = new Scene(root, 1920, 1080);
+    }
+
+    public Scene getScene() {
+        return scene;
+    }
+}

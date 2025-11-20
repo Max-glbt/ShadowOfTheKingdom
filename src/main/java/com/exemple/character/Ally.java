@@ -6,6 +6,7 @@ public class Ally extends Character{
     protected int price;
     protected boolean isTraining;
     protected int exp;
+    protected int maxExp = 100;
     protected Image shopSprite;
     protected int[] weeklyCost;
     protected int[] trainingCost;
@@ -43,9 +44,7 @@ public class Ally extends Character{
         return price;
     }
 
-    public void move(){
-
-    }
+    public void move(){}
 
     public boolean getIsTraining(){
         return isTraining;
@@ -53,6 +52,10 @@ public class Ally extends Character{
 
     public int getExp(){
         return exp;
+    }
+
+    public int getMaxExp(){
+        return maxExp;
     }
 
     public int setLevel(int level){
@@ -69,6 +72,24 @@ public class Ally extends Character{
 
     public int[] getTrainingCost(){
         return trainingCost;
+    }
+
+
+    public void setIsTraining(boolean isTraining){
+        this.isTraining = isTraining;
+    }
+
+    public void setExp(int exp){
+        this.exp = exp;
+        if (this.exp >= this.maxExp){
+            levelUp();
+        }
+    }
+
+    public void levelUp(){
+        exp = exp - maxExp;
+        level++;
+        setAllStats();
     }
 
 }

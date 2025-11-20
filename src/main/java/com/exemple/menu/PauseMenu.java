@@ -5,13 +5,22 @@ import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import javafx.application.Platform;
+
+
+import com.exemple.grid.Grid;
+import com.exemple.GameMode.Village;
 
 public class PauseMenu {
 
     private Stage primaryStage;
+    private Grid grid;
+    private Village village;
 
-    public PauseMenu(Stage primaryStage) {
+    public PauseMenu(Stage primaryStage, Grid grid, Village village) {
         this.primaryStage = primaryStage;
+        this.grid = grid;
+        this.village = village;
     }
 
     public Button[] implementButtons(StackPane pauseContainer, Runnable switchToStartMenu) {
@@ -19,18 +28,21 @@ public class PauseMenu {
         Button resumeButton = new Button("Reprendre");
         resumeButton.setOnAction(e -> {
             pauseContainer.setVisible(false);
+            grid.startAllProduction();
+            village.startWeek();
         });
 
         // Bouton retour Menu principal
         Button returnHomeMenu = new Button("Menu Principal");
         returnHomeMenu.setOnAction(e -> {
             pauseContainer.setVisible(false);  // Cacher l'overlay
-            switchToStartMenu.run();  // Retourner au menu principal
+            switchToStartMenu.run();
+            // Retourner au menu principal
         });
 
         // Bouton Quitter - ferme l'application
         Button quitButton = new Button("Quitter");
-        quitButton.setOnAction(e -> primaryStage.close());
+        quitButton.setOnAction(e -> Platform.exit());
 
         // Styliser les boutons
         resumeButton.setStyle("-fx-font-size: 16px; -fx-padding: 10 20;");

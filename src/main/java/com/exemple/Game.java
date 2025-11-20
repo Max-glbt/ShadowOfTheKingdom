@@ -1,9 +1,12 @@
 package com.exemple;
 
+import com.exemple.GameMode.Village;
+
 public class Game {
 
     private boolean isInCombat;
     private boolean isPaused;
+    private Village village;
 
     public Game() {
         this.isInCombat = false;
@@ -18,7 +21,6 @@ public class Game {
         isPaused = true;
         System.out.println("Game paused");
         // Ajoutez ici la logique pour mettre en pause votre jeu
-        // (arrêter les timers, animations, etc.)
     }
 
     public void resumeGame() {
@@ -63,10 +65,17 @@ public class Game {
     public void endCombat() {
         this.isInCombat = false;
         System.out.println("Combat ended");
-        // TODO: Implémenter la logique de fin de combat
     }
 
     public boolean isInCombat() {
         return isInCombat;
+    }
+
+    public Village getVillage() {
+        return village;
+    }
+
+    public void setVillage(Village village) {
+        this.village = village;
     }
 }

@@ -10,7 +10,7 @@ public class Ennemies extends Character{
                    Skills[] skills,
                    int level,
                    Image sprite){
-        super(hp, attack, defense, mana, mana, skills, level, sprite); // manaMax = mana pour les ennemis
+        super(hp, attack, defense, mana, mana, skills, level, sprite);
     }
 
     public void chooseAction(){
