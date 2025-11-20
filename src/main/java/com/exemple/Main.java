@@ -84,19 +84,26 @@ public class Main extends Application {
         this.village = new Village(this);
         game.setVillage(village);
 
-        this.shopInstance = new Shop();
-        this.shopInstance.setVillage(village);
-        this.shopInstance.setMain(this);
-
-        this.tavernInstance = new Tavern();
-        this.tavernInstance.setVillage(village);
-
-        this.cityHall = new CityHall(village);
-
-
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
+
+        Tile shopTile = grid.getCell(0,2).getTile();
+        if (shopTile instanceof Shop) {
+            this.shopInstance = (Shop) shopTile;
+            this.shopInstance.setMain(this);
+        }
+
+        Tile tavernTile = grid.getCell(0,1).getTile();
+        if (tavernTile instanceof Tavern) {
+            this.tavernInstance = (Tavern) tavernTile;
+            this.tavernInstance.setVillage(village);
+        }
+
+        Tile cityHallTile = grid.getCell(0,0).getTile();
+        if (cityHallTile instanceof CityHall) {
+            this.cityHall = (CityHall) cityHallTile;
+        }
 
         VictoryScene victorySceneBuilder = new VictoryScene(this);
         sceneVictory = victorySceneBuilder.getScene();

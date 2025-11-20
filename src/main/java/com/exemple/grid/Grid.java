@@ -77,15 +77,22 @@ public class Grid {
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                 switch (index) {
                     case 0:
-                        cell.setTile(new CityHall(village));
+                        cell.setTile(new CityHall(village, btn));
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 1:
                         cell.setTile(new Tavern());
+                        if (cell.getTile() instanceof Tavern) {
+                            ((Tavern) cell.getTile()).setVillage(village);
+                        }
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 2:
                         cell.setTile(new Shop());
+                        if (cell.getTile() instanceof Shop) {
+                            ((Shop) cell.getTile()).setVillage(village);
+                        }
+
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                 }

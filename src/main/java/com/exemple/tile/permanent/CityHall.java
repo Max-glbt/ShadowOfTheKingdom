@@ -10,12 +10,14 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 
 public class CityHall extends PermanentTiles {
     private int lvl = 1;
     private int maxLvl = 5;
     private ArrayList<Integer> cost = new ArrayList<Integer>();
     private Village village;
+    private Button button;
 
     //--- Getters ---
     public int getLvl() {
@@ -45,6 +47,7 @@ public class CityHall extends PermanentTiles {
                 lvl++;
                 setNewCost();
                 village.setTaxes();
+                button.setStyle("-fx-background-image: url('/assets/tiles/permanentTiles/cityHallN" + lvl + ".png'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
             }
         }
     }
@@ -59,10 +62,11 @@ public class CityHall extends PermanentTiles {
 
     }
 
-    public CityHall(Village village) {
+    public CityHall(Village village, Button button) {
         cost.addAll(Arrays.asList(100, 150, 150, 100));
         imagePath = "/assets/tiles/permanentTiles/cityHallN1.png";
         this.village = village;
+        this.button = button;
     }
 
     @Override
