@@ -59,7 +59,7 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 10000;
+    protected static final long weekCycle = 1000000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 

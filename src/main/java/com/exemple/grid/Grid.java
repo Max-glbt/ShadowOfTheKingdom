@@ -162,8 +162,7 @@ public class Grid {
                     if (cell.getTile() instanceof CityHall){
                         mainApp.openHallMenu();
                     } else if (cell.getTile() instanceof TrainingGround) {
-                        ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
-                        System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
+                        mainApp.openTrainingGroundMenu();
                     } else if (cell.getTile() instanceof Tavern) {
                         mainApp.openTavernMenu();
                     } else if (cell.getTile() instanceof Shop) {

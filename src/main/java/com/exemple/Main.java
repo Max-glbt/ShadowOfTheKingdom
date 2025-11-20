@@ -44,6 +44,7 @@ import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
 import com.exemple.tile.permanent.CityHall;
+import com.exemple.tile.production.TrainingGround;
 
 import com.exemple.GameMode.Village;
 import javafx.scene.media.Media;
@@ -76,6 +77,7 @@ public class Main extends Application {
     private CityHall cityHall;
     private MediaPlayer gestionMusicPlayer;
     private MediaPlayer combatMusicPlayer;
+    private TrainingGround trainingGroundInstance;
 
     @Override
     public void start(Stage stage) {
@@ -110,6 +112,9 @@ public class Main extends Application {
 
         double windowWidth = Math.min(WIDTH, screenWidth * 0.9);
         double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
+
+        this.trainingGroundInstance = new TrainingGround();
+        this.trainingGroundInstance.setVillage(village);
 
         stage.setTitle("Shadow of the Kingdom");
         stage.setWidth(WIDTH);
@@ -148,7 +153,7 @@ public class Main extends Application {
     }
 
 
-    public void afficherMenuTile(PermanentTiles tile) {
+    public void afficherMenuTile(Tile tile) {
         StackPane mainContainer = (StackPane) sceneGestion.getRoot();
 
         StackPane menuOverlay = tile.MenuTile(0, 0);
@@ -208,6 +213,8 @@ public class Main extends Application {
                 openShopMenu();
             } else if (event.getCode() == KeyCode.I) {
                 openHallMenu();
+            } else if (event.getCode() == KeyCode.T) {
+                openTrainingGroundMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
@@ -385,6 +392,11 @@ public class Main extends Application {
     public void openTavernMenu() {
         tavernInstance.setVillage(game.getVillage());
         afficherMenuTile(tavernInstance);
+    }
+
+    public void openTrainingGroundMenu() {
+        trainingGroundInstance.setVillage(game.getVillage());
+        afficherMenuTile(trainingGroundInstance);
     }
 
     public void openHallMenu() {

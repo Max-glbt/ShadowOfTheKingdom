@@ -5,9 +5,12 @@ import java.util.Timer;
 import java.util.TimerTask;
 import com.exemple.GameMode.Village;
 import com.exemple.grid.Cell;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Rectangle;
 
-public class ProductiveTile extends Tile {
+public abstract class ProductiveTile extends Tile {
     protected int production;
     protected ArrayList<Integer> cost = new ArrayList<Integer>();
     protected int price;
@@ -64,6 +67,20 @@ public class ProductiveTile extends Tile {
         }
     }
 
+    @Override
+    public abstract StackPane MenuTile(double widthFinal, double height);
+
+    // Méthode utilitaire pour créer un background
+    protected Rectangle createBackground(String imagePath, double width, double height) {
+        Image image = new Image(getClass().getResource(imagePath).toExternalForm());
+        Rectangle menuBackground = new Rectangle(width, height);
+        menuBackground.setArcWidth(20);
+        menuBackground.setArcHeight(20);
+        menuBackground.setFill(new ImagePattern(image));
+        menuBackground.setStrokeWidth(2);
+        return menuBackground;
+    }
+
     public void startProduction() {
         if (!isProducing || isPaused) {
             if (productionTimer != null) {
@@ -74,15 +91,15 @@ public class ProductiveTile extends Tile {
             }
             isProducing = true;
             isPaused = false;
-            
+
             long delay = productionCycle;
             if (pauseTime > 0 && lastProductionTime > 0) {
                 long elapsed = pauseTime - lastProductionTime;
                 delay = Math.max(0, productionCycle - elapsed);
             }
-            
+
             productionStartTime = System.currentTimeMillis() - (productionCycle - delay);
-            
+
             productionTimer = new Timer();
             productionTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
@@ -172,13 +189,13 @@ public class ProductiveTile extends Tile {
 
         return Math.min(progress, 1.0);
     }
-    
+
     private boolean hasEnoughResources() {
         if (village == null) return true;
         synchronized (village) {
-            return village.getWater() >= cost.get(0) && 
-                   village.getFood() >= cost.get(1) && 
-                   village.getWood() >= cost.get(2);
+            return village.getWater() >= cost.get(0) &&
+                    village.getFood() >= cost.get(1) &&
+                    village.getWood() >= cost.get(2);
         }
     }
 }
