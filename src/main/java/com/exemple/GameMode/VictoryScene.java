@@ -2,18 +2,28 @@ package com.exemple.GameMode;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.Image;
+import javafx.geometry.Pos;
+import com.exemple.GameMode.*;
 import com.exemple.Main;
+import com.exemple.tile.Tile;
+import com.exemple.tile.production.*;
+import java.util.Random;
+import java.util.ArrayList;
 
 public class VictoryScene {
 
     private Main mainApp;
     private Scene scene;
+    private ArrayList<Tile> rewardTiles;
 
     public VictoryScene(Main mainApp) {
         this.mainApp = mainApp;
@@ -31,22 +41,89 @@ public class VictoryScene {
         Text victoryText = new Text("VICTOIRE !");
         victoryText.setFont(Font.font("Arial", FontWeight.BOLD, 72));
         victoryText.setFill(Color.GOLD);
-        victoryText.setTranslateY(-200);
+        victoryText.setTranslateY(-250);
+        generateRandomRewards();
+
+        // Texte des récompenses
+        Text rewardsText = new Text("Récompenses obtenues :");
+        rewardsText.setFont(Font.font("Arial", FontWeight.NORMAL, 30));
+        rewardsText.setFill(Color.WHITE);
+        rewardsText.setTranslateY(-100);
+
+        // Afficher les tuiles récompenses
+        HBox tilesContainer = new HBox(20);
+        tilesContainer.setAlignment(Pos.CENTER);
+        tilesContainer.setTranslateY(50);
+
+        //gold gagné
+        Text goldText = new Text();
+        goldText.setText("Or gagné : 100");
+        goldText.setFont(Font.font("Arial", FontWeight.NORMAL, 30));
+        goldText.setFill(Color.WHITE);
+        goldText.setTranslateY(150);
+
+        for (Tile tile : rewardTiles) {
+            ImageView tileImage = new ImageView(new Image(tile.getImagePath()));
+            tileImage.setFitWidth(100);
+            tileImage.setFitHeight(100);
+            tileImage.setPreserveRatio(true);
+            tilesContainer.getChildren().add(tileImage);
+        }
 
         // Bouton retour
         Button returnButton = new Button("Retour à la Gestion");
         returnButton.setPrefWidth(300);
         returnButton.setPrefHeight(50);
         returnButton.setStyle("-fx-font-size: 18px; -fx-background-color: #006400; -fx-text-fill: white;");
-        returnButton.setTranslateY(350);
-        returnButton.setOnAction(e -> mainApp.switchToGestion());
+        returnButton.setTranslateY(250);
+        returnButton.setOnAction(e -> {
+            addRewardsToInventory();
+            mainApp.switchToGestion();
+        });
 
-        root.getChildren().addAll(bg, victoryText, returnButton);
+        root.getChildren().addAll(bg, victoryText, rewardsText, tilesContainer, returnButton, goldText);
         scene = new Scene(root, 1920, 1080);
+    }
+
+    private void generateRandomRewards() {
+        rewardTiles = new ArrayList<>();
+        Random random = new Random();
+
+        int numberOfTiles = 2 + random.nextInt(3);
+
+        Tile[] possibleTiles = {
+            new Forest(),
+            new Mine(),
+            new Well(),
+            new WheatField(),
+            new TrainingGround()
+        };
+
+        for (int i = 0; i < numberOfTiles; i++) {
+            int randomIndex = random.nextInt(possibleTiles.length);
+            Tile selectedTile = possibleTiles[randomIndex];
+
+            try {
+                Tile newTile = selectedTile.getClass().getDeclaredConstructor().newInstance();
+                rewardTiles.add(newTile);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private void addRewardsToInventory() {
+        Village village = mainApp.getGame().getVillage();
+        if (village != null) {
+            for (Tile tile : rewardTiles) {
+                village.addInventory(tile);
+            }
+            System.out.println("Récompenses ajoutées : " + rewardTiles.size() + " tuiles");
+        }
+        village.setGold(village.getGold() + 100);
     }
 
     public Scene getScene() {
         return scene;
     }
 }
-

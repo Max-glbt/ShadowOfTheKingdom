@@ -11,6 +11,8 @@ import com.exemple.grid.*;
 import com.exemple.tile.Tile;
 import com.exemple.tile.PermanentTiles;
 import com.exemple.tile.production.*;
+import com.exemple.tile.permanent.Shop;
+import com.exemple.tile.permanent.Tavern;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.image.*;
@@ -27,6 +29,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import com.exemple.tile.production.Forest;
 
+// Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -35,11 +38,14 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 
+// Import gameMode
 import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
-import com.exemple.tile.permanent.CityHall;
 import com.exemple.GameMode.Village;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.io.File;
 
 public class Main extends Application {
 
@@ -65,6 +71,8 @@ public class Main extends Application {
     private Shop shopInstance;
     private Tavern tavernInstance;
     private CityHall cityHall;
+    private MediaPlayer gestionMusicPlayer;
+    private MediaPlayer combatMusicPlayer;
 
     @Override
     public void start(Stage stage) {
@@ -287,6 +295,14 @@ public class Main extends Application {
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
 
+        stopGestionMusic();
+
+        String musicFile = "src/main/resources/assets/sound/MusicBattle.mp3";
+        Media sound = new Media(new File(musicFile).toURI().toString());
+        combatMusicPlayer = new MediaPlayer(sound);
+        combatMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        combatMusicPlayer.play();
+
         combatLogic.getPlayerTeam().add(new Paladin());
         combatLogic.getPlayerTeam().add(new Warrior());
         combatLogic.getPlayerTeam().add(new Healer());
@@ -318,6 +334,7 @@ public class Main extends Application {
         displayInfoAlly = new DisplayCurrentInfoAlly(combatRoot, combatLogic);
 
         spritesDisplay.setDisplayInfoAlly(displayInfoAlly);
+        displayInfoAlly.setSpritesDisplay(spritesDisplay);
 
         DamageDisplay damageDisplay = new DamageDisplay(combatRoot);
         combatLogic.setDamageDisplay(damageDisplay);
@@ -333,6 +350,30 @@ public class Main extends Application {
         indicatorTurnUpdate.updateTurnIndicator();
 
         displayTurn = new DisplayTurn(combatRoot, combatLogic);
+    }
+
+    private void startGestionMusic() {
+        stopCombatMusic();
+
+        if (gestionMusicPlayer == null) {
+            String musicFile = "src/main/resources/assets/sound/528HzSound.mp3";
+            Media sound = new Media(new File(musicFile).toURI().toString());
+            gestionMusicPlayer = new MediaPlayer(sound);
+            gestionMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        }
+        gestionMusicPlayer.play();
+    }
+
+    private void stopGestionMusic() {
+        if (gestionMusicPlayer != null) {
+            gestionMusicPlayer.stop();
+        }
+    }
+
+    private void stopCombatMusic() {
+        if (combatMusicPlayer != null) {
+            combatMusicPlayer.stop();
+        }
     }
 
     public void switchToVictory() {
@@ -357,7 +398,6 @@ public class Main extends Application {
         }
     }
 
-
     public void openTavernMenu() {
         tavernInstance.setVillage(game.getVillage());
         afficherMenuTile(tavernInstance);
@@ -375,6 +415,8 @@ public class Main extends Application {
     }
 
     public void switchToGestion() {
+        stopCombatMusic();
+        startGestionMusic();
         primaryStage.setScene(sceneGestion);
         game.endCombat();
         grid.startAllProduction();
@@ -384,14 +426,10 @@ public class Main extends Application {
     public void switchToStartMenu() {
         primaryStage.setScene(sceneMainMenu);
         game.startScene();
-
     }
 
-    private String toRgbString(Color color) {
-        return String.format("#%02X%02X%02X",
-                (int) (color.getRed() * 255),
-                (int) (color.getGreen() * 255),
-                (int) (color.getBlue() * 255));
+    public Game getGame() {
+        return game;
     }
 
     public void refreshTileMenu() {
@@ -412,5 +450,4 @@ public class Main extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }
