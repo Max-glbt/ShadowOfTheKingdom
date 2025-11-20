@@ -44,6 +44,7 @@ import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
 import com.exemple.tile.permanent.CityHall;
+import com.exemple.tile.production.TrainingGround;
 
 import com.exemple.GameMode.Village;
 import javafx.scene.media.Media;
@@ -73,7 +74,8 @@ public class Main extends Application {
     private DisplayTurn displayTurn;
     private Shop shopInstance;
     private Tavern tavernInstance;
-    private CityHall cityHall;
+    private CityHall cityHallInstance;
+    private TrainingGround trainingGroundInstance;
     private MediaPlayer gestionMusicPlayer;
     private MediaPlayer combatMusicPlayer;
 
@@ -91,8 +93,10 @@ public class Main extends Application {
         this.tavernInstance = new Tavern();
         this.tavernInstance.setVillage(village);
 
-        this.cityHall = new CityHall(village);
+        this.cityHallInstance = new CityHall(village);
 
+        this.trainingGroundInstance = new TrainingGround();
+        this.trainingGroundInstance.setVillage(village);
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
@@ -148,7 +152,7 @@ public class Main extends Application {
     }
 
 
-    public void afficherMenuTile(PermanentTiles tile) {
+    public void afficherMenuTile(Tile tile) {
         StackPane mainContainer = (StackPane) sceneGestion.getRoot();
 
         StackPane menuOverlay = tile.MenuTile(0, 0);
@@ -161,6 +165,7 @@ public class Main extends Application {
             }
         });
     }
+
 
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
@@ -177,7 +182,6 @@ public class Main extends Application {
         centerPane.getChildren().add(gridPane);
 
         gestionRoot = new BorderPane();
-        //Potentiel probleme
         gestionRoot.setCenter(gridPane);
         BorderPane.setMargin(gridPane, new Insets(120, 0, 0, 236));
         gestionRoot.setBottom(village.getInventoryMenu());
@@ -205,6 +209,8 @@ public class Main extends Application {
                 openShopMenu();
             } else if (event.getCode() == KeyCode.I) {
                 openHallMenu();
+            } else if (event.getCode() == KeyCode.T) {
+                openTrainingGround();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
@@ -218,7 +224,6 @@ public class Main extends Application {
                 }
             }
         });
-//scene.getRoot()
         mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
@@ -297,7 +302,6 @@ public class Main extends Application {
     private void initializeCombat() {
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
-
 
         stopGestionMusic();
 
@@ -402,8 +406,13 @@ public class Main extends Application {
     }
 
     public void openHallMenu() {
-        tavernInstance.setVillage(game.getVillage());
-        afficherMenuTile(cityHall);
+        cityHallInstance.setVillage(game.getVillage());
+        afficherMenuTile(cityHallInstance);
+    }
+
+    public void openTrainingGround() {
+        trainingGroundInstance.setVillage(game.getVillage());
+        afficherMenuTile(trainingGroundInstance);
     }
 
     public void switchToFight() {

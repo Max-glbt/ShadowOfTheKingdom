@@ -1,12 +1,13 @@
 package com.exemple.tile;
 
-public class Tile {
+import javafx.scene.layout.StackPane;
+
+public abstract class Tile {
     protected String name;
     protected String description;
     protected String imagePath;
 
-    public Tile() {
-    }
+    public Tile() {}
 
     public String getName() {
         return name;
@@ -20,7 +21,9 @@ public class Tile {
         return imagePath;
     }
 
-    public void getRessources(){
-        // code to getRessources when the action is done is done
+    public void getRessources() {
+        // code...
     }
+
+    public abstract StackPane MenuTile(double widthFinal, double height);
 }

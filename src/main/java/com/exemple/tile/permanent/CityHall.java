@@ -29,6 +29,10 @@ public class CityHall extends PermanentTiles {
     public ArrayList<Integer> getCost() {
         return cost;
     }
+
+    public void setVillage(Village village) {
+        this.village = village;
+    }
     //--- End getters ---
 
     public void lvlUp() {
