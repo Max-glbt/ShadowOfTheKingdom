@@ -8,6 +8,7 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -41,10 +42,11 @@ public class Village {
     private int gold = 10000;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     private ArrayList<Ally> allies = new ArrayList<Ally>();
-    private int week;
+    private int week = 1;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private ScrollPane inventoryScrollPane = new ScrollPane();
     private HBox inventoryMenu = new HBox(10);
+    private Label inventoryCountLabel = new Label("0/12");
     private Button currentDraggedButton;
     private Tile currentDraggedTile;
     private boolean dropSuccessful = false;
@@ -117,6 +119,14 @@ public class Village {
         return inventoryMenu;
     }
 
+    public Label getInventoryCountLabel() {
+        return inventoryCountLabel;
+    }
+
+    private void updateInventoryCount() {
+        Platform.runLater(() -> inventoryCountLabel.setText(inventory.size() + "/12"));
+    }
+
     public VBox getRessourceBar() {
         return ressourceBar;
     }
@@ -178,8 +188,12 @@ public class Village {
     // --- End Setters ---
 
     public void addInventory(Tile tile) {
+        if (inventory.size() >= 12) {
+            return;
+        }
         inventory.add(tile);
         setInventory(tile);
+        updateInventoryCount();
     }
 
     public void addAlly(Ally ally) {
@@ -189,7 +203,7 @@ public class Village {
 
     public void removeInventory(Tile tile) {
         inventory.remove(tile);
-        refreshInventoryDisplay();
+        updateInventoryCount();
     }
 
     public void initInventory() {
@@ -198,6 +212,10 @@ public class Village {
         inventoryMenu.setPrefHeight(100);
         inventoryMenu.setMaxHeight(100);
         inventoryMenu.setFillHeight(false);
+        
+        inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;");
+        StackPane.setAlignment(inventoryCountLabel, javafx.geometry.Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(inventoryCountLabel, new Insets(0, 10, 5, 0));
     }
 
     public void notifyDropSuccess() {
@@ -243,52 +261,6 @@ public class Village {
             event.consume();
         });
         inventoryMenu.getChildren().add(tileButton);
-    }
-
-    public void refreshInventoryDisplay() {
-        Platform.runLater(() -> {
-            // Vider le menu actuel
-            inventoryMenu.getChildren().clear();
-
-            // Recréer tous les boutons à partir de l'inventaire
-            for (Tile tile : inventory) {
-                String name = tile.getName();
-                Button tileButton = new Button();
-                tileButton.setMinSize(80, 80);
-                tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
-
-                // Drag détecté
-                tileButton.setOnDragDetected(event -> {
-                    currentDraggedButton = tileButton;
-                    currentDraggedTile = tile;
-                    Dragboard db = tileButton.startDragAndDrop(TransferMode.ANY);
-                    ClipboardContent content = new ClipboardContent();
-                    content.putString(name);
-                    db.setContent(content);
-
-                    // Créer une image du bouton pour le drag
-                    SnapshotParameters params = new SnapshotParameters();
-                    params.setFill(Color.TRANSPARENT);
-                    WritableImage snapshot = tileButton.snapshot(params, null);
-                    db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
-                    indexButtonMenu = inventoryMenu.getChildren().indexOf(tileButton);
-                    inventoryMenu.getChildren().remove(tileButton);
-                    event.consume();
-                });
-
-                tileButton.setOnDragDone(event -> {
-                    if (currentDraggedButton != null && !dropSuccessful) {
-                        inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
-                        removeInventory(currentDraggedTile);
-                    }
-                    currentDraggedButton = null;
-                    dropSuccessful = false;
-                    event.consume();
-                });
-
-                inventoryMenu.getChildren().add(tileButton);
-            }
-        });
     }
 
     public Village(Main main){

@@ -180,7 +180,10 @@ public class Main extends Application {
         //Potentiel probleme
         gestionRoot.setCenter(gridPane);
         BorderPane.setMargin(gridPane, new Insets(120, 0, 0, 236));
-        gestionRoot.setBottom(village.getInventoryMenu());
+        
+        StackPane inventoryContainer = new StackPane();
+        inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
+        gestionRoot.setBottom(inventoryContainer);
         gestionRoot.setTop(village.getRessourceBar());
 
         StackPane pauseOverlay = createPauseOverlay();
@@ -432,7 +435,9 @@ public class Main extends Application {
 
     public void refreshTileMenu() {
         if (gestionRoot != null) {
-            gestionRoot.setBottom(village.getInventoryMenu());
+            StackPane inventoryContainer = new StackPane();
+            inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
+            gestionRoot.setBottom(inventoryContainer);
         }
     }
 
