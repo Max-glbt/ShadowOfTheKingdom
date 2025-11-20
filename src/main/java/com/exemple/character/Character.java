@@ -14,6 +14,7 @@ public abstract class Character {
     protected Image sprite;
     protected int defaultDefense;
     protected boolean isStunned;
+    protected int buffStatEveryFiveLvl = 0;
 
     public Character(int hp,
                      int attack,
@@ -96,4 +97,6 @@ public abstract class Character {
     public void setStunned(boolean stunned) {
         this.isStunned = stunned;
     }
+
+    public void setAllStats(){}
 }

@@ -14,6 +14,7 @@ import com.exemple.tile.production.*;
 import com.exemple.tile.permanent.Shop;
 import com.exemple.tile.permanent.Tavern;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.image.*;
 import javafx.scene.control.*;
@@ -26,14 +27,33 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.input.KeyCode;
 import javafx.scene.Group;
 import javafx.geometry.Pos;
+import javafx.geometry.Insets;
+import com.exemple.tile.production.Forest;
+
+// Import needed for drag and drop
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
+
+// Import gameMode
+import com.exemple.tile.permanent.Shop;
+import com.exemple.GameMode.*;
+import com.exemple.tile.permanent.Tavern;
+import com.exemple.tile.permanent.CityHall;
+
+import com.exemple.GameMode.Village;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
 
 public class Main extends Application {
 
-    private static final int WIDTH = 1920;
-    private static final int HEIGHT = 1080;
+    private static final int WIDTH = 1280;
+    private static final int HEIGHT = 720;
     private Village village;
     private Grid grid;
     private Game game;
@@ -51,6 +71,9 @@ public class Main extends Application {
     private Rectangle turnIndicator;
     private BorderPane gestionRoot;
     private DisplayTurn displayTurn;
+    private Shop shopInstance;
+    private Tavern tavernInstance;
+    private CityHall cityHall;
     private MediaPlayer gestionMusicPlayer;
     private MediaPlayer combatMusicPlayer;
 
@@ -60,6 +83,16 @@ public class Main extends Application {
         this.game = new Game();
         this.village = new Village(this);
         game.setVillage(village);
+
+        this.shopInstance = new Shop();
+        this.shopInstance.setVillage(village);
+        this.shopInstance.setMain(this);
+
+        this.tavernInstance = new Tavern();
+        this.tavernInstance.setVillage(village);
+
+        this.cityHall = new CityHall(village);
+
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
@@ -71,19 +104,17 @@ public class Main extends Application {
         DefeatScene defeatSceneBuilder = new DefeatScene(this);
         sceneDefeat = defeatSceneBuilder.getScene();
 
-        // Détecter la taille de l'écran
         Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
         double screenWidth = screenBounds.getWidth();
         double screenHeight = screenBounds.getHeight();
 
-        // Utiliser 90% de la taille de l'écran
         double windowWidth = Math.min(WIDTH, screenWidth * 0.9);
         double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
 
         stage.setTitle("Shadow of the Kingdom");
-        stage.setWidth(windowWidth);
-        stage.setHeight(windowHeight);
-        stage.setResizable(true);
+        stage.setWidth(WIDTH);
+        stage.setHeight(HEIGHT);
+        stage.setResizable(false);
         stage.setScene(sceneMainMenu);
         stage.show();
     }
@@ -119,7 +150,9 @@ public class Main extends Application {
 
     public void afficherMenuTile(PermanentTiles tile) {
         StackPane mainContainer = (StackPane) sceneGestion.getRoot();
+
         StackPane menuOverlay = tile.MenuTile(0, 0);
+
         mainContainer.getChildren().add(menuOverlay);
 
         menuOverlay.visibleProperty().addListener((obs, oldVal, newVal) -> {
@@ -137,31 +170,27 @@ public class Main extends Application {
         background.setSmooth(true);
         background.setMouseTransparent(true);
 
-        grid = new Grid(4, 4);
+        grid = new Grid(4, 4, this);
         GridPane gridPane = grid.setGridPane(village);
 
-        // Créer un Pane pour la grid au centre
         Pane centerPane = new Pane();
         centerPane.getChildren().add(gridPane);
 
         gestionRoot = new BorderPane();
-        gestionRoot.setCenter(centerPane);
+        //Potentiel probleme
+        gestionRoot.setCenter(gridPane);
+        BorderPane.setMargin(gridPane, new Insets(120, 0, 0, 236));
         gestionRoot.setBottom(village.getInventoryMenu());
         gestionRoot.setTop(village.getRessourceBar());
 
-        // Créer un overlay de pause (invisible au départ)
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
 
-        // Mettre le background derrière tout
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(background, gestionRoot, pauseOverlay);
-        mainContainer.setFocusTraversable(true);
-        mainContainer.requestFocus();
 
-        Scene scene = new Scene(mainContainer);
+        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
 
-        // Binding dynamique pour le background
         background.fitWidthProperty().bind(scene.widthProperty());
         background.fitHeightProperty().bind(scene.heightProperty());
 
@@ -174,6 +203,8 @@ public class Main extends Application {
                 openTavernMenu();
             } else if (event.getCode() == KeyCode.K) {
                 openShopMenu();
+            } else if (event.getCode() == KeyCode.I) {
+                openHallMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
@@ -187,8 +218,8 @@ public class Main extends Application {
                 }
             }
         });
-
-        scene.getRoot().setFocusTraversable(true);
+//scene.getRoot()
+        mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
         return scene;
@@ -216,7 +247,6 @@ public class Main extends Application {
 
         Scene scene = new Scene(mainContainer);
 
-        // Binding dynamique pour le background
         background.fitWidthProperty().bind(scene.widthProperty());
         background.fitHeightProperty().bind(scene.heightProperty());
 
@@ -247,7 +277,6 @@ public class Main extends Application {
 
         StackPane pauseContainer = new StackPane();
 
-        // Initiation des 3 boutons
         PauseMenu pauseMenu = new PauseMenu(primaryStage, grid, village);
         Button[] buttons = pauseMenu.implementButtons(pauseContainer, this::switchToStartMenu);
         Button resumeButton = buttons[0];
@@ -269,6 +298,7 @@ public class Main extends Application {
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
 
+
         stopGestionMusic();
 
         String musicFile = "src/main/resources/assets/sound/MusicBattle.mp3";
@@ -277,27 +307,21 @@ public class Main extends Application {
         combatMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         combatMusicPlayer.play();
 
-        combatLogic.getPlayerTeam().add(new Paladin());
-        combatLogic.getPlayerTeam().add(new Warrior());
-        combatLogic.getPlayerTeam().add(new Healer());
-        combatLogic.getPlayerTeam().add(new Mage());
+        combatLogic.setPLayerTeam(village.getAllies());
+
+        combatLogic.getPlayerTeam().add(new Paladin(1));
+        combatLogic.getPlayerTeam().add(new Warrior(2));
+        combatLogic.getPlayerTeam().add(new Healer(2));
+        combatLogic.getPlayerTeam().add(new Mage(4));
 
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie1(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie2(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie3(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie4(7, new Image("/assets/sprite-heal-fight.png")));
 
         DisplayActionTchat actionChat = new DisplayActionTchat(combatRoot);
         combatLogic.setActionChat(actionChat);
@@ -373,9 +397,13 @@ public class Main extends Application {
     }
 
     public void openTavernMenu() {
-        Tavern tavern = new Tavern();
-        tavern.setVillage(game.getVillage());
-        afficherMenuTile(tavern);
+        tavernInstance.setVillage(game.getVillage());
+        afficherMenuTile(tavernInstance);
+    }
+
+    public void openHallMenu() {
+        tavernInstance.setVillage(game.getVillage());
+        afficherMenuTile(cityHall);
     }
 
     public void switchToFight() {
@@ -409,14 +437,13 @@ public class Main extends Application {
     }
 
     public void openShopMenu() {
-        Shop shop = new Shop();
-        shop.setVillage(game.getVillage());
+        shopInstance.setVillage(game.getVillage());
+        shopInstance.setMain(this);
         if (game.getVillage().getGoldLabel() != null) {
-            shop.setGoldLabel(game.getVillage().getGoldLabel());
+            shopInstance.setGoldLabel(game.getVillage().getGoldLabel());
         }
-        afficherMenuTile(shop);
+        afficherMenuTile(shopInstance);
     }
-
 
     public static void main(String[] args) {
         launch(args);

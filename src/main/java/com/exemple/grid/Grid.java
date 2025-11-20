@@ -16,18 +16,19 @@ public class Grid {
     private final int rows;
     private final int cols;
     private final Cell[][] cells;
-    private static final int CELL_SIZE = 120;
-    private static final int H_GAP = 33;
-    private static final int V_GAP = 21;
+    private static final int CELL_SIZE = 80;
+    private static final int H_GAP = 15;
+    private static final int V_GAP = 10;
     private static final int LAYOUT_X = 94;
     private static final int LAYOUT_Y = 15;
 
     private Main mainApp; // Référence vers Main
 
-    public Grid(int rows, int cols) {
+    public Grid(int rows, int cols, Main mainApp) {
         this.rows = rows;
         this.cols = cols;
         this.cells = new Cell[rows][cols];
+        this.mainApp = mainApp;
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -134,11 +135,16 @@ public class Grid {
                                 cell.setTile(tile);
 
                                 if (tile instanceof ProductiveTile) {
-                                    ((ProductiveTile) tile).startProduction();
+                                    if (tile instanceof TrainingGround){
+                                        ((TrainingGround) tile).setVillage(village);
+                                        btn.setText(((TrainingGround) tile).getAllyName() + "est en entraînement");
+                                    } else {
+                                        ((ProductiveTile) tile).startProduction();
+                                        btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                                    }
                                     ((ProductiveTile) tile).setVillage(village);
                                     ((ProductiveTile) tile).setCellAttributed(cell);
                                     btn.setWrapText(true);
-                                    btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
                                 }
                             } catch (Exception ex2) {
                                 ex2.printStackTrace();
@@ -146,7 +152,7 @@ public class Grid {
                         }
                         String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;";
                         if (cell.getTile() instanceof ProductiveTile) {
-                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 20px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 18px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
                         }
                         btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
@@ -155,6 +161,11 @@ public class Grid {
                 btn.setOnAction(e -> {
                     if (cell.getTile() instanceof CityHall){
                         ((CityHall) cell.getTile()).lvlUp();
+                    } else if (cell.getTile() instanceof TrainingGround) {
+                        ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
+                        System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
+                    } else if (cell.getTile() instanceof Tavern) {
+                        mainApp.openTavernMenu();
                     }
                 });
 
@@ -162,9 +173,6 @@ public class Grid {
                 index++;
             }
         }
-
-        gridPane.setLayoutX(LAYOUT_X);
-        gridPane.setLayoutY(LAYOUT_Y);
 
         return gridPane;
     }

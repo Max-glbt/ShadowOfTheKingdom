@@ -44,4 +44,8 @@ public abstract class Skills{
     public Image getIcone(){
         return icone;
     }
+
+    public void setDamage(int damage) {
+        this.damage = damage;
+    }
 }

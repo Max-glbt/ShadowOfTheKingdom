@@ -7,7 +7,7 @@ import javafx.scene.image.Image;
 
 public class Paladin extends Ally{
 
-    public Paladin(){
+    public Paladin(int level){
         super(
                 "Paladin", // name
                 150, // cost in shop
@@ -19,12 +19,24 @@ public class Paladin extends Ally{
                 8, // mana
                 12, // mana max
                 new Skills[]{new skillAttack(15), new skillGiveShield(10), new skillStunt(0), new skillSwap()}, //  sort qui stunt l'ennemi,  sort qui augmente la défense
-                1, // level
+                level, // level
                 new Image("/assets/sprite-paladin-fight.png"), // placeholder for sprite image
                 null, // placeholder for shop sprite image
-                new int[]{25, 30, 35}, // weekly cost
-                new int[]{35, 45, 55} // training cost
+                new int[]{20, 50, 0, 0}, // weekly cost
+                new int[]{5, 10, 0, 0} // training cost
         );
+        setAllStats();
+    }
+
+    @Override
+    public void setAllStats(){
+        buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
+        hp = (int)Math.floor(35 + (2 * level));
+        attack = (int)Math.floor(7 + (level / 2));
+        defense = (int)Math.floor(12 + (level / 2));
+        skills[0].setDamage((int)Math.floor(7 + (level / 2)));
+        skills[1].setDamage((int)Math.floor(12 + (1 * level) + buffStatEveryFiveLvl));
+        skills[2].setDamage((int)Math.floor(20 + (1 * level) + buffStatEveryFiveLvl));
     }
 
 }
