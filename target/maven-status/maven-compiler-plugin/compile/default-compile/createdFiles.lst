@@ -28,6 +28,7 @@ com\exemple\character\skills\skillShieldBash.class
 com\exemple\tile\permanent\Shop.class
 com\exemple\tile\production\TrainingGround.class
 com\exemple\tile\production\Forest.class
+com\exemple\GameMode\Village$2.class
 com\exemple\character\skills\skillSlash.class
 com\exemple\GameMode\VictoryScene.class
 com\exemple\tile\PermanentTiles.class

@@ -179,7 +179,7 @@ public class Main extends Application {
         gestionRoot = new BorderPane();
         //Potentiel probleme
         gestionRoot.setCenter(gridPane);
-        BorderPane.setMargin(gridPane, new Insets(120, 0, 0, 236));
+        BorderPane.setMargin(gridPane, new Insets(90, 0, 0, 236));
         
         StackPane inventoryContainer = new StackPane();
         inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
