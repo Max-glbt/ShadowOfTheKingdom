@@ -273,6 +273,13 @@ public class Village {
         inventoryMenu.getChildren().add(tileButton);
     }
 
+    public void refreshInventoryMenu() {
+        inventoryMenu.getChildren().clear();
+        for (Tile tile : inventory) {
+            setInventory(tile);
+        }
+    }
+
     public Village(Main main){
         this.main = main;
         taxes.addAll(Arrays.asList(100,150,150,0));

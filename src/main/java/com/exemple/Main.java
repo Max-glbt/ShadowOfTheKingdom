@@ -419,6 +419,7 @@ public class Main extends Application {
     public void refreshTileMenu() {
         if (gestionRoot != null) {
             StackPane inventoryContainer = new StackPane();
+            village.refreshInventoryMenu();
             inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
             gestionRoot.setBottom(inventoryContainer);
         }
