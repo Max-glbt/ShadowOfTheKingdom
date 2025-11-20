@@ -236,6 +236,7 @@ public class Village {
             } else if (dropSuccessful) {
                 inventoryMenu.getChildren().remove(currentDraggedButton);
                 removeInventory(currentDraggedTile);
+                System.out.println(inventory);
             }
             currentDraggedButton = null;
             dropSuccessful = false;
