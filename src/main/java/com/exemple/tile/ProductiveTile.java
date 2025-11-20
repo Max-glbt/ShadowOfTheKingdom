@@ -5,6 +5,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 import com.exemple.GameMode.Village;
 import com.exemple.grid.Cell;
+import javafx.scene.layout.StackPane;
 
 public class ProductiveTile extends Tile {
     protected int production;
