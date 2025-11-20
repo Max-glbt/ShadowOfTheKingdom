@@ -160,12 +160,14 @@ public class Grid {
                 });
                 btn.setOnAction(e -> {
                     if (cell.getTile() instanceof CityHall){
-                        ((CityHall) cell.getTile()).lvlUp();
+                        mainApp.openHallMenu();
                     } else if (cell.getTile() instanceof TrainingGround) {
                         ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
                         System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
                     } else if (cell.getTile() instanceof Tavern) {
                         mainApp.openTavernMenu();
+                    } else if (cell.getTile() instanceof Shop) {
+                        mainApp.openShopMenu();
                     }
                 });
 
