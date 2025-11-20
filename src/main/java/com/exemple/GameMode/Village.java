@@ -31,6 +31,7 @@ import com.exemple.tile.permanent.*;
 import com.exemple.tile.production.*;
 import com.exemple.Main;
 import com.exemple.character.Ally;
+import com.exemple.character.allies.*;
 
 public class Village {
     private int water = 10000;
@@ -43,7 +44,7 @@ public class Village {
     private int week;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private ScrollPane inventoryScrollPane = new ScrollPane();
-    private FlowPane inventoryMenu = new FlowPane(10, 10);
+    private HBox inventoryMenu = new HBox(10);
     private Button currentDraggedButton;
     private Tile currentDraggedTile;
     private boolean dropSuccessful = false;
@@ -57,7 +58,7 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 100000;
+    protected static final long weekCycle = 1000000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
@@ -112,8 +113,8 @@ public class Village {
         return inventory;
     }
 
-    public ScrollPane getInventoryMenu() {
-        return inventoryScrollPane;
+    public HBox getInventoryMenu() {
+        return inventoryMenu;
     }
 
     public VBox getRessourceBar() {
@@ -188,18 +189,15 @@ public class Village {
 
     public void removeInventory(Tile tile) {
         inventory.remove(tile);
-        refreshInventoryDisplay(); // ← AJOUTÉ : Rafraîchir l'affichage après suppression
+        refreshInventoryDisplay();
     }
 
     public void initInventory() {
         inventoryMenu.setPadding(new Insets(10));
-        inventoryMenu.setStyle("-fx-background-color: #dddddd;");
-        inventoryMenu.setPrefWrapLength(400);
-        inventoryScrollPane.setContent(inventoryMenu);
-        inventoryScrollPane.setPrefHeight(100);
-        inventoryScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        inventoryScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        inventoryScrollPane.setFitToWidth(true);
+        inventoryMenu.setStyle("-fx-background-color: #404040; -fx-border-color: gold; -fx-border-width: 2;");
+        inventoryMenu.setPrefHeight(100);
+        inventoryMenu.setMaxHeight(100);
+        inventoryMenu.setFillHeight(false);
     }
 
     public void notifyDropSuccess() {
@@ -226,14 +224,17 @@ public class Village {
             params.setFill(Color.TRANSPARENT);
             WritableImage snapshot = tileButton.snapshot(params, null);
             db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
-            indexButtonMenu = inventoryMenu.getChildren().indexOf(tileButton);
-            inventoryMenu.getChildren().remove(tileButton);
+
+            // Rendre le bouton transparent au lieu de le retirer
+            tileButton.setOpacity(0.3);
             event.consume();
         });
 
         tileButton.setOnDragDone(event -> {
             if (currentDraggedButton != null && !dropSuccessful) {
-                inventoryMenu.getChildren().add(indexButtonMenu, currentDraggedButton);
+                currentDraggedButton.setOpacity(1.0);
+            } else if (dropSuccessful) {
+                inventoryMenu.getChildren().remove(currentDraggedButton);
                 removeInventory(currentDraggedTile);
             }
             currentDraggedButton = null;
@@ -243,7 +244,6 @@ public class Village {
         inventoryMenu.getChildren().add(tileButton);
     }
 
-    // ← NOUVELLE MÉTHODE : Rafraîchir l'affichage de l'inventaire
     public void refreshInventoryDisplay() {
         Platform.runLater(() -> {
             // Vider le menu actuel
@@ -300,42 +300,33 @@ public class Village {
         Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
         Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
+        addAlly(new Paladin(1));
         addInventory(new Well());
         addInventory(new Mine());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
-        addInventory(new Forest());
+        addInventory(new TrainingGround());
         addInventory(new Forest());
     }
 
     public void initRessourceBar(){
-        ressourceBar.setPadding(new Insets(10));
-        ressourceBar.setStyle("-fx-background-color: #dddddd;");
-        ressourceBar.setPrefHeight(80);
+        ressourceBar.setPadding(new Insets(5));
+        ressourceBar.setStyle("-fx-background-color: #404040; -fx-border-color: gold; -fx-border-width: 2;");
+        ressourceBar.setPrefHeight(60);
+        ressourceBar.setMaxHeight(60);
 
-        HBox statsContainer = new HBox(50);
+        HBox statsContainer = new HBox(20);
         statsContainer.setMaxWidth(Double.MAX_VALUE);
 
-        waterLabel.setStyle("-fx-font-size: 18px;");
-        foodLabel.setStyle("-fx-font-size: 18px;");
-        woodLabel.setStyle("-fx-font-size: 18px;");
-        stoneLabel.setStyle("-fx-font-size: 18px;");
-        goldLabel.setStyle("-fx-font-size: 18px;");
+        waterLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
+        foodLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
+        woodLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
+        stoneLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
+        goldLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
 
         // Style des taxes (plus petit et rouge)
-        waterTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
-        foodTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
-        woodTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
-        stoneTaxLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
+        waterTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
+        foodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
+        woodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
+        stoneTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;");
 
         // Initialiser les valeurs des taxes
         waterTaxLabel.setText("-" + taxes.get(0));
@@ -344,57 +335,57 @@ public class Village {
         stoneTaxLabel.setText("-" + taxes.get(3));
 
         // Water
-        VBox waterContainer = new VBox(5);
+        VBox waterContainer = new VBox(2);
         waterContainer.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox waterBox = new HBox(10);
+        HBox waterBox = new HBox(5);
         waterBox.setAlignment(javafx.geometry.Pos.CENTER);
         ImageView waterIcon = new ImageView(new Image("/assets/ressources/water_drop.png"));
-        waterIcon.setFitWidth(50);
-        waterIcon.setFitHeight(50);
+        waterIcon.setFitWidth(30);
+        waterIcon.setFitHeight(30);
         waterBox.getChildren().addAll(waterIcon, waterLabel);
         waterContainer.getChildren().addAll(waterBox, waterTaxLabel);
 
         // Food
-        VBox foodContainer = new VBox(5);
+        VBox foodContainer = new VBox(2);
         foodContainer.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox foodBox = new HBox(10);
+        HBox foodBox = new HBox(5);
         foodBox.setAlignment(javafx.geometry.Pos.CENTER);
         ImageView foodIcon = new ImageView(new Image("/assets/ressources/wheat.png"));
-        foodIcon.setFitWidth(50);
-        foodIcon.setFitHeight(50);
+        foodIcon.setFitWidth(30);
+        foodIcon.setFitHeight(30);
         foodBox.getChildren().addAll(foodIcon, foodLabel);
         foodContainer.getChildren().addAll(foodBox, foodTaxLabel);
 
         // Wood
-        VBox woodContainer = new VBox(5);
+        VBox woodContainer = new VBox(2);
         woodContainer.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox woodBox = new HBox(10);
+        HBox woodBox = new HBox(5);
         woodBox.setAlignment(javafx.geometry.Pos.CENTER);
         ImageView woodIcon = new ImageView(new Image("/assets/ressources/wood_log.png"));
-        woodIcon.setFitWidth(50);
-        woodIcon.setFitHeight(50);
+        woodIcon.setFitWidth(30);
+        woodIcon.setFitHeight(30);
         woodBox.getChildren().addAll(woodIcon, woodLabel);
         woodContainer.getChildren().addAll(woodBox, woodTaxLabel);
 
         // Stone
-        VBox stoneContainer = new VBox(5);
+        VBox stoneContainer = new VBox(2);
         stoneContainer.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox stoneBox = new HBox(10);
+        HBox stoneBox = new HBox(5);
         stoneBox.setAlignment(javafx.geometry.Pos.CENTER);
         ImageView stoneIcon = new ImageView(new Image("/assets/ressources/stone.png"));
-        stoneIcon.setFitWidth(50);
-        stoneIcon.setFitHeight(50);
+        stoneIcon.setFitWidth(30);
+        stoneIcon.setFitHeight(30);
         stoneBox.getChildren().addAll(stoneIcon, stoneLabel);
         stoneContainer.getChildren().addAll(stoneBox, stoneTaxLabel);
 
         // Gold (pas de taxe)
-        VBox goldContainer = new VBox(5);
+        VBox goldContainer = new VBox(2);
         goldContainer.setAlignment(javafx.geometry.Pos.CENTER);
-        HBox goldBox = new HBox(10);
+        HBox goldBox = new HBox(5);
         goldBox.setAlignment(javafx.geometry.Pos.CENTER);
         ImageView goldIcon = new ImageView(new Image("/assets/ressources/gold.png"));
-        goldIcon.setFitWidth(50);
-        goldIcon.setFitHeight(50);
+        goldIcon.setFitWidth(30);
+        goldIcon.setFitHeight(30);
         goldBox.getChildren().addAll(goldIcon, goldLabel);
         goldContainer.getChildren().add(goldBox);
 
@@ -409,10 +400,14 @@ public class Village {
     }
 
     public void consumeRessources(ArrayList<Integer> ressources){
-        setWater(-ressources.get(0));
-        setFood(-ressources.get(1));
-        setWood(-ressources.get(2));
-        setStone(-ressources.get(3));
+        if (ressources.size() >= 4) {
+            setWater(-ressources.get(0));
+            setFood(-ressources.get(1));
+            setWood(-ressources.get(2));
+            setStone(-ressources.get(3));
+        } else {
+            System.err.println("Erreur: La liste des ressources doit contenir au moins 4 éléments. Taille actuelle: " + ressources.size());
+        }
     }
 
     public void startWeek(){

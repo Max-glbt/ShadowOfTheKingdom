@@ -14,6 +14,7 @@ import com.exemple.tile.production.*;
 import com.exemple.tile.permanent.Shop;
 import com.exemple.tile.permanent.Tavern;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.image.*;
 import javafx.scene.control.*;
@@ -42,6 +43,8 @@ import javafx.scene.image.WritableImage;
 import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
+import com.exemple.tile.permanent.CityHall;
+
 import com.exemple.GameMode.Village;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -49,8 +52,8 @@ import java.io.File;
 
 public class Main extends Application {
 
-    private static final int WIDTH = 1920;
-    private static final int HEIGHT = 1080;
+    private static final int WIDTH = 1280;
+    private static final int HEIGHT = 720;
     private Village village;
     private Grid grid;
     private Game game;
@@ -109,9 +112,9 @@ public class Main extends Application {
         double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
 
         stage.setTitle("Shadow of the Kingdom");
-        stage.setWidth(windowWidth);
-        stage.setHeight(windowHeight);
-        stage.setResizable(true);
+        stage.setWidth(WIDTH);
+        stage.setHeight(HEIGHT);
+        stage.setResizable(false);
         stage.setScene(sceneMainMenu);
         stage.show();
     }
@@ -167,14 +170,16 @@ public class Main extends Application {
         background.setSmooth(true);
         background.setMouseTransparent(true);
 
-        grid = new Grid(4, 4);
+        grid = new Grid(4, 4, this);
         GridPane gridPane = grid.setGridPane(village);
 
         Pane centerPane = new Pane();
         centerPane.getChildren().add(gridPane);
 
         gestionRoot = new BorderPane();
-        gestionRoot.setCenter(centerPane);
+        //Potentiel probleme
+        gestionRoot.setCenter(gridPane);
+        BorderPane.setMargin(gridPane, new Insets(120, 0, 0, 236));
         gestionRoot.setBottom(village.getInventoryMenu());
         gestionRoot.setTop(village.getRessourceBar());
 
@@ -183,10 +188,8 @@ public class Main extends Application {
 
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(background, gestionRoot, pauseOverlay);
-        mainContainer.setFocusTraversable(true);
-        mainContainer.requestFocus();
 
-        Scene scene = new Scene(mainContainer);
+        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
 
         background.fitWidthProperty().bind(scene.widthProperty());
         background.fitHeightProperty().bind(scene.heightProperty());
@@ -215,8 +218,8 @@ public class Main extends Application {
                 }
             }
         });
-
-        scene.getRoot().setFocusTraversable(true);
+//scene.getRoot()
+        mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
         return scene;
@@ -295,6 +298,7 @@ public class Main extends Application {
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
 
+
         stopGestionMusic();
 
         String musicFile = "src/main/resources/assets/sound/MusicBattle.mp3";
@@ -303,27 +307,21 @@ public class Main extends Application {
         combatMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         combatMusicPlayer.play();
 
-        combatLogic.getPlayerTeam().add(new Paladin());
-        combatLogic.getPlayerTeam().add(new Warrior());
-        combatLogic.getPlayerTeam().add(new Healer());
-        combatLogic.getPlayerTeam().add(new Mage());
+        combatLogic.setPLayerTeam(village.getAllies());
+
+        combatLogic.getPlayerTeam().add(new Paladin(1));
+        combatLogic.getPlayerTeam().add(new Warrior(2));
+        combatLogic.getPlayerTeam().add(new Healer(2));
+        combatLogic.getPlayerTeam().add(new Mage(4));
 
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie1(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie2(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie3(10, new Image("/assets/sprite-heal-fight.png")));
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(30, 15, 5, 30,
-                        new Skills[] { new skillAttack(5), new skillFireBall(10), new skillHeal(10) }, 1,
-                        new Image("/assets/sprite-heal-fight.png")));
+                .add(new Ennemie4(7, new Image("/assets/sprite-heal-fight.png")));
 
         DisplayActionTchat actionChat = new DisplayActionTchat(combatRoot);
         combatLogic.setActionChat(actionChat);

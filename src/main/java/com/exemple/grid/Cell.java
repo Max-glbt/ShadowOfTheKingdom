@@ -3,6 +3,7 @@ package com.exemple.grid;
 import javafx.scene.control.Button;
 import javafx.application.Platform;
 import com.exemple.tile.*;
+import com.exemple.tile.production.*;
 
 public class Cell {
     private final int row;
@@ -38,7 +39,11 @@ public class Cell {
     public void changeTextButton() {
         if (tile instanceof ProductiveTile){
             Platform.runLater(() -> {
-            buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                if (tile instanceof TrainingGround){
+                    buttonAttributed.setText(((TrainingGround) tile).getAllyName() + " est en entraînement");
+                } else {
+                    buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                }
             });
         }
     }

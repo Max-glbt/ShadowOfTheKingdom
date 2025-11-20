@@ -46,19 +46,19 @@ public class DisplayCurrentInfoAlly {
         panelBackground.setFitWidth(1000);
         panelBackground.setFitHeight(220);
         panelBackground.setX(390);
-        panelBackground.setY(820);
+        panelBackground.setY(620);
         uiPanel.getChildren().add(panelBackground);
 
         Text nameText = new Text(ally.getName());
         nameText.setX(650);
-        nameText.setY(898);
+        nameText.setY(698);
         nameText.setFont(Font.font("Arial", FontWeight.BOLD, 20));
         nameText.setFill(Color.WHITE);
         uiPanel.getChildren().add(nameText);
 
         Text hpText = new Text("HP: " + ally.getHp());
         hpText.setX(650);
-        hpText.setY(933);
+        hpText.setY(633);
         hpText.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         hpText.setFill(Color.WHITE);
         uiPanel.getChildren().add(hpText);
