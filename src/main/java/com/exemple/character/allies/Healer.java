@@ -9,7 +9,7 @@ public class Healer extends Ally{
 
     public Healer(int level){
         super(
-                "Mortadon", // name
+                "Healer", // name
                 100, //cost in shop
                 false, // is training
                 0, //exp

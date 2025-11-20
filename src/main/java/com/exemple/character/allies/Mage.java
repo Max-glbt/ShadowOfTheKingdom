@@ -8,7 +8,7 @@ public class Mage extends Ally{
 
     public Mage(int level){
         super(
-                "Merlin", // name
+                "Mage", // name
                 150, // health
                 false, // is training
                 0, // exp

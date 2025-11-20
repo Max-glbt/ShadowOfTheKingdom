@@ -236,12 +236,6 @@ public class Main extends Application {
         background.setSmooth(true);
         combatRoot.getChildren().add(background);
 
-        Button toGestionButton = new Button("Back to Gestion (ESC)");
-        toGestionButton.setLayoutX(10);
-        toGestionButton.setLayoutY(10);
-        toGestionButton.setOnAction(e -> switchToGestion());
-        combatRoot.getChildren().add(toGestionButton);
-
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
 
@@ -300,8 +294,7 @@ public class Main extends Application {
     private void initializeCombat() {
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
-
-
+        combatLogic.clearFight();
         stopGestionMusic();
 
         String musicFile = "src/main/resources/assets/sound/MusicBattle.mp3";
@@ -312,19 +305,9 @@ public class Main extends Application {
 
         combatLogic.setPLayerTeam(village.getAllies());
 
-        combatLogic.getPlayerTeam().add(new Paladin(1));
-        combatLogic.getPlayerTeam().add(new Warrior(2));
-        combatLogic.getPlayerTeam().add(new Healer(2));
-        combatLogic.getPlayerTeam().add(new Mage(4));
-
+        int Week = village.getWeek();
         combatLogic.getEnnemiesList()
-                .add(new Ennemie1(10, new Image("/assets/sprite-heal-fight.png")));
-        combatLogic.getEnnemiesList()
-                .add(new Ennemie2(10, new Image("/assets/sprite-heal-fight.png")));
-        combatLogic.getEnnemiesList()
-                .add(new Ennemie3(10, new Image("/assets/sprite-heal-fight.png")));
-        combatLogic.getEnnemiesList()
-                .add(new Ennemie4(7, new Image("/assets/sprite-heal-fight.png")));
+                .addAll(combatLogic.getLevelEnemies(Week));
 
         DisplayActionTchat actionChat = new DisplayActionTchat(combatRoot);
         combatLogic.setActionChat(actionChat);
