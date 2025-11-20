@@ -40,8 +40,11 @@ public class Shop extends PermanentTiles {
     private Set<Button> boutonsSelectionnes;
     private boolean modeVenteActif = false;
 
+    private String backgroundImage;
+
     public Shop() {
-        imagePath = "/assets/ShopBackground.png";
+        imagePath = "/assets/tiles/permanentTiles/shop.png";
+        backgroundImage = "/assets/ShopBackground.png";
         random = new Random();
 
         TilesDispo = Arrays.asList(
@@ -53,6 +56,10 @@ public class Shop extends PermanentTiles {
         );
 
         TilesActuel = randomTiles();
+    }
+
+    public String getBackgroundImage(){
+        return backgroundImage;
     }
 
     public void setVillage(Village village) {
@@ -622,7 +629,7 @@ public class Shop extends PermanentTiles {
 
     @Override
     public StackPane MenuTile(double widthFinal, double height) {
-        Rectangle bg = createBackground(imagePath, 700, 450);
+        Rectangle bg = createBackground(backgroundImage, 700, 450);
 
         VBox mainContent = new VBox(12);
         mainContent.setAlignment(Pos.CENTER);
