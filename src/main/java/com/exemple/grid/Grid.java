@@ -142,7 +142,7 @@ public class Grid {
                                         btn.setText(((TrainingGround) tile).getAllyName() + "est en entraînement");
                                     } else {
                                         ((ProductiveTile) tile).startProduction();
-                                        btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                                        btn.setText("Ressources\nrestantes: " + ((ProductiveTile) tile).getDurability());
                                     }
                                     ((ProductiveTile) tile).setVillage(village);
                                     ((ProductiveTile) tile).setCellAttributed(cell);
@@ -154,7 +154,7 @@ public class Grid {
                         }
                         String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;";
                         if (cell.getTile() instanceof ProductiveTile) {
-                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 18px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 10px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -50;";
                         }
                         btn.setStyle(finalStyle);
                         village.notifyDropSuccess();

@@ -42,7 +42,7 @@ public class Cell {
                 if (tile instanceof TrainingGround){
                     buttonAttributed.setText(((TrainingGround) tile).getAllyName() + " est en entraînement");
                 } else {
-                    buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                    buttonAttributed.setText("Ressources\nrestantes: " + ((ProductiveTile) tile).getDurability());
                 }
             });
         }

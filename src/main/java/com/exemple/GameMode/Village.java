@@ -35,10 +35,10 @@ import com.exemple.character.Ally;
 import com.exemple.character.allies.*;
 
 public class Village {
-    private int water = 10000;
-    private int food = 10000;
-    private int wood = 10000;
-    private int stone = 10000;
+    private int water = 0;
+    private int food = 0;
+    private int wood = 0;
+    private int stone = 0;
     private int gold = 10000;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     private ArrayList<Ally> allies = new ArrayList<Ally>();
@@ -78,7 +78,7 @@ public class Village {
     private Label stoneTaxLabel = new Label("0");
 
     // Variables to display week progress
-    private Label weekLabel = new Label("Semaine : 1");
+    private Label weekLabel = new Label("Semaine : 1 | Retards de paiement : 0");
     private ProgressBar weekProgressBar = new ProgressBar(0);
 
     // --- Getters ---
@@ -459,12 +459,16 @@ public class Village {
         }
         isTimePassing = false;
         week ++;
+        payTaxes();
         Platform.runLater(() -> {
-            weekLabel.setText("Semaine : " + week);
+            weekLabel.setText("Semaine : " + week + " | Retards de paiement : " + numberLateToPay);
             weekProgressBar.setProgress(0);
         });
-        payTaxes();
-        Platform.runLater(() -> main.switchToFight());
+        if (numberLateToPay >= 3){
+            Platform.runLater(() -> main.switchToDefeat());
+        } else {
+            Platform.runLater(() -> main.switchToFight());
+        }
     }
 
     public void pauseWeekTimer() {
@@ -507,6 +511,5 @@ public class Village {
             numberLateToPay ++;
             isLateToPay = false;
         }
-        System.out.println("Water : " + water + "\n Food : " + food + "\n Wood : " + wood + "\n Stone : " + stone + "\n Number late to pay" + numberLateToPay);
     }
 }
