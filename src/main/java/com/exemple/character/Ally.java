@@ -10,7 +10,6 @@ public class Ally extends Character{
     protected Image shopSprite;
     protected int[] weeklyCost;
     protected int[] trainingCost;
-    protected int maxHp;
 
     public Ally(String name,
                 int price,
@@ -75,13 +74,6 @@ public class Ally extends Character{
         return trainingCost;
     }
 
-    public int getMaxHp(){
-        return maxHp;
-    }
-
-    public int setMaxHp(int maxHp){
-        return this.maxHp = maxHp;
-    }
 
     public void setIsTraining(boolean isTraining){
         this.isTraining = isTraining;
@@ -101,8 +93,9 @@ public class Ally extends Character{
     }
 
     public void resetStats(){
-        this.mana = 8;
-        this.hp = getMaxHp();
+        this.mana = this.manaMax;
+        this.hp = this.hpMax;
+        this.defense = this.defaultDefense;
     }
 
 }

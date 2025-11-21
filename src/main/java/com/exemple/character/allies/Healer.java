@@ -32,9 +32,10 @@ public class Healer extends Ally{
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
         hp = (int)Math.floor(23 + (2 * level));
-        setMaxHp(hp);
+        hpMax = hp;
         attack = (int)Math.floor(5 + (level / 2));
         defense = (int)Math.floor(8 + (level / 2));
+        defaultDefense = defense;
         skills[0].setDamage((int)Math.floor(5 + (level / 2)));
         skills[1].setDamage((int)Math.floor(10 + (1 * level) + buffStatEveryFiveLvl));
         skills[2].setDamage((int)Math.floor(8 + (1 * level) + buffStatEveryFiveLvl));
