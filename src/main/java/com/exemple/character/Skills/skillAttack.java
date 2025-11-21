@@ -22,7 +22,7 @@ public class skillAttack extends Skills{
 
     @Override
     public int skillAction(Character target) {
-        attackSound = new AudioClip(new File("src/main/resources/assets/sound/gobellin1.m4a").toURI().toString());
+        attackSound = new AudioClip(new File("src/main/resources/assets/sound/attackBase.m4a").toURI().toString());
         attackSound.setVolume(0.35);
         attackSound.play();
         int damageDealt = this.damage - (this.damage * target.getDefense() / 100);
