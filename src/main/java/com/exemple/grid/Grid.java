@@ -37,11 +37,6 @@ public class Grid {
         }
     }
 
-    // AJOUT : setter pour Main
-    public void setMainApp(Main mainApp) {
-        this.mainApp = mainApp;
-    }
-
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
             return false;
@@ -77,7 +72,7 @@ public class Grid {
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                 switch (index) {
                     case 0:
-                        cell.setTile(new CityHall(village, btn));
+                        cell.setTile(new CityHall(village, btn, mainApp));
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 1:
