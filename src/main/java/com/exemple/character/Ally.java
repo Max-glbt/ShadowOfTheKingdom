@@ -44,8 +44,6 @@ public class Ally extends Character{
         return price;
     }
 
-    public void move(){}
-
     public boolean getIsTraining(){
         return isTraining;
     }
@@ -60,6 +58,10 @@ public class Ally extends Character{
 
     public int setLevel(int level){
         return this.level = level;
+    }
+
+    public int getLevel(){
+        return level;
     }
 
     public void setPrice(int price){
