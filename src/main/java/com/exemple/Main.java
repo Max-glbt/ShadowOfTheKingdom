@@ -29,6 +29,9 @@ import javafx.scene.Group;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import com.exemple.tile.production.Forest;
+import java.util.ArrayList;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 // Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
@@ -60,10 +63,11 @@ public class Main extends Application {
     private Scene sceneGestion;
     private Scene sceneFight;
     private Scene sceneMainMenu;
-    private Scene sceneVictory;
-    private Scene sceneDefeat;
+    private VictoryScene victorySceneBuilder;
+    private DefeatScene defeatSceneBuilder;
     private Stage primaryStage;
     private Group combatRoot;
+    private ImageView combatBackground;
     private fightTime combatLogic;
     private SpritesDisplay spritesDisplay;
     private DisplayCurrentInfoAlly displayInfoAlly;
@@ -98,11 +102,8 @@ public class Main extends Application {
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
 
-        VictoryScene victorySceneBuilder = new VictoryScene(this);
-        sceneVictory = victorySceneBuilder.getScene();
-
-        DefeatScene defeatSceneBuilder = new DefeatScene(this);
-        sceneDefeat = defeatSceneBuilder.getScene();
+        victorySceneBuilder = new VictoryScene(this);
+        defeatSceneBuilder = new DefeatScene(this);
 
         Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
         double screenWidth = screenBounds.getWidth();
@@ -221,7 +222,6 @@ public class Main extends Application {
                 }
             }
         });
-//scene.getRoot()
         mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
@@ -231,10 +231,12 @@ public class Main extends Application {
     private Scene buildCombatScene() {
         combatRoot = new Group();
 
-        ImageView background = new ImageView(new Image("/assets/scene2DFight.png"));
-        background.setPreserveRatio(false);
-        background.setSmooth(true);
-        combatRoot.getChildren().add(background);
+        combatBackground = new ImageView(new Image("/assets/scene2DFight.png"));
+        combatBackground.setFitWidth(1300);
+        combatBackground.setFitHeight(HEIGHT);
+        combatBackground.setPreserveRatio(false);
+        combatBackground.setSmooth(true);
+        combatRoot.getChildren().add(combatBackground);
 
         StackPane pauseOverlay = createPauseOverlay();
         pauseOverlay.setVisible(false);
@@ -242,10 +244,7 @@ public class Main extends Application {
         StackPane mainContainer = new StackPane();
         mainContainer.getChildren().addAll(combatRoot, pauseOverlay);
 
-        Scene scene = new Scene(mainContainer);
-
-        background.fitWidthProperty().bind(scene.widthProperty());
-        background.fitHeightProperty().bind(scene.heightProperty());
+        Scene scene = new Scene(mainContainer, WIDTH, HEIGHT);
 
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ESCAPE) {
@@ -292,18 +291,23 @@ public class Main extends Application {
     }
 
     private void initializeCombat() {
+        if (combatLogic != null) {
+            cleanupCombat();
+        }
+
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
-        combatLogic.clearFight();
+        combatLogic.setVillage(village);
         stopGestionMusic();
 
         String musicFile = "src/main/resources/assets/sound/MusicBattle.mp3";
         Media sound = new Media(new File(musicFile).toURI().toString());
         combatMusicPlayer = new MediaPlayer(sound);
         combatMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        combatMusicPlayer.setVolume(0.10);
         combatMusicPlayer.play();
 
-        combatLogic.setPLayerTeam(village.getAllies());
+        combatLogic.setPLayerTeam(new ArrayList<>(village.getAllies()));
 
         int Week = village.getWeek();
         combatLogic.getEnnemiesList()
@@ -327,7 +331,7 @@ public class Main extends Application {
         spritesDisplay.displaySprites();
 
         turnIndicator = new Rectangle(160, 10);
-        turnIndicator.setFill(Color.RED);
+        turnIndicator.setFill(Color.WHITE);
         combatRoot.getChildren().add(turnIndicator);
 
         indicatorTurnUpdate = new IndicatorTurnUpdate(combatLogic, combatRoot, turnIndicator, displayInfoAlly);
@@ -340,11 +344,12 @@ public class Main extends Application {
         stopCombatMusic();
 
         if (gestionMusicPlayer == null) {
-            String musicFile = "src/main/resources/assets/sound/528HzSound.mp3";
+            String musicFile = "src/main/resources/assets/sound/musicGestionScene.mp3";
             Media sound = new Media(new File(musicFile).toURI().toString());
             gestionMusicPlayer = new MediaPlayer(sound);
             gestionMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         }
+        gestionMusicPlayer.setVolume(0.40);
         gestionMusicPlayer.play();
     }
 
@@ -361,25 +366,77 @@ public class Main extends Application {
     }
 
     public void switchToVictory() {
-        primaryStage.setScene(sceneVictory);
+        cleanupCombat();
+        primaryStage.setScene(victorySceneBuilder.getScene());
     }
 
     public void switchToDefeat() {
-        primaryStage.setScene(sceneDefeat);
+        cleanupCombat();
+        primaryStage.setScene(defeatSceneBuilder.getScene());
+    }
+
+    private void cleanupCombat() {
+        if (combatRoot != null) {
+            combatRoot.getChildren().clear();
+            if (combatBackground != null) {
+                combatBackground = new ImageView(new Image("/assets/scene2DFight.png"));
+                combatBackground.setFitWidth(1300);
+                combatBackground.setFitHeight(HEIGHT);
+                combatBackground.setPreserveRatio(false);
+                combatBackground.setSmooth(true);
+                combatRoot.getChildren().add(combatBackground);
+            }
+        }
+
+        if (displayTurn != null) {
+            displayTurn.hide();
+            displayTurn = null;
+        }
+
+        if (displayInfoAlly != null) {
+            displayInfoAlly.hideSkillPanel();
+            displayInfoAlly = null;
+        }
+
+        if (spritesDisplay != null) {
+            spritesDisplay.hide();
+            spritesDisplay = null;
+        }
+
+        if (indicatorTurnUpdate != null) {
+            indicatorTurnUpdate = null;
+        }
+
+        if (turnIndicator != null) {
+            turnIndicator = null;
+        }
+
+        if (combatLogic != null) {
+            if (combatLogic.getActionChat() != null) {
+                combatLogic.getActionChat().clearMessages();
+                combatLogic.getActionChat().hide();
+            }
+            combatLogic.clearFight();
+        }
     }
 
     public void updateCombat() {
         combatLogic.nextTurn();
         spritesDisplay.displaySprites();
-        indicatorTurnUpdate.updateTurnIndicator();
 
-        if (displayTurn != null) {
-            displayTurn.updateDisplay();
-        }
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.3));
+        pause.setOnFinished(event -> {
+            indicatorTurnUpdate.updateTurnIndicator();
 
-        if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
-            combatLogic.autoPlayEnemyTurn();
-        }
+            if (displayTurn != null) {
+                displayTurn.updateDisplay();
+            }
+
+            if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
+                combatLogic.autoPlayEnemyTurn();
+            }
+        });
+        pause.play();
     }
 
     public void openTavernMenu() {
@@ -410,6 +467,37 @@ public class Main extends Application {
     public void switchToStartMenu() {
         primaryStage.setScene(sceneMainMenu);
         game.startScene();
+    }
+
+    public void resetGame() {
+        stopGestionMusic();
+        stopCombatMusic();
+
+        if (grid != null) {
+            grid.stopAllProduction();
+        }
+        if (village != null) {
+            village.pauseWeekTimer();
+        }
+
+        cleanupCombat();
+
+        this.game = new Game();
+        this.village = new Village(this);
+        game.setVillage(village);
+
+        this.shopInstance = new Shop();
+        this.shopInstance.setVillage(village);
+        this.shopInstance.setMain(this);
+
+        this.tavernInstance = new Tavern();
+        this.tavernInstance.setVillage(village);
+
+        this.cityHall = new CityHall(village);
+
+        sceneGestion = buildGestionScene();
+
+        System.out.println("Jeu réinitialisé");
     }
 
     public Game getGame() {

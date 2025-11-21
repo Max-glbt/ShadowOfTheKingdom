@@ -32,6 +32,7 @@ public class Warrior extends Ally{
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
         hp = (int)Math.floor(30 + (2 * level));
+        setMaxHp(hp);
         attack = (int)Math.floor(8 + (level / 2));
         defense = (int)Math.floor(10 + (level / 2));
         skills[0].setDamage((int)Math.floor(8 + (level / 2)));

@@ -32,11 +32,11 @@ public class Paladin extends Ally{
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
         hp = (int)Math.floor(35 + (2 * level));
+        setMaxHp(hp);
         attack = (int)Math.floor(7 + (level / 2));
         defense = (int)Math.floor(12 + (level / 2));
         skills[0].setDamage((int)Math.floor(7 + (level / 2)));
         skills[1].setDamage((int)Math.floor(12 + (1 * level) + buffStatEveryFiveLvl));
-        skills[2].setDamage((int)Math.floor(20 + (1 * level) + buffStatEveryFiveLvl));
     }
 
 }

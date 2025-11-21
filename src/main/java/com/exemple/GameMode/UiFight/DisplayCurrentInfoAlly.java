@@ -25,6 +25,8 @@ public class DisplayCurrentInfoAlly {
     private boolean isWaitingForSwapTarget = false;
     private SpritesDisplay spritesDisplay;
     private HighlightAllies highlightAllies;
+    private Group descriptionPanel;
+    private boolean isUpdating = false;
 
     public DisplayCurrentInfoAlly(Group combatRoot, fightTime combatLogic) {
         this.combatRoot = combatRoot;
@@ -37,6 +39,9 @@ public class DisplayCurrentInfoAlly {
     }
 
     public void displayInfoAlly(Ally ally) {
+        isUpdating = true;
+        hideDescription();
+
         if (uiPanel != null) {
             combatRoot.getChildren().remove(uiPanel);
         }
@@ -111,6 +116,18 @@ public class DisplayCurrentInfoAlly {
                     }
                 });
 
+                icon.setOnMouseEntered(e -> {
+                    if (!isUpdating) {
+                        showDescription(skill);
+                    }
+                });
+
+                icon.setOnMouseExited(e -> {
+                    if (!isUpdating) {
+                        hideDescription();
+                    }
+                });
+
                 uiPanel.getChildren().add(icon);
             }
 
@@ -123,13 +140,17 @@ public class DisplayCurrentInfoAlly {
         }
 
         combatRoot.getChildren().add(uiPanel);
+        isUpdating = false;
     }
 
     public void hideSkillPanel() {
+        isUpdating = true;
+        hideDescription();
         if (uiPanel != null) {
             combatRoot.getChildren().remove(uiPanel);
             uiPanel = null;
         }
+        isUpdating = false;
     }
 
     public Group getSkillPanel() {
@@ -158,5 +179,60 @@ public class DisplayCurrentInfoAlly {
 
     public boolean isWaitingForSwapTarget() {
         return isWaitingForSwapTarget;
+    }
+
+    private void showDescription(Skills skill) {
+        hideDescription();
+
+        descriptionPanel = new Group();
+
+        Rectangle descBg = new Rectangle(200, 100);
+        descBg.setX(550);
+        descBg.setY(400);
+        descBg.setFill(Color.rgb(0, 0, 0, 0.85));
+        descriptionPanel.getChildren().add(descBg);
+
+        Text skillName = new Text(skill.getName());
+        skillName.setX(565);
+        skillName.setY(415);
+        skillName.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+        skillName.setFill(Color.web("#E3CBA3"));
+        descriptionPanel.getChildren().add(skillName);
+
+        Text manaCost = new Text("Mana: " + skill.getManaNeed());
+        manaCost.setX(565);
+        manaCost.setY(435);
+        manaCost.setFont(Font.font("Arial", FontWeight.NORMAL, 12));
+        manaCost.setFill(Color.LIGHTBLUE);
+        descriptionPanel.getChildren().add(manaCost);
+
+        Text damage = new Text("Dégâts: " + skill.getDamage());
+        damage.setX(565);
+        damage.setY(455);
+        damage.setFont(Font.font("Arial", FontWeight.NORMAL, 12));
+        damage.setFill(Color.RED);
+        descriptionPanel.getChildren().add(damage);
+
+        Text desc = new Text(skill.getDescription());
+        desc.setX(565);
+        desc.setY(475);
+        desc.setFont(Font.font("Arial", FontWeight.NORMAL, 11));
+        desc.setFill(Color.WHITE);
+        desc.setWrappingWidth(220);
+        descriptionPanel.getChildren().add(desc);
+
+        combatRoot.getChildren().add(descriptionPanel);
+    }
+
+    private void hideDescription() {
+        if (descriptionPanel != null) {
+            try {
+                if (combatRoot.getChildren().contains(descriptionPanel)) {
+                    combatRoot.getChildren().remove(descriptionPanel);
+                }
+            } catch (Exception e) {
+            }
+            descriptionPanel = null;
+        }
     }
 }
