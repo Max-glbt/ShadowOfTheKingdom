@@ -23,7 +23,7 @@ public abstract class ProductiveTile extends Tile {
     protected long pauseTime = 0;
     protected long productionStartTime = 0;
     protected double lastProgress;
-    protected static final long productionCycle = 6000;
+    protected static final long productionCycle = 60000;
     protected Village village;
     protected Cell cellAttributed;
 

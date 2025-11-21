@@ -40,7 +40,12 @@ public class Cell {
         if (tile instanceof ProductiveTile){
             Platform.runLater(() -> {
                 if (tile instanceof TrainingGround){
-                    buttonAttributed.setText(((TrainingGround) tile).getAllyName() + " est en entraînement");
+                    TrainingGround tg = (TrainingGround) tile;
+                    if (tg.getAllyName() == null) {
+                        buttonAttributed.setText("ahhhhhhhhhhhh");
+                    } else {
+                        buttonAttributed.setText(tg.getAllyName() + " est en entraînement");
+                    }
                 } else {
                     buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
                 }
@@ -62,6 +67,11 @@ public class Cell {
         if (tile instanceof ProductiveTile) {
             ProductiveTile productiveTile = (ProductiveTile) tile;
             double progress = productiveTile.getProductionProgress();
+            
+            if (tile instanceof TrainingGround) {
+                System.out.println("TrainingGround update: isProducing=" + productiveTile.getIsProducing() + ", isPaused=" + productiveTile.getIsPaused() + ", progress=" + progress);
+            }
+            
             if (productiveTile.getIsProducing() && !productiveTile.getIsPaused()) {
                 Platform.runLater(() -> {
                     String currentStyle = buttonAttributed.getStyle();

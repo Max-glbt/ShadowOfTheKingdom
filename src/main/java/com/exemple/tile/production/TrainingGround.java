@@ -22,11 +22,12 @@ import javafx.scene.shape.Rectangle;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
+import javafx.application.Platform;
 
 public class TrainingGround extends ProductiveTile {
 
     private Ally allyInTraining;
-    private Ally selectedAlly; // Allié actuellement sélectionné (pas forcément en training)
+    private Ally selectedAlly;
 
     public TrainingGround() {
         super(0, new ArrayList<>(Arrays.asList(0, 0, 0, 0)), 40, 0, "TrainingGround");
@@ -40,11 +41,16 @@ public class TrainingGround extends ProductiveTile {
     public void setAllyInTraining(Ally ally) {
         this.allyInTraining = ally;
         ally.setIsTraining(true);
-
         cost = new ArrayList<>();
-        for (int c : ally.getTrainingCost()) cost.add(c);
 
-        if (cellAttributed != null) cellAttributed.changeTextButton();
+        for (int c : ally.getTrainingCost()) {
+            cost.add(c);
+        }
+
+        while (cost.size() < 3) {
+            cost.add(0);
+        }
+        cellAttributed.changeTextButton();
         startProduction();
     }
 
@@ -54,16 +60,25 @@ public class TrainingGround extends ProductiveTile {
             allyInTraining = null;
         }
         stopTotallyProduction();
+
     }
 
     public String getAllyName() {
-        if (allyInTraining == null) return "Aucun";
+        if (allyInTraining == null) {
+            return null;
+        }
         return allyInTraining.getName();
     }
 
     public void giveExp() {
         if (allyInTraining != null) {
-            allyInTraining.setExp(allyInTraining.getMaxExp() / 2);
+            int currentExp = allyInTraining.getExp();
+            int expGain = 50;
+            
+            allyInTraining.setExp(currentExp + expGain);
+            
+            // Afficher les logs pour debug
+            System.out.println(allyInTraining.getName() + " +50 EXP. Total: " + allyInTraining.getExp() + " / " + allyInTraining.getMaxExp() + " (Niveau " + allyInTraining.getLevel() + ")");
         }
     }
 
@@ -86,7 +101,40 @@ public class TrainingGround extends ProductiveTile {
     }
 
     @Override
+    public void startProduction() {
+        if (allyInTraining == null) {
+            return;
+        }
+        
+        // Forcer le démarrage de la production
+        if (productionTimer != null) {
+            productionTimer.cancel();
+        }
+        if (resourceCheckTimer != null) {
+            resourceCheckTimer.cancel();
+        }
+        
+        isProducing = true;
+        isPaused = false;
+        productionStartTime = System.currentTimeMillis();
+        
+        productionTimer = new java.util.Timer();
+        productionTimer.scheduleAtFixedRate(new java.util.TimerTask() {
+            @Override
+            public void run() {
+                getRessources();
+                productionStartTime = System.currentTimeMillis();
+            }
+        }, 60000, 60000);
+        
+        System.out.println("TrainingGround: Production forcée pour " + allyInTraining.getName());
+    }
+
+    @Override
     public StackPane MenuTile(double widthFinal, double height) {
+        // Réinitialiser selectedAlly pour éviter les conflits avec plusieurs TrainingGrounds
+        selectedAlly = null;
+        
         // Créer le fond
         Rectangle bg;
         try {
@@ -244,7 +292,6 @@ public class TrainingGround extends ProductiveTile {
         box.setPrefWidth(350);
         box.setPadding(new Insets(10));
 
-
         if (allyInTraining != null) {
             try {
                 ImageView img = new ImageView(allyInTraining.getSprite());
@@ -272,7 +319,7 @@ public class TrainingGround extends ProductiveTile {
             }
         } else {
             Label empty = new Label("Aucun personnage en entraînement");
-            empty.setStyle("-fx-text-fill: #888; -fx-font-size: 14px; -fx-font-style: italic;");
+            empty.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;");
             box.getChildren().add(empty);
         }
 
@@ -287,7 +334,7 @@ public class TrainingGround extends ProductiveTile {
         container.setSpacing(8);
 
         if (village == null || village.getAllies() == null || village.getAllies().isEmpty()) {
-            Label empty = new Label("Aucun perosnnage disponible");
+            Label empty = new Label("Aucun personnage disponible");
             empty.setStyle("-fx-text-fill: #888; -fx-font-size: 12px; -fx-font-style: italic;");
             container.getChildren().add(empty);
             return;
@@ -312,8 +359,6 @@ public class TrainingGround extends ProductiveTile {
     private Button createAllyButton(Ally ally, VBox displayBox, HBox buttonsContainer, VBox costsBox, Button actionButton) {
         VBox content = new VBox(5);
         content.setAlignment(Pos.CENTER);
-
-
 
         try {
             ImageView img = new ImageView(ally.getSprite());
@@ -403,13 +448,13 @@ public class TrainingGround extends ProductiveTile {
     private void updateCostsDisplay(VBox box) {
         box.getChildren().clear();
 
-        Label costLabel = new Label("Coûts d'entraînement:");
+        Label costLabel = new Label("Coûts d'entraînement par minute:");
         costLabel.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;");
 
         Ally allyToShow = (allyInTraining != null) ? allyInTraining : selectedAlly;
 
         if (allyToShow != null) {
-            String[] names = {"Eau", "Nourriture", "Bois", "Pierre"};
+            String[] names = {"Eau", "Nourriture", "Bois"};
             int[] costs = allyToShow.getTrainingCost();
 
             HBox line = new HBox(15);

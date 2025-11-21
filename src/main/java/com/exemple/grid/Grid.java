@@ -162,7 +162,7 @@ public class Grid {
                     if (cell.getTile() instanceof CityHall){
                         mainApp.openHallMenu();
                     } else if (cell.getTile() instanceof TrainingGround) {
-                        mainApp.openTrainingGroundMenu();
+                        mainApp.openTrainingGroundMenu((TrainingGround) cell.getTile());
                     } else if (cell.getTile() instanceof Tavern) {
                         mainApp.openTavernMenu();
                     } else if (cell.getTile() instanceof Shop) {

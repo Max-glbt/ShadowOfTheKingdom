@@ -89,6 +89,8 @@ public class Ally extends Character{
     public void levelUp(){
         exp = exp - maxExp;
         level++;
+        maxExp = 100; // Toujours 100 EXP pour chaque level
+        System.out.println(name + " a monté de niveau ! Niveau " + level);
         setAllStats();
     }
 

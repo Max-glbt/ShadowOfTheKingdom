@@ -24,6 +24,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 import com.exemple.tile.permanent.Shop;
 
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -222,7 +223,7 @@ public class Village {
         inventoryMenu.setPrefHeight(100);
         inventoryMenu.setMaxHeight(100);
         inventoryMenu.setFillHeight(false);
-        
+
         inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;");
         StackPane.setAlignment(inventoryCountLabel, javafx.geometry.Pos.BOTTOM_RIGHT);
         StackPane.setMargin(inventoryCountLabel, new Insets(0, 10, 5, 0));
@@ -272,6 +273,7 @@ public class Village {
         });
         inventoryMenu.getChildren().add(tileButton);
     }
+
 
     public Village(Main main){
         this.main = main;

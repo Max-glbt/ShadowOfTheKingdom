@@ -1,6 +1,7 @@
 package com.exemple;
 
 import com.exemple.menu.*;
+
 import com.exemple.GameMode.*;
 import com.exemple.GameMode.UiFight.*;
 import com.exemple.character.allies.*;
@@ -167,6 +168,7 @@ public class Main extends Application {
         });
     }
 
+    // Dans la méthode buildGestionScene(), remplacez cette partie :
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
         background.setFitWidth(WIDTH);
@@ -182,10 +184,9 @@ public class Main extends Application {
         centerPane.getChildren().add(gridPane);
 
         gestionRoot = new BorderPane();
-        //Potentiel probleme
         gestionRoot.setCenter(gridPane);
         BorderPane.setMargin(gridPane, new Insets(90, 0, 0, 236));
-        
+
         StackPane inventoryContainer = new StackPane();
         inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
         gestionRoot.setBottom(inventoryContainer);
@@ -228,7 +229,7 @@ public class Main extends Application {
                 }
             }
         });
-//scene.getRoot()
+
         mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
 
@@ -397,6 +398,11 @@ public class Main extends Application {
     public void openTrainingGroundMenu() {
         trainingGroundInstance.setVillage(game.getVillage());
         afficherMenuTile(trainingGroundInstance);
+    }
+
+    public void openTrainingGroundMenu(TrainingGround trainingGround) {
+        trainingGround.setVillage(game.getVillage());
+        afficherMenuTile(trainingGround);
     }
 
     public void openHallMenu() {
