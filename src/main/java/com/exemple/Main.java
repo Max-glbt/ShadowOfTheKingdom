@@ -165,6 +165,7 @@ public class Main extends Application {
         menuOverlay.visibleProperty().addListener((obs, oldVal, newVal) -> {
             if (!newVal) {
                 mainContainer.getChildren().remove(menuOverlay);
+                startTimers();
             }
         });
     }
@@ -219,12 +220,10 @@ public class Main extends Application {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
                     game.pauseGame();
-                    grid.stopAllProduction();
-                    village.pauseWeekTimer();
+                    stopTimers();
                 } else {
                     game.resumeGame();
-                    grid.startAllProduction();
-                    village.startWeek();
+                    startTimers();
                 }
             }
         });
@@ -391,11 +390,13 @@ public class Main extends Application {
 
     public void openTavernMenu() {
         tavernInstance.setVillage(game.getVillage());
+        stopTimers();
         afficherMenuTile(tavernInstance);
     }
 
     public void openHallMenu() {
         tavernInstance.setVillage(game.getVillage());
+        stopTimers();
         afficherMenuTile(cityHall);
     }
 
@@ -410,8 +411,7 @@ public class Main extends Application {
         startGestionMusic();
         primaryStage.setScene(sceneGestion);
         game.endCombat();
-        grid.startAllProduction();
-        village.startWeek();
+        startTimers();
     }
 
     public void switchToStartMenu() {
@@ -438,7 +438,18 @@ public class Main extends Application {
         if (game.getVillage().getGoldLabel() != null) {
             shopInstance.setGoldLabel(game.getVillage().getGoldLabel());
         }
+        stopTimers();
         afficherMenuTile(shopInstance);
+    }
+
+    public void stopTimers(){
+        grid.stopAllProduction();
+        village.pauseWeekTimer();
+    }
+
+    public void startTimers(){
+        grid.startAllProduction();
+        village.startWeek();
     }
 
     public static void main(String[] args) {
