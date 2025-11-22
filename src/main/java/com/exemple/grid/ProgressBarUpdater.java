@@ -19,7 +19,7 @@ public class ProgressBarUpdater {
      * Constructeur privé (singleton).
      */
     private ProgressBarUpdater() {
-        timeline = new Timeline(new KeyFrame(Duration.millis(100), e -> updateAllProgressBars()));
+        timeline = new Timeline(new KeyFrame(Duration.millis(200), e -> updateAllProgressBars()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
@@ -57,8 +57,12 @@ public class ProgressBarUpdater {
      * Met à jour toutes les barres de progression.
      */
     private void updateAllProgressBars() {
-        for (Cell cell : cellsToUpdate) {
-            cell.updateProgressBar();
+        // Créer une copie pour éviter ConcurrentModificationException
+        List<Cell> cellsCopy = new ArrayList<>(cellsToUpdate);
+        for (Cell cell : cellsCopy) {
+            if (cell != null) {
+                cell.updateProgressBar();
+            }
         }
     }
 }

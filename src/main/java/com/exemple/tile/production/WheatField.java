@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 import javafx.scene.layout.StackPane;
+import javafx.application.Platform;
 
 /**
  * Tuile de production représentant un champ de blé.
@@ -29,7 +30,7 @@ public class WheatField extends ProductiveTile{
         super.getRessources();
         village.setFood(production);
         diminishDurability(50);
-        cellAttributed.changeTextButton();
+        Platform.runLater(() -> cellAttributed.changeTextButton());
         System.out.println("Food : " + village.getFood());
     }
 }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 import javafx.scene.layout.StackPane;
+import javafx.application.Platform;
 
 /**
  * Tuile de production représentant une mine.
@@ -29,7 +30,7 @@ public class Mine extends ProductiveTile{
         super.getRessources();
         village.setStone(production);
         diminishDurability(100);
-        cellAttributed.changeTextButton();
+        Platform.runLater(() -> cellAttributed.changeTextButton());
         System.out.println("Stone : " + village.getStone());
     }
 }

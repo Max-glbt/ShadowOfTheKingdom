@@ -14,6 +14,10 @@ public class Cell {
     private final int col;
     private Tile tile;
     private Button buttonAttributed;
+    private String baseStyle = "";
+    private double lastProgress = -1;
+    private boolean lastIsProducing = false;
+    private boolean lastIsPaused = false;
 
     /**
      * Constructeur de la cellule.
@@ -43,6 +47,9 @@ public class Cell {
         if (tile instanceof ProductiveTile) {
             ProgressBarUpdater.getInstance().addCell(this);
         }
+        lastProgress = -1;
+        lastIsProducing = false;
+        lastIsPaused = false;
     }
 
     /**
@@ -89,8 +96,10 @@ public class Cell {
             ProgressBarUpdater.getInstance().removeCell(this);
         }
         this.tile = null;
-        buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;  -fx-background-insets: 0;");
-        buttonAttributed.setText("");
+        Platform.runLater(() -> {
+            buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;  -fx-background-insets: 0;");
+            buttonAttributed.setText("");
+        });
     }
 
     /**
@@ -100,24 +109,40 @@ public class Cell {
         if (tile instanceof ProductiveTile) {
             ProductiveTile productiveTile = (ProductiveTile) tile;
             double progress = productiveTile.getProductionProgress();
+            boolean isProducing = productiveTile.getIsProducing();
+            boolean isPaused = productiveTile.getIsPaused();
 
-            if (productiveTile.getIsProducing() && !productiveTile.getIsPaused()) {
-                Platform.runLater(() -> {
-                    String currentStyle = buttonAttributed.getStyle();
-                    String baseStyle = currentStyle.replaceAll("-fx-border-width: [^;]*;", "");
-                    buttonAttributed.setStyle(baseStyle + "-fx-border-width: " + (20 * progress) + "px; -fx-border-color: #4CAF50;");
-                });
-            } else {
-                Platform.runLater(() -> {
-                    String currentStyle = buttonAttributed.getStyle();
-                    String baseStyle = currentStyle.replaceAll("-fx-border-width: [^;]*;", "").replaceAll("-fx-border-color: [^;]*;", "");
-                    if (20*progress < 2){
-                        buttonAttributed.setStyle(baseStyle + "-fx-border-width: 2px; -fx-border-color: red;");
-                    } else {
-                        buttonAttributed.setStyle(baseStyle + "-fx-border-width: " + (20 * progress) + "px; -fx-border-color: red;");
-                    }
-                });
+            // Ne mettre à jour que si quelque chose a vraiment changé
+            if (Math.abs(progress - lastProgress) < 0.01 &&
+                isProducing == lastIsProducing &&
+                isPaused == lastIsPaused) {
+                return; // Pas de changement significatif, on évite la mise à jour
             }
+
+            lastProgress = progress;
+            lastIsProducing = isProducing;
+            lastIsPaused = isPaused;
+
+            Platform.runLater(() -> {
+                if (buttonAttributed == null) return;
+
+                double borderWidth = Math.max(2, 20 * progress);
+                String borderColor = (isProducing && !isPaused) ? "#4CAF50" : "red";
+
+                // Construire le style une seule fois sans regex
+                if (baseStyle.isEmpty() && buttonAttributed.getStyle() != null) {
+                    baseStyle = buttonAttributed.getStyle()
+                        .replaceAll("-fx-border-width:[^;]*;?", "")
+                        .replaceAll("-fx-border-color:[^;]*;?", "")
+                        .trim();
+                }
+
+                String newStyle = baseStyle +
+                    " -fx-border-width: " + borderWidth + "px;" +
+                    " -fx-border-color: " + borderColor + ";";
+
+                buttonAttributed.setStyle(newStyle);
+            });
         }
     }
 }

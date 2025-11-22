@@ -14,6 +14,7 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
+import javafx.application.Platform;
 
 /**
  * Tuile de production représentant une forêt.
@@ -42,7 +43,7 @@ public class Forest extends ProductiveTile{
         super.getRessources();
         village.setWood(production);
         diminishDurability(50);
-        cellAttributed.changeTextButton();
+        Platform.runLater(() -> cellAttributed.changeTextButton());
         System.out.println("Wood : " + village.getWood());
     }
 }

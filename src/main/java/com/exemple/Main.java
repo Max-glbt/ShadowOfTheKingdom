@@ -363,6 +363,16 @@ public class Main extends Application {
             cleanupCombat();
         }
 
+        // S'assurer que le fond d'écran est présent
+        if (!combatRoot.getChildren().contains(combatBackground)) {
+            combatBackground = new ImageView(new Image("/assets/scene2DFight.png"));
+            combatBackground.setFitWidth(1300);
+            combatBackground.setFitHeight(HEIGHT);
+            combatBackground.setPreserveRatio(false);
+            combatBackground.setSmooth(true);
+            combatRoot.getChildren().add(0, combatBackground); // Ajouter en position 0 pour qu'il soit en arrière-plan
+        }
+
         combatLogic = new fightTime();
         combatLogic.setMainApp(this);
         combatLogic.setVillage(village);
@@ -464,14 +474,6 @@ public class Main extends Application {
     private void cleanupCombat() {
         if (combatRoot != null) {
             combatRoot.getChildren().clear();
-            if (combatBackground != null) {
-                combatBackground = new ImageView(new Image("/assets/scene2DFight.png"));
-                combatBackground.setFitWidth(1300);
-                combatBackground.setFitHeight(HEIGHT);
-                combatBackground.setPreserveRatio(false);
-                combatBackground.setSmooth(true);
-                combatRoot.getChildren().add(combatBackground);
-            }
         }
 
         if (displayTurn != null) {
@@ -515,14 +517,20 @@ public class Main extends Application {
 
         PauseTransition pause = new PauseTransition(Duration.seconds(1.3));
         pause.setOnFinished(event -> {
-            indicatorTurnUpdate.updateTurnIndicator();
+            if (indicatorTurnUpdate != null) {
+                indicatorTurnUpdate.updateTurnIndicator();
+            }
 
             if (displayTurn != null) {
                 displayTurn.updateDisplay();
             }
 
-            if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
+            if (combatLogic != null && combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
                 combatLogic.autoPlayEnemyTurn();
+            }
+
+            if (displayInfoAlly != null) {
+                displayInfoAlly.unlockActions();
             }
         });
         pause.play();
