@@ -34,11 +34,11 @@ import com.exemple.character.Ally;
 import com.exemple.character.allies.*;
 
 public class Village {
-    private int water = 10000;
-    private int food = 10000;
-    private int wood = 10000;
-    private int stone = 10000;
-    private int gold = 10000;
+    private int water = 0;
+    private int food = 0;
+    private int wood = 0;
+    private int stone = 0;
+    private int gold = 100;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     private ArrayList<Ally> allies = new ArrayList<Ally>();
     private ArrayList<Ally> alliesAvailable = new ArrayList<Ally>();
@@ -75,7 +75,11 @@ public class Village {
     private Label stoneTaxLabel = new Label("0");
 
     private Label weekLabel = new Label("Semaine : 1");
+    // Variables to display week progress
+    private Label weekLabel = new Label("Semaine : 1 | Retards de paiement : 0");
     private ProgressBar weekProgressBar = new ProgressBar(0);
+
+    //getter
 
     public ArrayList<Ally> getAvailableAllies() {
         ArrayList<Ally> available = new ArrayList<>();
@@ -171,7 +175,9 @@ public class Village {
         if (allies.remove(ally)) {
         }
     }
+// end of getter
 
+    //start setter
     public void addAllyToTeam(Ally ally) {
         if (!allies.contains(ally) && allies.size() < 4 && !ally.isDead()) {
             allies.add(ally);
@@ -238,7 +244,6 @@ public class Village {
         if (!alliesAvailable.contains(ally)) {
             alliesAvailable.add(ally);
         }
-        System.out.println("Allié recruté (équipe + disponible) : " + ally.getClass().getSimpleName());
     }
 
     public void removeInventory(Tile tile) {
@@ -300,6 +305,13 @@ public class Village {
         inventoryMenu.getChildren().add(tileButton);
     }
 
+    public void refreshInventoryMenu() {
+        inventoryMenu.getChildren().clear();
+        for (Tile tile : inventory) {
+            setInventory(tile);
+        }
+    }
+
     public Village(Main main){
         this.main = main;
         taxes.addAll(Arrays.asList(100,150,150,0));
@@ -310,12 +322,10 @@ public class Village {
         Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
         Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
-
-        addAlly(new Paladin(10));
-        addAlly(new Paladin(10));
-        addAlly(new Paladin(10));
-        addAlly(new Paladin(10));
-
+        addAlly(new Paladin(2));
+        addAlly(new Paladin(2));
+        addAlly(new Paladin(2));
+        addAlly(new Paladin(2));
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new TrainingGround());
@@ -357,6 +367,7 @@ public class Village {
         waterBox.getChildren().addAll(waterIcon, waterLabel);
         waterContainer.getChildren().addAll(waterBox, waterTaxLabel);
 
+        // Food
         VBox foodContainer = new VBox(0);
         foodContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox foodBox = new HBox(5);
@@ -367,6 +378,7 @@ public class Village {
         foodBox.getChildren().addAll(foodIcon, foodLabel);
         foodContainer.getChildren().addAll(foodBox, foodTaxLabel);
 
+        // Wood
         VBox woodContainer = new VBox(0);
         woodContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox woodBox = new HBox(5);
@@ -377,6 +389,7 @@ public class Village {
         woodBox.getChildren().addAll(woodIcon, woodLabel);
         woodContainer.getChildren().addAll(woodBox, woodTaxLabel);
 
+        // Stone
         VBox stoneContainer = new VBox(0);
         stoneContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox stoneBox = new HBox(5);
@@ -387,6 +400,7 @@ public class Village {
         stoneBox.getChildren().addAll(stoneIcon, stoneLabel);
         stoneContainer.getChildren().addAll(stoneBox, stoneTaxLabel);
 
+        // Gold (pas de taxe)
         VBox goldContainer = new VBox(2);
         goldContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox goldBox = new HBox(5);
@@ -406,6 +420,7 @@ public class Village {
         statsContainer.getChildren().addAll(waterContainer, foodContainer, woodContainer, stoneContainer, goldContainer);
         ressourceBar.getChildren().add(statsContainer);
 
+        // Week info
         weekLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding : 10 0 0 0;");
         weekLabel.setMaxWidth(Double.MAX_VALUE);
         weekLabel.setAlignment(javafx.geometry.Pos.CENTER);
@@ -435,16 +450,19 @@ public class Village {
                 weekTimer.cancel();
             }
             isTimePassing = true;
-            isPaused = false;
 
             long delay = weekCycle;
-            if (pauseTime > 0 && lastTimePassingTime > 0) {
-                long elapsed = pauseTime - lastTimePassingTime;
+            if (isPaused && pauseTime > 0 && weekStartTime > 0) {
+                long elapsed = pauseTime - weekStartTime;
                 delay = Math.max(0, weekCycle - elapsed);
+                weekStartTime = System.currentTimeMillis() - elapsed;
+            } else {
+                weekStartTime = System.currentTimeMillis();
             }
 
-            weekStartTime = System.currentTimeMillis() - (weekCycle - delay);
-            System.out.println("Week started");
+            isPaused = false;
+            pauseTime = 0;
+
             weekTimer = new Timer();
             weekTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
@@ -457,9 +475,7 @@ public class Village {
             weekTimer.schedule(new TimerTask() {
                 @Override
                 public void run() {
-                    lastTimePassingTime = System.currentTimeMillis();
                     endWeek();
-                    System.out.println("Week ended");
                 }
             }, delay);
         }
@@ -472,12 +488,16 @@ public class Village {
         }
         isTimePassing = false;
         week ++;
+        payTaxes();
         Platform.runLater(() -> {
-            weekLabel.setText("Semaine : " + week);
+            weekLabel.setText("Semaine : " + week + " | Retards de paiement : " + numberLateToPay);
             weekProgressBar.setProgress(0);
         });
-        payTaxes();
-        Platform.runLater(() -> main.switchToFight());
+        if (numberLateToPay >= 3){
+            Platform.runLater(() -> main.switchToDefeat());
+        } else {
+            Platform.runLater(() -> main.switchToFight());
+        }
     }
 
     public void pauseWeekTimer() {
@@ -520,6 +540,5 @@ public class Village {
             numberLateToPay ++;
             isLateToPay = false;
         }
-        System.out.println("Water : " + water + "\n Food : " + food + "\n Wood : " + wood + "\n Stone : " + stone + "\n Number late to pay" + numberLateToPay);
     }
 }

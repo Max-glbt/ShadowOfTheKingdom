@@ -47,7 +47,7 @@ public class Cell {
                         buttonAttributed.setText(tg.getAllyName() + " est en entraînement");
                     }
                 } else {
-                    buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                    buttonAttributed.setText("Ressources\nrestantes: " + ((ProductiveTile) tile).getDurability());
                 }
             });
         }

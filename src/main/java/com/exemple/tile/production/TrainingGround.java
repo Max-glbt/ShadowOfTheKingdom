@@ -498,4 +498,12 @@ public class TrainingGround extends ProductiveTile {
 
         updateActionButton(actionButton);
     }
+
+    //    @Override
+    //    public void startProduction() {
+    //        if (allyInTraining == null){
+    //            return;
+    //        }
+    //        super.startProduction();
+    //    }
 }

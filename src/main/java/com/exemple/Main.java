@@ -100,6 +100,23 @@ public class Main extends Application {
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
 
+        Tile shopTile = grid.getCell(0,2).getTile();
+        if (shopTile instanceof Shop) {
+            this.shopInstance = (Shop) shopTile;
+            this.shopInstance.setMain(this);
+        }
+
+        Tile tavernTile = grid.getCell(0,1).getTile();
+        if (tavernTile instanceof Tavern) {
+            this.tavernInstance = (Tavern) tavernTile;
+            this.tavernInstance.setVillage(village);
+        }
+
+        Tile cityHallTile = grid.getCell(0,0).getTile();
+        if (cityHallTile instanceof CityHall) {
+            this.cityHall = (CityHall) cityHallTile;
+        }
+
         VictoryScene victorySceneBuilder = new VictoryScene(this);
         sceneVictory = victorySceneBuilder.getScene();
 
@@ -176,6 +193,7 @@ public class Main extends Application {
                 if (currentOpenMenu == menuOverlay) {
                     currentOpenMenu = null;
                 }
+                startTimers();
             }
         });
     }
@@ -231,12 +249,15 @@ public class Main extends Application {
                         game.pauseGame();
                         grid.stopAllProduction();
                         village.pauseWeekTimer();
+                        stopTimers();
+
                     } else {
                         game.resumeGame();
                         grid.startAllProduction();
                         village.startWeek();
+                        startTimers();
+
                     }
-                }
             }
         });
 
@@ -402,6 +423,7 @@ public class Main extends Application {
 
     public void openTavernMenu() {
         tavernInstance.setVillage(game.getVillage());
+        stopTimers();
         afficherMenuTile(tavernInstance);
     }
 
@@ -417,6 +439,7 @@ public class Main extends Application {
 
     public void openHallMenu() {
         tavernInstance.setVillage(game.getVillage());
+        stopTimers();
         afficherMenuTile(cityHall);
     }
 
@@ -456,8 +479,7 @@ public class Main extends Application {
         startGestionMusic();
         primaryStage.setScene(sceneGestion);
         game.endCombat();
-        grid.startAllProduction();
-        village.startWeek();
+        startTimers();
     }
 
     public void switchToStartMenu() {
@@ -472,6 +494,7 @@ public class Main extends Application {
     public void refreshTileMenu() {
         if (gestionRoot != null) {
             StackPane inventoryContainer = new StackPane();
+            village.refreshInventoryMenu();
             inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
             gestionRoot.setBottom(inventoryContainer);
         }
@@ -519,7 +542,18 @@ public class Main extends Application {
         if (game.getVillage().getGoldLabel() != null) {
             shopInstance.setGoldLabel(game.getVillage().getGoldLabel());
         }
+        stopTimers();
         afficherMenuTile(shopInstance);
+    }
+
+    public void stopTimers(){
+        grid.stopAllProduction();
+        village.pauseWeekTimer();
+    }
+
+    public void startTimers(){
+        grid.startAllProduction();
+        village.startWeek();
     }
 
     public static void main(String[] args) {

@@ -1,53 +1,52 @@
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\HighlightAllies.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Well.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSlashZone.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Paladin.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\IndicatorTurnUpdate.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie1.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillGiveShield.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Tavern.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Healer.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSwap.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DamageDisplay.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\Game.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillHealZone.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\menu\MainMenu.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie3.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\CityHall.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Warrior.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\VictoryScene.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Character.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillAttack.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Tile.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\ProductiveTile.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\menu\TeamManagementMenu.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Village.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Grid.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ally.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie4.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ennemies.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\grid\ProgressBarUpdater.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayActionTchat.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\WheatField.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillFireBall.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayTurn.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\TrainingGround.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillShieldBash.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Cell.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\SpritesDisplay.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\PermanentTiles.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\Main.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\fightTime.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillStunt.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie2.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Shop.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Mage.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Mine.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\menu\PauseMenu.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSlash.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\DefeatScene.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillGiveMana.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillHeal.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayCurrentInfoAlly.java
-C:\Users\guilb\IdeaProjects\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Forest.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayTurn.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillStunt.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DamageDisplay.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillAttack.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\VictoryScene.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayActionTchat.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ennemies.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillGiveMana.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillShieldBash.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Tile.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\menu\MainMenu.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\PermanentTiles.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\TrainingGround.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie3.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillHeal.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\menu\PauseMenu.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie4.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie1.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\ProductiveTile.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\fightTime.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\CityHall.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSlash.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Character.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayCurrentInfoAlly.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Healer.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillGiveShield.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\IndicatorTurnUpdate.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Mage.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Grid.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Forest.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Shop.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Well.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ally.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\grid\ProgressBarUpdater.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\HighlightAllies.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillFireBall.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSlashZone.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\SpritesDisplay.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\Game.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Village.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\Main.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSwap.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Tavern.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\WheatField.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie2.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillHealZone.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Warrior.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Paladin.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Mine.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Cell.java
+C:\Users\lexos\OneDrive\Bureau\Epitech 2025\Projet_Java\game\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\DefeatScene.java
