@@ -10,6 +10,7 @@ public class Ally extends Character{
     protected Image shopSprite;
     protected int[] weeklyCost;
     protected int[] trainingCost;
+    protected boolean isDead = false;
 
     public Ally(String name,
                 int price,
@@ -74,7 +75,6 @@ public class Ally extends Character{
         return trainingCost;
     }
 
-
     public void setIsTraining(boolean isTraining){
         this.isTraining = isTraining;
     }
@@ -89,9 +89,18 @@ public class Ally extends Character{
     public void levelUp(){
         exp = exp - maxExp;
         level++;
-        maxExp = 100; // Toujours 100 EXP pour chaque level
-        System.out.println(name + " a monté de niveau ! Niveau " + level);
+        maxExp = 100;
         setAllStats();
     }
 
+    public boolean isDead() {
+        return isDead;
+    }
+
+    public void setDead(boolean dead) {
+        this.isDead = dead;
+        if (dead) {
+            this.isTraining = false;
+        }
+    }
 }

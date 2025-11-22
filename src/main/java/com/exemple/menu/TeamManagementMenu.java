@@ -21,6 +21,7 @@ public class TeamManagementMenu {
 
     private List<Ally> allAvailableAllies = new ArrayList<>();
     private List<Ally> currentTeam = new ArrayList<>();
+    private List<Ally> tempTeam = new ArrayList<>();  // NOUVEAU : équipe temporaire pour la sélection
     private Ally selectedAlly = null;
     private Stage primaryStage;
     private StackPane mainContainer;
@@ -34,6 +35,7 @@ public class TeamManagementMenu {
     public void showTeamManagementMenu(Stage primaryStage, List<Ally> playerTeam, List<Ally> availableAllies) {
         this.primaryStage = primaryStage;
         this.currentTeam = new ArrayList<>(playerTeam);
+        this.tempTeam = new ArrayList<>(playerTeam);  // NOUVEAU : copie de l'équipe actuelle
         this.allAvailableAllies = new ArrayList<>(availableAllies);
         this.onConfirm = () -> {};
 
@@ -43,6 +45,7 @@ public class TeamManagementMenu {
     public void showTeamManagementMenu(Stage primaryStage, List<Ally> playerTeam, List<Ally> availableAllies, Runnable onConfirm) {
         this.primaryStage = primaryStage;
         this.currentTeam = new ArrayList<>(playerTeam);
+        this.tempTeam = new ArrayList<>(playerTeam);  // NOUVEAU : copie de l'équipe actuelle
         this.allAvailableAllies = new ArrayList<>(availableAllies);
         this.onConfirm = onConfirm != null ? onConfirm : () -> {};
 
@@ -89,10 +92,10 @@ public class TeamManagementMenu {
         Label title = new Label("Gestion d'Équipe");
         title.setStyle("-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;");
 
-        teamInfo = new Label("Équipe actuelle : " + currentTeam.size() + "/4");
+        teamInfo = new Label("Équipe actuelle : " + tempTeam.size() + "/4");  // MODIFIÉ : utilise tempTeam
         teamInfo.setStyle("-fx-text-fill: #FFD700; -fx-font-size: 14px;");
 
-        currentTeamSection = createTeamSection("Équipe actuelle (4 max)", currentTeam, true);
+        currentTeamSection = createTeamSection("Équipe actuelle (4 max)", tempTeam, true);  // MODIFIÉ : utilise tempTeam
         availableSection = createTeamSection("Alliés disponibles", getAvailableAllies(), false);
 
         VBox scrollContent = new VBox(15);
@@ -133,8 +136,16 @@ public class TeamManagementMenu {
         buttonsContainer.setPadding(new Insets(8));
 
         for (Ally ally : allies) {
-            Button allyButton = createAllyButton(ally, buttonsContainer, isCurrentTeam);
-            buttonsContainer.getChildren().add(allyButton);
+            if (!ally.isDead()) {
+                Button allyButton = createAllyButton(ally, buttonsContainer, isCurrentTeam);
+                buttonsContainer.getChildren().add(allyButton);
+            }
+        }
+
+        if (buttonsContainer.getChildren().isEmpty()) {
+            Label emptyLabel = new Label(isCurrentTeam ? "Aucun allié dans l'équipe" : "Aucun allié disponible");
+            emptyLabel.setStyle("-fx-text-fill: #888888; -fx-font-size: 12px; -fx-font-style: italic;");
+            buttonsContainer.getChildren().add(emptyLabel);
         }
 
         section.getChildren().addAll(sectionLabel, buttonsContainer);
@@ -173,29 +184,19 @@ public class TeamManagementMenu {
         updateButtonStyle(button, false);
 
         button.setOnAction(e -> {
-            selectedAlly = ally;
-
-            for (var node : container.getChildren()) {
-                if (node instanceof Button) {
-                    updateButtonStyle((Button) node, false);
-                }
-            }
-
-            updateButtonStyle(button, true);
-
             if (isCurrentTeam) {
-                currentTeam.remove(ally);
-                System.out.println(ally.getName() + " retiré de l'équipe");
+                tempTeam.remove(ally);
+                System.out.println("Retiré de l'équipe : " + ally.getName());
             } else {
-                if (currentTeam.size() < 4) {
-                    currentTeam.add(ally);
-                    System.out.println(ally.getName() + " ajouté à l'équipe");
+                if (tempTeam.size() < 4) {
+                    if (!tempTeam.contains(ally)) {
+                        tempTeam.add(ally);
+                    }
                 } else {
                     showAlert("L'équipe est complète (4 personnages maximum) !");
                     return;
                 }
             }
-
             refreshDisplay();
         });
 
@@ -236,7 +237,7 @@ public class TeamManagementMenu {
     private List<Ally> getAvailableAllies() {
         List<Ally> available = new ArrayList<>();
         for (Ally ally : allAvailableAllies) {
-            if (!currentTeam.contains(ally)) {
+            if (!tempTeam.contains(ally) && !ally.isDead()) {
                 available.add(ally);
             }
         }
@@ -252,11 +253,11 @@ public class TeamManagementMenu {
 
     private void refreshDisplay() {
         selectedAlly = null;
-        teamInfo.setText("Équipe actuelle : " + currentTeam.size() + "/4");
+        teamInfo.setText("Équipe actuelle : " + tempTeam.size() + "/4");
 
         if (mainScrollPane != null) {
             VBox scrollContent = new VBox(15);
-            currentTeamSection = createTeamSection("Équipe actuelle (4 max)", currentTeam, true);
+            currentTeamSection = createTeamSection("Équipe actuelle (4 max)", tempTeam, true);
             availableSection = createTeamSection("Alliés disponibles", getAvailableAllies(), false);
             scrollContent.getChildren().addAll(currentTeamSection, availableSection);
             mainScrollPane.setContent(scrollContent);
@@ -264,19 +265,17 @@ public class TeamManagementMenu {
     }
 
     public List<Ally> getCurrentTeam() {
-        return currentTeam;
+        return tempTeam;
     }
 
     private void confirmTeam() {
-        if (currentTeam.isEmpty()) {
+        if (tempTeam.isEmpty()) {
             showAlert("L'équipe ne peut pas être vide !");
             return;
         }
 
-        System.out.println("Équipe confirmée avec " + currentTeam.size() + " alliés");
-        for (Ally ally : currentTeam) {
-            System.out.println("  - " + ally.getName());
-        }
+        currentTeam.clear();
+        currentTeam.addAll(tempTeam);
 
         closeMenu();
 

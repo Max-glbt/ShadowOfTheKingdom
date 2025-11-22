@@ -423,7 +423,13 @@ public class Main extends Application {
     public void openTeamManagementMenu() {
         closeCurrentMenu();
 
-        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>();
+        for (com.exemple.character.Ally ally : village.getAllies()) {
+            if (!ally.isDead()) {
+                currentTeam.add(ally);
+            }
+        }
+
         java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
 
         TeamManagementMenu teamManagementMenu = new TeamManagementMenu();
@@ -470,8 +476,15 @@ public class Main extends Application {
             gestionRoot.setBottom(inventoryContainer);
         }
     }
+
     private void openTeamManagementMenuBeforeFight() {
-        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>();
+        for (com.exemple.character.Ally ally : village.getAllies()) {
+            if (!ally.isDead()) {
+                currentTeam.add(ally);
+            }
+        }
+
         java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
 
         TeamManagementMenu teamManagementMenu = new TeamManagementMenu();
@@ -479,14 +492,18 @@ public class Main extends Application {
         Runnable onConfirm = () -> {
             java.util.List<com.exemple.character.Ally> updatedTeam = teamManagementMenu.getCurrentTeam();
 
-            village.getAllies().clear();
-            village.getAllies().addAll(updatedTeam);
 
+            village.getAllies().clear();
+
+            for (com.exemple.character.Ally ally : updatedTeam) {
+                if (!ally.isDead()) {
+                    village.getAllies().add(ally);
+                }
+            }
 
             Platform.runLater(this::startCombat);
         };
 
-        // Afficher le menu avec le callback
         teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies, onConfirm);
     }
 

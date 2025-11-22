@@ -60,17 +60,12 @@ public class Cell {
         this.tile = null;
         buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;  -fx-background-insets: 0;");
         buttonAttributed.setText("");
-        System.out.println("Tile removed from cell at row " + row + ", column " + col);
     }
 
     public void updateProgressBar() {
         if (tile instanceof ProductiveTile) {
             ProductiveTile productiveTile = (ProductiveTile) tile;
             double progress = productiveTile.getProductionProgress();
-
-            if (tile instanceof TrainingGround) {
-                System.out.println("TrainingGround update: isProducing=" + productiveTile.getIsProducing() + ", isPaused=" + productiveTile.getIsPaused() + ", progress=" + progress);
-            }
 
             if (productiveTile.getIsProducing() && !productiveTile.getIsPaused()) {
                 Platform.runLater(() -> {

@@ -12,10 +12,8 @@ public abstract class PermanentTiles extends Tile {
         super();
     }
 
-    // Méthode abstraite que chaque classe enfant doit implémenter
     public abstract StackPane MenuTile(double widthFinal, double height);
 
-    // Méthode utilitaire pour créer un background
     protected Rectangle createBackground(String imagePath, double width, double height) {
         Image image = new Image(getClass().getResource(imagePath).toExternalForm());
         Rectangle menuBackground = new Rectangle(width, height);

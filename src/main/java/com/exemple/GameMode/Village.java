@@ -58,7 +58,7 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 100000;
+    protected static final long weekCycle = 10000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
@@ -78,7 +78,13 @@ public class Village {
     private ProgressBar weekProgressBar = new ProgressBar(0);
 
     public ArrayList<Ally> getAvailableAllies() {
-        return alliesAvailable;
+        ArrayList<Ally> available = new ArrayList<>();
+        for (Ally ally : alliesAvailable) {
+            if (!ally.isDead()) {
+                available.add(ally);
+            }
+        }
+        return available;
     }
 
     public int getWater() {
@@ -144,6 +150,17 @@ public class Village {
         return allies;
     }
 
+    public ArrayList<Ally> getLivingAllies() {
+        ArrayList<Ally> livingAllies = new ArrayList<>();
+        for (Ally ally : allies) {
+            if (!ally.isDead()) {
+                livingAllies.add(ally);
+            }
+        }
+        return livingAllies;
+    }
+
+
     public void addAvailableAlly(Ally ally) {
         if (!alliesAvailable.contains(ally)) {
             alliesAvailable.add(ally);
@@ -156,7 +173,7 @@ public class Village {
     }
 
     public void addAllyToTeam(Ally ally) {
-        if (!allies.contains(ally) && allies.size() < 4) {
+        if (!allies.contains(ally) && allies.size() < 4 && !ally.isDead()) {
             allies.add(ally);
         }
     }
@@ -294,14 +311,10 @@ public class Village {
         Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
 
-        addAlly(new Paladin(2));
-        addAlly(new Paladin(2));
-        addAlly(new Paladin(2));
-        addAlly(new Paladin(2));
-
-        System.out.println("=== Village initialisé ===");
-        System.out.println("Équipe : " + allies.size() + " alliés");
-        System.out.println("Disponibles : " + alliesAvailable.size() + " alliés");
+        addAlly(new Paladin(10));
+        addAlly(new Paladin(10));
+        addAlly(new Paladin(10));
+        addAlly(new Paladin(10));
 
         addInventory(new Well());
         addInventory(new Mine());

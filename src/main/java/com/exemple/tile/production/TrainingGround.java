@@ -318,7 +318,7 @@ public class TrainingGround extends ProductiveTile {
                 box.getChildren().add(error);
             }
         } else {
-            Label empty = new Label("Personne s'entraîne");
+            Label empty = new Label("Personne ne s'entraîne");
             empty.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;");
             box.getChildren().add(empty);
         }
@@ -348,12 +348,9 @@ public class TrainingGround extends ProductiveTile {
             return;
         }
 
-
         boolean hasAvailableAllies = false;
         for (Ally ally : allAllies) {
-            System.out.println("  - " + ally.getName() + " (en entraînement: " + ally.getIsTraining() + ")");
-
-            if (!ally.getIsTraining()) {
+            if (!ally.isDead() && !ally.getIsTraining()) {
                 Button b = createAllyButton(ally, displayBox, container, costsBox, actionButton);
                 container.getChildren().add(b);
                 hasAvailableAllies = true;
@@ -361,7 +358,7 @@ public class TrainingGround extends ProductiveTile {
         }
 
         if (!hasAvailableAllies) {
-            Label empty = new Label("Tous les personnages s'entraînent déjà");
+            Label empty = new Label("Tous les personnages s'entraînent déjà ou sont morts");
             empty.setStyle("-fx-text-fill: #888; -fx-font-size: 12px; -fx-font-style: italic;");
             container.getChildren().add(empty);
         }
@@ -419,8 +416,7 @@ public class TrainingGround extends ProductiveTile {
         if (selected) {
             button.setStyle(
                     "-fx-background-color: rgba(255,215,0,0.4);" +
-                            "-fx-background-radius: 10;" +
-                            "-fx-padding: 8;" +
+                            "-fx-background-radius: 10;" + "-fx-padding: 8;" +
                             "-fx-border-color: #FFD700;" +
                             "-fx-border-width: 3;" +
                             "-fx-border-radius: 10;"

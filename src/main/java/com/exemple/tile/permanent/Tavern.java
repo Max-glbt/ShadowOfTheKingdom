@@ -56,18 +56,11 @@ public class Tavern extends PermanentTiles {
         int semaineActuelle = village.getWeek();
 
         if (lastRefreshWeek == -1 && personnagesActuels.isEmpty()) {
-            System.out.println("Premier chargement de la taverne...");
             personnagesActuels = randomPersonnages();
             lastRefreshWeek = semaineActuelle;
-            System.out.println("Taverne initialisée pour la semaine " + semaineActuelle);
         } else if (semaineActuelle > lastRefreshWeek) {
-            System.out.println("Nouvelle semaine détectée ! Rafraîchissement de la taverne...");
-            System.out.println("   Ancienne semaine: " + lastRefreshWeek + " → Nouvelle: " + semaineActuelle);
             personnagesActuels = randomPersonnages();
             lastRefreshWeek = semaineActuelle;
-            System.out.println("Taverne rafraîchie pour la semaine " + semaineActuelle);
-        } else {
-            System.out.println("Même semaine (" + semaineActuelle + "), personnages conservés");
         }
     }
 
@@ -99,7 +92,6 @@ public class Tavern extends PermanentTiles {
 
                 Ally personnage = copie.get(i).getDeclaredConstructor(int.class).newInstance(level);
                 personnages.add(personnage);
-                System.out.println("Personnage créé : " + personnage.getName() + " (Level " + level + ")");
             } catch (Exception e) {
                 System.err.println("Erreur lors de la création du personnage : " + e.getMessage());
                 e.printStackTrace();
@@ -254,13 +246,10 @@ public class Tavern extends PermanentTiles {
 
                 village.addAvailableAlly(personnage);
 
-                System.out.println(personnage.getClass().getSimpleName() + " acheté pour " + prix + " gold!");
-                System.out.println("Ajouté à la liste des alliés disponibles");
+
 
                 personnagesActuels.remove(personnage);
                 afficherPersonnages();
-            } else {
-                System.out.println("Pas assez d'or pour acheter " + personnage.getClass().getSimpleName());
             }
         });
 

@@ -20,7 +20,6 @@ public class Game {
     public void pauseGame() {
         isPaused = true;
         System.out.println("Game paused");
-        // Ajoutez ici la logique pour mettre en pause votre jeu
     }
 
     public void resumeGame() {
@@ -37,7 +36,6 @@ public class Game {
      */
     public void startProduction() {
         System.out.println("Production started");
-        // TODO: Implémenter la logique de production
     }
 
     /**
@@ -46,7 +44,6 @@ public class Game {
     public void startCombat() {
         this.isInCombat = true;
         System.out.println("Combat started");
-        // TODO: Implémenter la logique de début de combat
     }
 
     /**
@@ -54,8 +51,6 @@ public class Game {
      */
     public void updateCombat() {
         if (isInCombat) {
-            // TODO: Implémenter la logique de mise à jour du combat
-            // (déplacement des unités, attaques, etc.)
         }
     }
 
