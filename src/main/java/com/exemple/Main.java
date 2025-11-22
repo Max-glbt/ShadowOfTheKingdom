@@ -562,7 +562,7 @@ public class Main extends Application {
         this.tavernInstance = new Tavern();
         this.tavernInstance.setVillage(village);
 
-        this.cityHall = new CityHall(village);
+        this.cityHall = new CityHall(village, null, this);
 
         sceneGestion = buildGestionScene();
 

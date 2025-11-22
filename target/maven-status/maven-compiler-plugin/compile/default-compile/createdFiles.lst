@@ -54,5 +54,3 @@ com/exemple/tile/production/Well.class
 com/exemple/GameMode/VictoryScene.class
 com/exemple/tile/production/Forest.class
 com/exemple/character/enemies/Ennemie2.class
-com\exemple\tile\production\TrainingGround$1.class
-com\exemple\menu\TeamManagementMenu.class

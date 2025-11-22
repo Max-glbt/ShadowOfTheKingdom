@@ -101,4 +101,15 @@ public class Ally extends Character{
         this.defense = this.defaultDefense;
     }
 
+    public boolean isDead(){
+        return isDead;
+    }
+
+    public void setDead(boolean dead) {
+        this.isDead = dead;
+        if (dead) {
+            this.isTraining = false;
+        }
+    }
+
 }

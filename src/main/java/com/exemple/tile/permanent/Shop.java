@@ -33,10 +33,10 @@ public class Shop extends PermanentTiles {
 
     private int lastRefreshWeek = -1;
 
-    private static final int WATER_SELL_PRICE = 5;
-    private static final int FOOD_SELL_PRICE = 5;
-    private static final int WOOD_SELL_PRICE = 10;
-    private static final int STONE_SELL_PRICE = 15;
+    private static final int WATER_SELL_PRICE = 1;
+    private static final int FOOD_SELL_PRICE = 2;
+    private static final int WOOD_SELL_PRICE = 2;
+    private static final int STONE_SELL_PRICE = 5;
 
     private StackPane overlayVente;
     private Set<Tile> tilesSelectionnees;
