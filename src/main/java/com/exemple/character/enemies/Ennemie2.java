@@ -4,13 +4,25 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant le deuxième type d'ennemi.
+ * Ennemi orienté attaque physique avec des compétences de zone.
+ */
 public class Ennemie2 extends Ennemies {
 
+    /**
+     * Constructeur de Ennemie2.
+     * @param level Le niveau de l'ennemi
+     * @param sprite Le sprite de l'ennemi
+     */
     public Ennemie2(int level, Image sprite) {
         super(33, 7, 11, 10, new Skills[]{new skillAttack(9), new skillSlash(9), new skillSlashZone(8)}, level, sprite);
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;

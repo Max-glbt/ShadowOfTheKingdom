@@ -8,15 +8,27 @@ import javafx.scene.paint.Color;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
+/**
+ * Classe pour afficher les dégâts/soins au-dessus des personnages.
+ */
 public class DamageDisplay {
 
     private Group combatRoot;
 
+    /**
+     * Constructeur.
+     * @param combatRoot Le groupe racine du combat
+     */
     public DamageDisplay(Group combatRoot) {
         this.combatRoot = combatRoot;
     }
 
-    /** Affiche les dégâts au-dessus d'un personnage **/
+    /**
+     * Affiche les dégâts au-dessus d'un personnage.
+     * @param damage Les dégâts (positif) ou soins (négatif)
+     * @param x Position X
+     * @param y Position Y
+     */
     public void showDamage(int damage, double x, int y) {
         Text damageText = new Text();
 

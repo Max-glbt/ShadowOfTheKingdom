@@ -4,13 +4,25 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant le quatrième type d'ennemi.
+ * Ennemi mage puissant avec de fortes attaques magiques.
+ */
 public class Ennemie4 extends Ennemies {
 
+    /**
+     * Constructeur de Ennemie4.
+     * @param level Le niveau de l'ennemi
+     * @param sprite Le sprite de l'ennemi
+     */
     public Ennemie4(int level, Image sprite) {
         super(22, 9, 6, 14, new Skills[]{new skillAttack(11) , new skillFireBall(17), new skillGiveMana(3)}, level, sprite);
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;

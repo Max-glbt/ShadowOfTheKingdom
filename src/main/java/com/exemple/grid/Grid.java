@@ -12,6 +12,10 @@ import com.exemple.tile.production.*;
 import com.exemple.GameMode.*;
 import com.exemple.Main;
 
+/**
+ * Classe représentant la grille de jeu.
+ * Gère le placement des tuiles et les interactions avec celles-ci.
+ */
 public class Grid {
     private final int rows;
     private final int cols;
@@ -24,6 +28,12 @@ public class Grid {
 
     private Main mainApp; // Référence vers Main
 
+    /**
+     * Constructeur de la grille.
+     * @param rows Nombre de lignes
+     * @param cols Nombre de colonnes
+     * @param mainApp Référence vers l'application principale
+     */
     public Grid(int rows, int cols, Main mainApp) {
         this.rows = rows;
         this.cols = cols;
@@ -37,6 +47,13 @@ public class Grid {
         }
     }
 
+    /**
+     * Place une tuile à une position donnée.
+     * @param tile La tuile à placer
+     * @param row La ligne
+     * @param col La colonne
+     * @return true si le placement a réussi, false sinon
+     */
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
             return false;
@@ -45,10 +62,22 @@ public class Grid {
         return true;
     }
 
+    /**
+     * Vérifie si une position est dans les limites de la grille.
+     * @param r La ligne
+     * @param c La colonne
+     * @return true si dans les limites, false sinon
+     */
     public boolean isInBounds(int r, int c) {
         return r >= 0 && r < rows && c >= 0 && c < cols;
     }
 
+    /**
+     * Récupère une cellule à une position donnée.
+     * @param row La ligne
+     * @param col La colonne
+     * @return La cellule ou null si hors limites
+     */
     public Cell getCell(int row, int col) {
         if (!isInBounds(row, col)) {
             return null;
@@ -56,6 +85,11 @@ public class Grid {
         return cells[row][col];
     }
 
+    /**
+     * Crée et configure le GridPane JavaFX pour afficher la grille.
+     * @param village Le village associé
+     * @return Le GridPane configuré
+     */
     public GridPane setGridPane(Village village){
         GridPane gridPane = new GridPane();
         gridPane.setHgap(H_GAP);
@@ -180,6 +214,9 @@ public class Grid {
         return gridPane;
     }
 
+    /**
+     * Arrête la production de toutes les tuiles productives.
+     */
     public void stopAllProduction() {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -193,6 +230,9 @@ public class Grid {
         }
     }
 
+    /**
+     * Démarre la production de toutes les tuiles productives.
+     */
     public void startAllProduction() {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {

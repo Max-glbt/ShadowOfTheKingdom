@@ -4,8 +4,16 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant un mage.
+ * Spécialisé dans les attaques magiques et le support en mana.
+ */
 public class Mage extends Ally{
 
+    /**
+     * Constructeur de la classe Mage.
+     * @param level Le niveau initial du mage
+     */
     public Mage(int level){
         super(
                 "Mage", // name
@@ -27,6 +35,9 @@ public class Mage extends Ally{
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;

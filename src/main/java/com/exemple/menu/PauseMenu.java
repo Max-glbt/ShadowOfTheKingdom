@@ -11,18 +11,33 @@ import javafx.application.Platform;
 import com.exemple.grid.Grid;
 import com.exemple.GameMode.Village;
 
+/**
+ * Classe représentant le menu pause du jeu.
+ */
 public class PauseMenu {
 
     private Stage primaryStage;
     private Grid grid;
     private Village village;
 
+    /**
+     * Constructeur du menu pause.
+     * @param primaryStage La fenêtre principale
+     * @param grid La grille de jeu
+     * @param village Le village
+     */
     public PauseMenu(Stage primaryStage, Grid grid, Village village) {
         this.primaryStage = primaryStage;
         this.grid = grid;
         this.village = village;
     }
 
+    /**
+     * Crée les boutons du menu pause.
+     * @param pauseContainer Le conteneur du menu pause
+     * @param switchToStartMenu Action pour retourner au menu principal
+     * @return Tableau contenant les boutons [Reprendre, Menu Principal, Quitter]
+     */
     public Button[] implementButtons(StackPane pauseContainer, Runnable switchToStartMenu) {
         // Bouton Reprendre - cache juste l'overlay
         Button resumeButton = new Button("Reprendre");
@@ -52,6 +67,11 @@ public class PauseMenu {
         return new Button[]{resumeButton, returnHomeMenu, quitButton};
     }
 
+    /**
+     * Implémente les écouteurs de clavier.
+     * @param scene La scène
+     * @param switchToGestion Action pour passer au mode gestion
+     */
     public void implementKeyListener(Scene scene, Runnable switchToGestion) {
         // Gestion des entrées clavier
         scene.setOnKeyPressed(event -> {

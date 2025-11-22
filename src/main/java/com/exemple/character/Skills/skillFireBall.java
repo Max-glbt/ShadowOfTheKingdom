@@ -5,10 +5,18 @@ import javafx.scene.image.Image;
 import java.io.File;
 import javafx.scene.media.AudioClip;
 
+/**
+ * Compétence de boule de feu.
+ * Inflige des dégâts magiques élevés à une cible unique.
+ */
 public class skillFireBall extends Skills{
 
     private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillFireBall.
+     * @param damage Les dégâts magiques
+     */
     public skillFireBall(int damage){
         super(
                 8, //mana
@@ -20,6 +28,11 @@ public class skillFireBall extends Skills{
         );
     }
 
+    /**
+     * Lance une boule de feu sur la cible.
+     * @param target La cible de l'attaque
+     * @return Les dégâts infligés
+     */
     @Override
     public int skillAction(Character target) {
         attackSound = new AudioClip(new File("src/main/resources/assets/sound/fire ball.m4a").toURI().toString());

@@ -25,6 +25,10 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.image.Image;
 import java.io.File;
 
+/**
+ * Classe gérant la logique de combat.
+ * Gère les tours, les actions, l'ordre de combat et les conditions de victoire/défaite.
+ */
 public class fightTime {
 
     private final List<Ally> playerTeam = new ArrayList<>();
@@ -40,6 +44,9 @@ public class fightTime {
     private MediaPlayer MusicPlayer;
     private Village village;
 
+    /**
+     * Énumération des états de combat.
+     */
     public enum CombatState { PLAYER_TURN, ENEMY_TURN }
 
     public void setMainApp(Main mainApp) { this.mainApp = mainApp; }
@@ -54,16 +61,26 @@ public class fightTime {
     public CombatState getCombatState() { return combatState; }
     public DisplayActionTchat getActionChat() { return actionChat; }
 
+    /**
+     * Récupère le personnage dont c'est le tour.
+     * @return Le personnage actuel
+     */
     public Character getCurrentCharacterTurn() {
         return (fightOrder.isEmpty() || currentTurn >= fightOrder.size()) ? null : fightOrder.get(currentTurn);
     }
 
+    /**
+     * Définit l'équipe du joueur.
+     * @param playerTeam La liste des alliés
+     */
     public void setPLayerTeam(List<Ally> playerTeam) {
         this.playerTeam.clear();
         this.playerTeam.addAll(playerTeam);
     }
 
-    /** Défini l'ordre de jeu en alternant alliés et ennemis par niveau **/
+    /**
+     * Définit l'ordre de combat en alternant alliés et ennemis par niveau.
+     */
     public void setFightOrder() {
         List<Ally> sortedPlayers = new ArrayList<>(playerTeam);
         List<Ennemies> sortedEnemies = new ArrayList<>(ennemiesList);
@@ -78,7 +95,9 @@ public class fightTime {
         }
     }
 
-    /** Passe au tour suivant et vérifie victoire/défaite **/
+    /**
+     * Passe au tour suivant et vérifie les conditions de victoire/défaite.
+     */
     public void nextTurn() {
         if (++currentTurn >= fightOrder.size()) currentTurn = 0;
 
@@ -110,7 +129,12 @@ public class fightTime {
 
     }
 
-    /** Exécute une action de combat **/
+    /**
+     * Exécute une action de combat.
+     * @param actor Le personnage qui agit
+     * @param skill La compétence utilisée
+     * @param targets Les cibles de l'action
+     */
     public void executeAction(Character actor, Skills skill, List<? extends Character> targets) {
         if (actor == null || targets == null || targets.isEmpty() || skill == null) return;
 
@@ -165,7 +189,11 @@ public class fightTime {
         Platform.runLater(() -> mainApp.updateCombat());
     }
 
-    /** Swap les 2 alliés **/
+    /**
+     * Échange la position de deux alliés.
+     * @param ally1 Premier allié
+     * @param ally2 Deuxième allié
+     */
     private void executeSwap(Ally ally1, Ally ally2) {
         int idx1 = playerTeam.indexOf(ally1);
         int idx2 = playerTeam.indexOf(ally2);
@@ -184,7 +212,9 @@ public class fightTime {
         Platform.runLater(() -> mainApp.updateCombat());
     }
 
-    /** Retire les personnages morts **/
+    /**
+     * Vérifie et retire les personnages morts.
+     */
     private void checkDeaths() {
         playerTeam.removeIf(ally -> {
             if (ally.getHp() <= 0) {
@@ -210,7 +240,9 @@ public class fightTime {
         });
     }
 
-    /** IA simple pour le tour des ennemis **/
+    /**
+     * IA simple pour jouer le tour des ennemis.
+     */
     public void autoPlayEnemyTurn() {
         PauseTransition pause = new PauseTransition(Duration.seconds(2));
         pause.setOnFinished(event -> {
@@ -234,6 +266,11 @@ public class fightTime {
         pause.play();
     }
 
+    /**
+     * Génère une liste d'ennemis en fonction de la semaine.
+     * @param week Le numéro de la semaine
+     * @return La liste des ennemis
+     */
     public List<Ennemies> getLevelEnemies(int week) {
         List<Ennemies> levelEnemies = new ArrayList<>();
         Random random = new Random();
@@ -251,7 +288,9 @@ public class fightTime {
         return levelEnemies;
     }
 
-    /** Lance le combat **/
+    /**
+     * Lance le combat.
+     */
     public void startFight() {
         currentTurn = 0;
         setFightOrder();
@@ -259,6 +298,9 @@ public class fightTime {
         combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
     }
 
+    /**
+     * Nettoie les données du combat.
+     */
     public void clearFight() {
         playerTeam.clear();
         ennemiesList.clear();

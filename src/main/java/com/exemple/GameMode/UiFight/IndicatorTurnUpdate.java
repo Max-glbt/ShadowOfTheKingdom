@@ -8,6 +8,9 @@ import com.exemple.character.Ally;
 import com.exemple.character.Ennemies;
 import com.exemple.character.Character;
 
+/**
+ * Classe pour mettre à jour l'indicateur de tour.
+ */
 public class IndicatorTurnUpdate {
 
     private fightTime combatLogic;
@@ -15,6 +18,13 @@ public class IndicatorTurnUpdate {
     private Rectangle turnIndicator;
     private DisplayCurrentInfoAlly displayInfoAlly;
 
+    /**
+     * Constructeur.
+     * @param combatLogic La logique de combat
+     * @param combatRoot Le groupe racine du combat
+     * @param turnIndicator L'indicateur de tour
+     * @param displayInfoAlly L'affichage des infos d'allié
+     */
     public IndicatorTurnUpdate(fightTime combatLogic, Group combatRoot, Rectangle turnIndicator, DisplayCurrentInfoAlly displayInfoAlly) {
         this.combatLogic = combatLogic;
         this.combatRoot = combatRoot;
@@ -22,6 +32,9 @@ public class IndicatorTurnUpdate {
         this.displayInfoAlly = displayInfoAlly;
     }
 
+    /**
+     * Met à jour l'indicateur de tour.
+     */
     public void updateTurnIndicator() {
         Character current = combatLogic.getCurrentCharacterTurn();
         if (current == null) {
@@ -52,6 +65,9 @@ public class IndicatorTurnUpdate {
         }
     }
 
+    /**
+     * Cache l'indicateur.
+     */
     public void hide() {
         turnIndicator.setVisible(false);
     }

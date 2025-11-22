@@ -5,10 +5,18 @@ import javafx.scene.image.Image;
 import java.io.File;
 import javafx.scene.media.AudioClip;
 
+/**
+ * Compétence de tranchage en zone.
+ * Inflige des dégâts physiques à plusieurs ennemis (2-3).
+ */
 public class skillSlashZone extends Skills{
 
     private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillSlashZone.
+     * @param damage Les dégâts infligés par cible
+     */
     public skillSlashZone(int damage){
         super(
                 8, // mana
@@ -20,6 +28,11 @@ public class skillSlashZone extends Skills{
         );
     }
 
+    /**
+     * Tranche une cible dans la zone.
+     * @param target Une des cibles à attaquer
+     * @return Les dégâts infligés
+     */
     @Override
     public int skillAction(Character target) {
         attackSound = new AudioClip(new File("src/main/resources/assets/sound/slash zone.m4a").toURI().toString());

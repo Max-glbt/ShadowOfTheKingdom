@@ -10,15 +10,26 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.control.Button;
 import com.exemple.Main;
 
+/**
+ * Classe représentant la scène de défaite.
+ * Affiche un message de défaite et permet de retourner au menu principal.
+ */
 public class DefeatScene {
 
     private Main mainApp;
     private Scene scene;
 
+    /**
+     * Constructeur de la scène de défaite.
+     * @param mainApp L'application principale
+     */
     public DefeatScene(Main mainApp) {
         this.mainApp = mainApp;
     }
 
+    /**
+     * Construit la scène de défaite.
+     */
     public void buildScene() {
         StackPane root = new StackPane();
 
@@ -47,6 +58,10 @@ public class DefeatScene {
         scene = new Scene(root, 1280, 720);
     }
 
+    /**
+     * Récupère la scène.
+     * @return La scène de défaite
+     */
     public Scene getScene() {
         buildScene();
         return scene;

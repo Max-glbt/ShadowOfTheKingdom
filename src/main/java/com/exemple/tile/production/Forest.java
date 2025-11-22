@@ -15,7 +15,14 @@ import javafx.scene.shape.Rectangle;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 
+/**
+ * Tuile de production représentant une forêt.
+ * Produit du bois.
+ */
 public class Forest extends ProductiveTile{
+    /**
+     * Constructeur de la forêt.
+     */
     public Forest(){
         super(50, new ArrayList<>(Arrays.asList(15,0,0,0)), 20, 500, "Forest");
         imagePath = "/assets/tiles/productiveTiles/forest.png";
@@ -27,6 +34,9 @@ public class Forest extends ProductiveTile{
         return null;
     }
 
+    /**
+     * Produit du bois et le donne au village.
+     */
     @Override
     public void getRessources() {
         super.getRessources();

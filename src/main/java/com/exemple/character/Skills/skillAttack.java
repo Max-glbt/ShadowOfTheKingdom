@@ -5,10 +5,18 @@ import javafx.scene.image.Image;
 import java.io.File;
 import javafx.scene.media.AudioClip;
 
+/**
+ * Compétence d'attaque basique.
+ * Inflige des dégâts physiques à une cible unique sans coût en mana.
+ */
 public class skillAttack extends Skills{
 
     private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillAttack.
+     * @param damage Les dégâts de base
+     */
     public skillAttack(int damage){
         super(
                 0,  //mana
@@ -20,6 +28,11 @@ public class skillAttack extends Skills{
         );
     }
 
+    /**
+     * Exécute l'attaque sur la cible.
+     * @param target La cible de l'attaque
+     * @return Les dégâts infligés
+     */
     @Override
     public int skillAction(Character target) {
         attackSound = new AudioClip(new File("src/main/resources/assets/sound/attackBase.m4a").toURI().toString());

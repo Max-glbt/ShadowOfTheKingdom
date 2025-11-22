@@ -5,10 +5,18 @@ import javafx.scene.image.Image;
 import java.io.File;
 import javafx.scene.media.AudioClip;
 
+/**
+ * Compétence d'étourdissement.
+ * Étourdit un ennemi, l'empêchant d'agir pendant un tour.
+ */
 public class skillStunt extends Skills{
 
     private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillStunt.
+     * @param damage Non utilisé (toujours 0)
+     */
     public skillStunt(int damage){
         super(
                 5, // Mana
@@ -20,6 +28,11 @@ public class skillStunt extends Skills{
         );
     }
 
+    /**
+     * Étourdit la cible.
+     * @param target L'ennemi à étourdir
+     * @return Les dégâts infligés (0)
+     */
     @Override
     public int skillAction(Character target) {
         attackSound = new AudioClip(new File("src/main/resources/assets/sound/Stunt.m4a").toURI().toString());

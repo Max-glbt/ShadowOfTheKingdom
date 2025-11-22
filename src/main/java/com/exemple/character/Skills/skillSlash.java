@@ -5,10 +5,18 @@ import java.io.File;
 import javafx.scene.media.AudioClip;
 import javafx.scene.image.Image;
 
+/**
+ * Compétence de tranchage.
+ * Inflige des dégâts physiques à un ennemi.
+ */
 public class skillSlash extends Skills{
 
     private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillSlash.
+     * @param damage Les dégâts infligés
+     */
     public skillSlash(int damage){
         super(
                 4, // mana
@@ -20,6 +28,11 @@ public class skillSlash extends Skills{
         );
     }
 
+    /**
+     * Tranche l'ennemi cible.
+     * @param target L'ennemi à attaquer
+     * @return Les dégâts infligés
+     */
     @Override
     public int skillAction(Character target) {
         attackSound = new AudioClip(new File("src/main/resources/assets/sound/slash.m4a").toURI().toString());

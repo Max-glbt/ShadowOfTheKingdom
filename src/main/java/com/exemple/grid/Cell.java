@@ -5,22 +5,39 @@ import javafx.application.Platform;
 import com.exemple.tile.*;
 import com.exemple.tile.production.*;
 
+/**
+ * Classe représentant une cellule de la grille.
+ * Peut contenir une tuile et gère l'affichage associé.
+ */
 public class Cell {
     private final int row;
     private final int col;
     private Tile tile;
     private Button buttonAttributed;
 
+    /**
+     * Constructeur de la cellule.
+     * @param row La ligne de la cellule
+     * @param col La colonne de la cellule
+     */
     public Cell(int row, int col) {
         this.row = row;
         this.col = col;
         this.tile = null;
     }
 
+    /**
+     * Vérifie si la cellule est occupée par une tuile.
+     * @return true si occupée, false sinon
+     */
     public boolean isOccupied() {
         return tile != null;
     }
 
+    /**
+     * Définit la tuile de la cellule.
+     * @param tile La tuile à placer
+     */
     public void setTile(Tile tile) {
         this.tile = tile;
         if (tile instanceof ProductiveTile) {
@@ -28,14 +45,25 @@ public class Cell {
         }
     }
 
+    /**
+     * Associe un bouton à la cellule.
+     * @param buttonAttributed Le bouton à associer
+     */
     public void setButtonAttributed(Button buttonAttributed) {
         this.buttonAttributed = buttonAttributed;
     }
 
+    /**
+     * Récupère la tuile de la cellule.
+     * @return La tuile ou null
+     */
     public Tile getTile() {
         return tile;
     }
 
+    /**
+     * Met à jour le texte du bouton associé.
+     */
     public void changeTextButton() {
         if (tile instanceof ProductiveTile){
             Platform.runLater(() -> {
@@ -53,6 +81,9 @@ public class Cell {
         }
     }
 
+    /**
+     * Retire la tuile de la cellule.
+     */
     public void removeTile() {
         if (tile instanceof ProductiveTile) {
             ProgressBarUpdater.getInstance().removeCell(this);
@@ -62,6 +93,9 @@ public class Cell {
         buttonAttributed.setText("");
     }
 
+    /**
+     * Met à jour la barre de progression visuelle de la tuile.
+     */
     public void updateProgressBar() {
         if (tile instanceof ProductiveTile) {
             ProductiveTile productiveTile = (ProductiveTile) tile;

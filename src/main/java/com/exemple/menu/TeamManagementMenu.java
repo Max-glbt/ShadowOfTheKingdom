@@ -17,6 +17,10 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe représentant le menu de gestion d'équipe.
+ * Permet de sélectionner jusqu'à 4 alliés pour former une équipe.
+ */
 public class TeamManagementMenu {
 
     private List<Ally> allAvailableAllies = new ArrayList<>();
@@ -32,6 +36,12 @@ public class TeamManagementMenu {
     private Label teamInfo;
     private ScrollPane mainScrollPane;
 
+    /**
+     * Affiche le menu de gestion d'équipe.
+     * @param primaryStage La fenêtre principale
+     * @param playerTeam L'équipe actuelle du joueur
+     * @param availableAllies Les alliés disponibles
+     */
     public void showTeamManagementMenu(Stage primaryStage, List<Ally> playerTeam, List<Ally> availableAllies) {
         this.primaryStage = primaryStage;
         this.currentTeam = new ArrayList<>(playerTeam);
@@ -42,6 +52,13 @@ public class TeamManagementMenu {
         displayMenu();
     }
 
+    /**
+     * Affiche le menu de gestion d'équipe avec callback.
+     * @param primaryStage La fenêtre principale
+     * @param playerTeam L'équipe actuelle du joueur
+     * @param availableAllies Les alliés disponibles
+     * @param onConfirm Action à exécuter lors de la confirmation
+     */
     public void showTeamManagementMenu(Stage primaryStage, List<Ally> playerTeam, List<Ally> availableAllies, Runnable onConfirm) {
         this.primaryStage = primaryStage;
         this.currentTeam = new ArrayList<>(playerTeam);
@@ -52,6 +69,9 @@ public class TeamManagementMenu {
         displayMenu();
     }
 
+    /**
+     * Affiche le menu à l'écran.
+     */
     private void displayMenu() {
         if (primaryStage.getScene().getRoot() instanceof StackPane) {
             mainContainer = (StackPane) primaryStage.getScene().getRoot();
@@ -85,6 +105,10 @@ public class TeamManagementMenu {
         mainContainer.getChildren().add(menuOverlay);
     }
 
+    /**
+     * Crée le contenu du menu.
+     * @return Le conteneur du menu
+     */
     private VBox createMenuContent() {
         VBox mainContent = new VBox(15);
         mainContent.setAlignment(Pos.TOP_CENTER);
@@ -123,6 +147,13 @@ public class TeamManagementMenu {
         return mainContent;
     }
 
+    /**
+     * Crée une section d'équipe.
+     * @param sectionTitle Le titre de la section
+     * @param allies La liste des alliés à afficher
+     * @param isCurrentTeam true si c'est l'équipe actuelle
+     * @return Le conteneur de la section
+     */
     private VBox createTeamSection(String sectionTitle, List<Ally> allies, boolean isCurrentTeam) {
         VBox section = new VBox(10);
         section.setAlignment(Pos.CENTER);
@@ -152,6 +183,13 @@ public class TeamManagementMenu {
         return section;
     }
 
+    /**
+     * Crée un bouton pour un allié.
+     * @param ally L'allié
+     * @param container Le conteneur parent
+     * @param isCurrentTeam true si dans l'équipe actuelle
+     * @return Le bouton créé
+     */
     private Button createAllyButton(Ally ally, HBox container, boolean isCurrentTeam) {
         VBox content = new VBox(3);
         content.setAlignment(Pos.CENTER);
@@ -203,6 +241,11 @@ public class TeamManagementMenu {
         return button;
     }
 
+    /**
+     * Met à jour le style d'un bouton.
+     * @param button Le bouton
+     * @param selected true si sélectionné
+     */
     private void updateButtonStyle(Button button, boolean selected) {
         if (selected) {
             button.setStyle(
@@ -220,6 +263,11 @@ public class TeamManagementMenu {
         }
     }
 
+    /**
+     * Applique un style à un bouton.
+     * @param button Le bouton
+     * @param color La couleur de fond
+     */
     private void styleButton(Button button, String color) {
         button.setStyle(
                 "-fx-background-color: " + color + ";" +
@@ -234,6 +282,10 @@ public class TeamManagementMenu {
         button.setOnMouseExited(e -> button.setOpacity(1.0));
     }
 
+    /**
+     * Récupère les alliés disponibles (non dans l'équipe).
+     * @return La liste des alliés disponibles
+     */
     private List<Ally> getAvailableAllies() {
         List<Ally> available = new ArrayList<>();
         for (Ally ally : allAvailableAllies) {
@@ -244,6 +296,10 @@ public class TeamManagementMenu {
         return available;
     }
 
+    /**
+     * Affiche une alerte.
+     * @param message Le message à afficher
+     */
     private void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Attention");
@@ -251,6 +307,9 @@ public class TeamManagementMenu {
         alert.showAndWait();
     }
 
+    /**
+     * Rafraîchit l'affichage du menu.
+     */
     private void refreshDisplay() {
         selectedAlly = null;
         teamInfo.setText("Équipe actuelle : " + tempTeam.size() + "/4");
@@ -264,10 +323,17 @@ public class TeamManagementMenu {
         }
     }
 
+    /**
+     * Récupère l'équipe actuelle.
+     * @return La liste des alliés de l'équipe
+     */
     public List<Ally> getCurrentTeam() {
         return tempTeam;
     }
 
+    /**
+     * Confirme la sélection de l'équipe.
+     */
     private void confirmTeam() {
         if (tempTeam.isEmpty()) {
             showAlert("L'équipe ne peut pas être vide !");
@@ -284,6 +350,9 @@ public class TeamManagementMenu {
         }
     }
 
+    /**
+     * Ferme le menu.
+     */
     private void closeMenu() {
         if (mainContainer != null && menuOverlay != null) {
             mainContainer.getChildren().remove(menuOverlay);

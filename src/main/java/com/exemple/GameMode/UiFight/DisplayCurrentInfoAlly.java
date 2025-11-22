@@ -15,6 +15,9 @@ import com.exemple.GameMode.fightTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe pour afficher les informations et compétences de l'allié actuel.
+ */
 public class DisplayCurrentInfoAlly {
 
     private Group combatRoot;
@@ -28,6 +31,11 @@ public class DisplayCurrentInfoAlly {
     private Group descriptionPanel;
     private boolean isUpdating = false;
 
+    /**
+     * Constructeur.
+     * @param combatRoot Le groupe racine du combat
+     * @param combatLogic La logique de combat
+     */
     public DisplayCurrentInfoAlly(Group combatRoot, fightTime combatLogic) {
         this.combatRoot = combatRoot;
         this.combatLogic = combatLogic;
@@ -38,6 +46,10 @@ public class DisplayCurrentInfoAlly {
         this.spritesDisplay = spritesDisplay;
     }
 
+    /**
+     * Affiche les informations d'un allié.
+     * @param ally L'allié à afficher
+     */
     public void displayInfoAlly(Ally ally) {
         isUpdating = true;
         hideDescription();
@@ -143,6 +155,9 @@ public class DisplayCurrentInfoAlly {
         isUpdating = false;
     }
 
+    /**
+     * Cache le panneau de compétences.
+     */
     public void hideSkillPanel() {
         isUpdating = true;
         hideDescription();

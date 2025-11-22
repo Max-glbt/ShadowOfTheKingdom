@@ -5,7 +5,14 @@ import java.util.Arrays;
 import com.exemple.tile.*;
 import javafx.scene.layout.StackPane;
 
+/**
+ * Tuile de production représentant un champ de blé.
+ * Produit de la nourriture.
+ */
 public class WheatField extends ProductiveTile{
+    /**
+     * Constructeur du champ de blé.
+     */
     public WheatField(){
         super(50, new ArrayList<>(Arrays.asList(15,0,0,0)), 20, 500, "WheatField");
         imagePath = "/assets/tiles/productiveTiles/wheatField.png";
@@ -14,6 +21,9 @@ public class WheatField extends ProductiveTile{
     public StackPane MenuTile(double widthFinal, double height) {
         return null;
     }
+    /**
+     * Produit de la nourriture et la donne au village.
+     */
     @Override
     public void getRessources() {
         super.getRessources();

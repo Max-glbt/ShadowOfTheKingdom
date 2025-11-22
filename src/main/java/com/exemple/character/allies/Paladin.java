@@ -5,8 +5,16 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant un paladin.
+ * Spécialisé dans la défense et le contrôle d'ennemis.
+ */
 public class Paladin extends Ally{
 
+    /**
+     * Constructeur de la classe Paladin.
+     * @param level Le niveau initial du paladin
+     */
     public Paladin(int level){
         super(
                 "Paladin", // name
@@ -28,6 +36,9 @@ public class Paladin extends Ally{
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
