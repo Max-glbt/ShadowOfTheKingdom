@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
+import javafx.application.Platform;
 
 public abstract class ProductiveTile extends Tile {
     protected int production;
@@ -169,7 +170,7 @@ public abstract class ProductiveTile extends Tile {
     public void diminishDurability(int durabilityLoose) {
         durability-= durabilityLoose;
         if (durability <= 0) {
-            deleteTile();
+            Platform.runLater(() -> deleteTile());
         }
     }
 

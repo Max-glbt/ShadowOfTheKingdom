@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 import javafx.scene.layout.StackPane;
+import javafx.application.Platform;
 
 public class Well extends ProductiveTile{
     public Well(){
@@ -19,7 +20,7 @@ public class Well extends ProductiveTile{
         super.getRessources();
         village.setWater(production);
         diminishDurability(40);
-        cellAttributed.changeTextButton();
+        Platform.runLater(() -> cellAttributed.changeTextButton());
         System.out.println("Water : " + village.getWater());
     }
 }

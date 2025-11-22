@@ -52,7 +52,7 @@ public class TrainingGround extends ProductiveTile {
         }
 
         if (cellAttributed != null) {
-            cellAttributed.changeTextButton();
+            Platform.runLater(() -> cellAttributed.changeTextButton());
         }
         startProduction();
     }
@@ -65,7 +65,7 @@ public class TrainingGround extends ProductiveTile {
         stopTotallyProduction();
 
         if (cellAttributed != null) {
-            cellAttributed.changeTextButton();
+            Platform.runLater(() -> cellAttributed.changeTextButton());
         }
     }
 

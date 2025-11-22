@@ -27,6 +27,7 @@ public class DisplayCurrentInfoAlly {
     private HighlightAllies highlightAllies;
     private Group descriptionPanel;
     private boolean isUpdating = false;
+    private boolean isActionInProgress = false;
 
     public DisplayCurrentInfoAlly(Group combatRoot, fightTime combatLogic) {
         this.combatRoot = combatRoot;
@@ -105,6 +106,12 @@ public class DisplayCurrentInfoAlly {
                 icon.setClip(clip);
 
                 icon.setOnMouseClicked(e -> {
+                    // Empêcher les clics multiples pendant qu'une action est en cours
+                    if (isActionInProgress) {
+                        System.out.println("Action déjà en cours, veuillez attendre...");
+                        return;
+                    }
+
                     if (skill.getName().equals("Swap") || skill.getName().equals("Give mana")) {
                         currentAlly = ally;
                         pendingSwapSkill = skill;
@@ -112,6 +119,7 @@ public class DisplayCurrentInfoAlly {
                         highlightAllies.highlightClickableAllies(spritesDisplay.getAllySprites());
                     }
                     else if (!combatLogic.getEnnemiesList().isEmpty()) {
+                        isActionInProgress = true;
                         combatLogic.executeAction(ally, skill, combatLogic.getEnnemiesList());
                     }
                 });
@@ -164,6 +172,7 @@ public class DisplayCurrentInfoAlly {
                 List<com.exemple.character.Character> target = new ArrayList<>();
                 target.add(clickedAlly);
 
+                isActionInProgress = true;
                 combatLogic.executeAction(currentAlly, pendingSwapSkill, target);
 
                 System.out.println("Swap exécuté entre " + currentAlly.getName() + " et " + clickedAlly.getName());
@@ -179,6 +188,10 @@ public class DisplayCurrentInfoAlly {
 
     public boolean isWaitingForSwapTarget() {
         return isWaitingForSwapTarget;
+    }
+
+    public void unlockActions() {
+        isActionInProgress = false;
     }
 
     private void showDescription(Skills skill) {

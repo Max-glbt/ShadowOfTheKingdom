@@ -411,14 +411,6 @@ public class Main extends Application {
     private void cleanupCombat() {
         if (combatRoot != null) {
             combatRoot.getChildren().clear();
-            if (combatBackground != null) {
-                combatBackground = new ImageView(new Image("/assets/scene2DFight.png"));
-                combatBackground.setFitWidth(1300);
-                combatBackground.setFitHeight(HEIGHT);
-                combatBackground.setPreserveRatio(false);
-                combatBackground.setSmooth(true);
-                combatRoot.getChildren().add(combatBackground);
-            }
         }
 
         if (displayTurn != null) {
@@ -467,6 +459,10 @@ public class Main extends Application {
 
             if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
                 combatLogic.autoPlayEnemyTurn();
+            }
+
+            if (displayInfoAlly != null) {
+                displayInfoAlly.unlockActions();
             }
         });
         pause.play();
