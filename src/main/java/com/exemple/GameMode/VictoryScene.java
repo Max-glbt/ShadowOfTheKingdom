@@ -16,8 +16,10 @@ import com.exemple.GameMode.*;
 import com.exemple.Main;
 import com.exemple.tile.Tile;
 import com.exemple.tile.production.*;
+import com.exemple.character.Ally;
 import java.util.Random;
 import java.util.ArrayList;
+import com.exemple.GameMode.Village;
 
 public class VictoryScene {
 
@@ -27,14 +29,15 @@ public class VictoryScene {
 
     public VictoryScene(Main mainApp) {
         this.mainApp = mainApp;
-        buildScene();
     }
 
-    private void buildScene() {
+    public void buildScene() {
         StackPane root = new StackPane();
+        resetStatsAllies();
+        addExperienceAllies();
 
         // Fond noir
-        Rectangle bg = new Rectangle(1920, 1080);
+        Rectangle bg = new Rectangle(1280, 720);
         bg.setFill(Color.BLACK);
 
         // Texte de victoire
@@ -82,7 +85,7 @@ public class VictoryScene {
         });
 
         root.getChildren().addAll(bg, victoryText, rewardsText, tilesContainer, returnButton, goldText);
-        scene = new Scene(root, 1920, 1080);
+        scene = new Scene(root, 1280, 720);
     }
 
     private void generateRandomRewards() {
@@ -112,6 +115,23 @@ public class VictoryScene {
         }
     }
 
+    private void resetStatsAllies(){
+        System.out.println("=== RESET STATS DEBUG ===");
+        for (int i = 0; i < mainApp.getGame().getVillage().getAllies().size(); i++) {
+            Ally ally = mainApp.getGame().getVillage().getAllies().get(i);
+            System.out.println("Avant reset - " + ally.getName() + ": HP=" + ally.getHp() + "/" + ally.getHpMax() + " Mana=" + ally.getMana() + "/" + ally.getManaMax());
+            ally.resetStats();
+            System.out.println("Après reset - " + ally.getName() + ": HP=" + ally.getHp() + "/" + ally.getHpMax() + " Mana=" + ally.getMana() + "/" + ally.getManaMax());
+        }
+        System.out.println("=== FIN RESET ===");
+    }
+
+    private void addExperienceAllies(){
+        for (int i = 0; i < mainApp.getGame().getVillage().getAllies().size(); i++) {
+            mainApp.getGame().getVillage().getAllies().get(i).setExp(70);
+        }
+    }
+
     private void addRewardsToInventory() {
         Village village = mainApp.getGame().getVillage();
         if (village != null) {
@@ -124,6 +144,7 @@ public class VictoryScene {
     }
 
     public Scene getScene() {
+        buildScene();
         return scene;
     }
 }

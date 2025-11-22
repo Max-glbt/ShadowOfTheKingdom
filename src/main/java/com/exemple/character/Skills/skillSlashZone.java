@@ -2,13 +2,12 @@ package com.exemple.character.skills;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
 import javafx.scene.image.Image;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import javafx.scene.media.AudioClip;
 
 public class skillSlashZone extends Skills{
 
-    private MediaPlayer MusicPlayer;
+    private AudioClip attackSound;
 
     public skillSlashZone(int damage){
         super(
@@ -23,10 +22,9 @@ public class skillSlashZone extends Skills{
 
     @Override
     public int skillAction(Character target) {
-        String musicFile = "src/main/resources/assets/sound/slash zone.m4a";
-        Media sound = new Media(new File(musicFile).toURI().toString());
-        MusicPlayer = new MediaPlayer(sound);
-        MusicPlayer.play();
+        attackSound = new AudioClip(new File("src/main/resources/assets/sound/slash zone.m4a").toURI().toString());
+        attackSound.setVolume(0.25);
+        attackSound.play();
         int damageDealt = this.damage - (this.damage * target.getDefense() / 100);
         if (damageDealt < 0) {
             damageDealt = 0;

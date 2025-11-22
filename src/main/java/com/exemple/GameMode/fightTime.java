@@ -12,6 +12,7 @@ import com.exemple.character.enemies.Ennemie3;
 import com.exemple.character.enemies.Ennemie4;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
+import com.exemple.character.skills.skillAttack;
 import com.exemple.Main;
 import javafx.application.Platform;
 import javafx.animation.PauseTransition;
@@ -30,12 +31,14 @@ public class fightTime {
     private final List<Ennemies> ennemiesList = new ArrayList<>();
     private final List<Character> fightOrder = new ArrayList<>();
     private int currentTurn = 0;
+    private Character current;
     private CombatState combatState = CombatState.PLAYER_TURN;
     private Main mainApp;
     private DisplayActionTchat actionChat;
     private DamageDisplay damageDisplay;
     private SpritesDisplay spritesDisplay;
     private MediaPlayer MusicPlayer;
+    private Village village;
 
     public enum CombatState { PLAYER_TURN, ENEMY_TURN }
 
@@ -43,11 +46,13 @@ public class fightTime {
     public void setActionChat(DisplayActionTchat actionChat) { this.actionChat = actionChat; }
     public void setDamageDisplay(DamageDisplay damageDisplay) { this.damageDisplay = damageDisplay; }
     public void setSpritesDisplay(SpritesDisplay spritesDisplay) { this.spritesDisplay = spritesDisplay; }
+    public void setVillage(Village village) { this.village = village; }
 
     public List<Ally> getPlayerTeam() { return playerTeam; }
     public List<Ennemies> getEnnemiesList() { return ennemiesList; }
     public List<Character> getFightOrder() { return fightOrder; }
     public CombatState getCombatState() { return combatState; }
+    public DisplayActionTchat getActionChat() { return actionChat; }
 
     public Character getCurrentCharacterTurn() {
         return (fightOrder.isEmpty() || currentTurn >= fightOrder.size()) ? null : fightOrder.get(currentTurn);
@@ -62,8 +67,8 @@ public class fightTime {
     public void setFightOrder() {
         List<Ally> sortedPlayers = new ArrayList<>(playerTeam);
         List<Ennemies> sortedEnemies = new ArrayList<>(ennemiesList);
-        sortedPlayers.sort(Comparator.comparingInt(Character::getLevel).reversed());
-        sortedEnemies.sort(Comparator.comparingInt(Character::getLevel).reversed());
+        sortedPlayers.sort(Comparator.comparingDouble(Character::getLevel).reversed());
+        sortedEnemies.sort(Comparator.comparingDouble(Character::getLevel).reversed());
 
         fightOrder.clear();
         int maxSize = Math.max(sortedPlayers.size(), sortedEnemies.size());
@@ -75,13 +80,6 @@ public class fightTime {
 
     /** Passe au tour suivant et vérifie victoire/défaite **/
     public void nextTurn() {
-
-        Character current = getCurrentCharacterTurn();
-        if (current != null && current.isStunned()) {
-            current.setStunned(false);
-            nextTurn();
-        }
-
         if (++currentTurn >= fightOrder.size()) currentTurn = 0;
 
         if (playerTeam.isEmpty()) {
@@ -94,16 +92,22 @@ public class fightTime {
         }
 
         current = getCurrentCharacterTurn();
-        combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
 
         if (current != null && current.isStunned()) {
             String name = current instanceof Ally ? ((Ally) current).getName() : current.getClass().getSimpleName();
-            actionChat.addMessage(name + " est étourdi et ne peut pas agir !");
+            actionChat.addMessage(name + " est étourdi !");
+            current.setStunned(false);
 
             PauseTransition pause = new PauseTransition(Duration.seconds(1));
-            pause.setOnFinished(event -> nextTurn());
+            pause.setOnFinished(event -> {
+                Platform.runLater(() -> mainApp.updateCombat());
+            });
             pause.play();
+            return;
         }
+
+        combatState = (current instanceof Ally) ? CombatState.PLAYER_TURN : CombatState.ENEMY_TURN;
+
     }
 
     /** Exécute une action de combat **/
@@ -117,13 +121,8 @@ public class fightTime {
                 Media sound = new Media(new File(musicFile).toURI().toString());
                 MusicPlayer = new MediaPlayer(sound);
                 MusicPlayer.play();
-                System.out.println("Play music swap");
             }
             return;
-        }
-
-        if (skill.getName().equals("Give mana")){
-
         }
 
         String actorName = actor instanceof Ally ? ((Ally) actor).getName() : actor.getClass().getSimpleName();
@@ -140,6 +139,7 @@ public class fightTime {
             hpBefore.add(actualTargets.get(i).getHp());
         }
 
+
         if (!actor.useSkill(skill, actualTargets)) {
             actionChat.addMessage(actorName + " n'a pas assez de mana pour " + skill.getName() + " !");
             return;
@@ -148,7 +148,14 @@ public class fightTime {
         for (int i = 0; i < nbTargets; i++) {
             int hpDiff = hpBefore.get(i) - actualTargets.get(i).getHp();
             if (hpDiff != 0 && damageDisplay != null && spritesDisplay != null) {
-                damageDisplay.showDamage(hpDiff, spritesDisplay.getCharacterX(actualTargets.get(i)), 240);
+                final int finalHpDiff = hpDiff;
+                final Character target = actualTargets.get(i);
+
+                PauseTransition pause = new PauseTransition(Duration.seconds(0.3));
+                pause.setOnFinished(event -> {
+                    damageDisplay.showDamage(finalHpDiff, spritesDisplay.getCharacterX(target), 240);
+                });
+                pause.play();
             }
         }
 
@@ -184,6 +191,10 @@ public class fightTime {
                 ally.setDead(true); // MODIFICATION : Marquer l'allié comme mort définitivement
                 actionChat.addMessage(ally.getName() + " est mort !");
                 fightOrder.remove(ally);
+                if (village != null) {
+                    village.getAllies().remove(ally);
+                }
+
                 return true;
             }
             return false;
@@ -227,10 +238,10 @@ public class fightTime {
         List<Ennemies> levelEnemies = new ArrayList<>();
         Random random = new Random();
 
-        int level1 = week + random.nextInt(4) + 2;
-        int level2 = week + random.nextInt(4) + 2;
-        int level3 = week + random.nextInt(4) + 2;
-        int level4 = week + random.nextInt(4) + 2;
+        int level1 = Math.round(week + random.nextInt(2));
+        int level2 = Math.round(week + random.nextInt(2));
+        int level3 = Math.round(week + random.nextInt(2));
+        int level4 = Math.round(week + random.nextInt(2));
 
         levelEnemies.add(new Ennemie1(level1, new Image("/assets/ennemie1.png")));
         levelEnemies.add(new Ennemie2(level2, new Image("/assets/ennemie2.png")));

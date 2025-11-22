@@ -321,14 +321,13 @@ public class Village {
         Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
         Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
-        addAlly(new Paladin(2));
-        addAlly(new Paladin(2));
-        addAlly(new Paladin(2));
-        addAlly(new Paladin(2));
+        addAlly(new Paladin(1));
+        addAlly(new Healer(1));
+        addInventory(new Well());
         addInventory(new Well());
         addInventory(new Mine());
-        addInventory(new TrainingGround());
         addInventory(new Forest());
+        addInventory(new WheatField());
     }
 
     public void initRessourceBar(){

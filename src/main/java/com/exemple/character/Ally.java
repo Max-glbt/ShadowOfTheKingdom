@@ -45,8 +45,6 @@ public class Ally extends Character{
         return price;
     }
 
-    public void move(){}
-
     public boolean getIsTraining(){
         return isTraining;
     }
@@ -61,6 +59,10 @@ public class Ally extends Character{
 
     public int setLevel(int level){
         return this.level = level;
+    }
+
+    public int getLevel(){
+        return level;
     }
 
     public void setPrice(int price){
@@ -80,7 +82,7 @@ public class Ally extends Character{
     }
 
     public void setExp(int exp){
-        this.exp = exp;
+        this.exp += exp;
         if (this.exp >= this.maxExp){
             levelUp();
         }
@@ -93,14 +95,10 @@ public class Ally extends Character{
         setAllStats();
     }
 
-    public boolean isDead() {
-        return isDead;
+    public void resetStats(){
+        this.mana = this.manaMax;
+        this.hp = this.hpMax;
+        this.defense = this.defaultDefense;
     }
 
-    public void setDead(boolean dead) {
-        this.isDead = dead;
-        if (dead) {
-            this.isTraining = false;
-        }
-    }
 }

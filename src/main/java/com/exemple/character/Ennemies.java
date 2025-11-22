@@ -13,7 +13,4 @@ public class Ennemies extends Character{
         super(hp, attack, defense, mana, mana, skills, level, sprite);
     }
 
-    public void chooseAction(){
-
-    }
 }

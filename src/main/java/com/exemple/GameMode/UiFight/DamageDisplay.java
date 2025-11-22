@@ -36,7 +36,7 @@ public class DamageDisplay {
 
         combatRoot.getChildren().add(damageText);
 
-        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        PauseTransition pause = new PauseTransition(Duration.seconds(1));
         pause.setOnFinished(e -> combatRoot.getChildren().remove(damageText));
         pause.play();
     }

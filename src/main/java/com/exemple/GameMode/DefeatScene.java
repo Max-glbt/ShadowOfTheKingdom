@@ -17,14 +17,13 @@ public class DefeatScene {
 
     public DefeatScene(Main mainApp) {
         this.mainApp = mainApp;
-        buildScene();
     }
 
-    private void buildScene() {
+    public void buildScene() {
         StackPane root = new StackPane();
 
         // Fond noir
-        Rectangle bg = new Rectangle(1920, 1080);
+        Rectangle bg = new Rectangle(1280, 720);
         bg.setFill(Color.BLACK);
 
         // Texte de défaite
@@ -39,13 +38,17 @@ public class DefeatScene {
         returnButton.setPrefHeight(50);
         returnButton.setStyle("-fx-font-size: 18px; -fx-background-color: #8B0000; -fx-text-fill: white;");
         returnButton.setTranslateY(350);
-        returnButton.setOnAction(e -> mainApp.switchToStartMenu());
+        returnButton.setOnAction(e -> {
+            mainApp.resetGame();
+            mainApp.switchToStartMenu();
+        });
 
         root.getChildren().addAll(bg, defeatText, returnButton);
-        scene = new Scene(root, 1920, 1080);
+        scene = new Scene(root, 1280, 720);
     }
 
     public Scene getScene() {
+        buildScene();
         return scene;
     }
 }

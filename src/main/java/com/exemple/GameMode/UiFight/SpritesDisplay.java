@@ -64,10 +64,8 @@ public class SpritesDisplay {
             info.setText(ally.getName() + "\nHP: " + ally.getHp() + "\nMana: " + ally.getMana());
             info.setX(120 + (visualIndex * 120));
             info.setY(440);
-            info.setFont(Font.font("Arial", FontWeight.BOLD, 13));
+            info.setFont(Font.font("Arial", FontWeight.BOLD, 12));
             info.setFill(Color.WHITE);
-            info.setStroke(Color.BLACK);
-            info.setStrokeWidth(1);
             allyTexts.add(info);
             combatRoot.getChildren().add(info);
         }
@@ -91,13 +89,11 @@ public class SpritesDisplay {
             }
 
             Text info = new Text();
-            info.setText("Ennemi Lvl " + enemy.getLevel() + "\nHP: " + enemy.getHp());
+            info.setText(enemy.getClass().getSimpleName() + " Lvl " + enemy.getLevel() + "\nHP: " + enemy.getHp());
             info.setX(790 + (i * 120));
             info.setY(440);
-            info.setFont(Font.font("Arial", FontWeight.BOLD, 13));
+            info.setFont(Font.font("Arial", FontWeight.BOLD, 12));
             info.setFill(Color.WHITE);
-            info.setStroke(Color.BLACK);
-            info.setStrokeWidth(1);
             enemyTexts.add(info);
             combatRoot.getChildren().add(info);
         }

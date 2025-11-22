@@ -5,6 +5,7 @@ import java.util.List;
 public abstract class Character {
 
     protected int hp;
+    protected int hpMax;
     protected int attack;
     protected int defense;
     protected int mana;
@@ -25,6 +26,7 @@ public abstract class Character {
                      int level,
                      Image sprite){
         this.hp = hp;
+        this.hpMax = hp;
         this.attack = attack;
         this.defense = defense;
         this.mana = mana;
@@ -42,6 +44,14 @@ public abstract class Character {
 
     public void setHp(int hp) {
         this.hp = hp;
+    }
+
+    public int getHpMax(){
+        return hpMax;
+    }
+
+    public void setHpMax(int hpMax) {
+        this.hpMax = hpMax;
     }
 
     public int getAttack(){
@@ -62,6 +72,14 @@ public abstract class Character {
 
     public void setMana(int mana){
         this.mana = mana;
+    }
+
+    public int getManaMax(){
+        return manaMax;
+    }
+
+    public void setManaMax(int manaMax){
+        this.manaMax = manaMax;
     }
 
     public Skills[] getSkills() {
