@@ -119,6 +119,11 @@ public class DisplayCurrentInfoAlly {
                         highlightAllies.highlightClickableAllies(spritesDisplay.getAllySprites());
                     }
                     else if (!combatLogic.getEnnemiesList().isEmpty()) {
+                        // Vérifier le mana AVANT de verrouiller
+                        if (ally.getMana() < skill.getManaNeed()) {
+                            return;
+                        }
+
                         isActionInProgress = true;
                         combatLogic.executeAction(ally, skill, combatLogic.getEnnemiesList());
                     }

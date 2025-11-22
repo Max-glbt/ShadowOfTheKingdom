@@ -34,11 +34,16 @@ public class DamageDisplay {
         damageText.setX(x);
         damageText.setY(y);
 
-        combatRoot.getChildren().add(damageText);
+        if (!combatRoot.getChildren().contains(damageText)) {
+            combatRoot.getChildren().add(damageText);
+        }
 
         PauseTransition pause = new PauseTransition(Duration.seconds(1));
-        pause.setOnFinished(e -> combatRoot.getChildren().remove(damageText));
+        pause.setOnFinished(e -> {
+            if (combatRoot.getChildren().contains(damageText)) {
+                combatRoot.getChildren().remove(damageText);
+            }
+        });
         pause.play();
     }
 }
-
