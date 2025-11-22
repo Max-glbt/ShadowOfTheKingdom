@@ -251,10 +251,14 @@ public class Tavern extends PermanentTiles {
             if (village != null && village.getGold() >= prix) {
                 village.setGold(-prix);
                 goldLabel.setText("Or : " + village.getGold());
-                village.addAlly(personnage);
+
+                village.addAvailableAlly(personnage);
+
+                System.out.println(personnage.getClass().getSimpleName() + " acheté pour " + prix + " gold!");
+                System.out.println("Ajouté à la liste des alliés disponibles");
+
                 personnagesActuels.remove(personnage);
                 afficherPersonnages();
-                System.out.println(personnage.getClass().getSimpleName() + " ajouté au village pour " + prix + " gold!");
             } else {
                 System.out.println("Pas assez d'or pour acheter " + personnage.getClass().getSimpleName());
             }

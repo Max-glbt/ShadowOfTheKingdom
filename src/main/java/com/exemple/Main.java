@@ -414,22 +414,62 @@ public class Main extends Application {
         afficherMenuTile(cityHall);
     }
 
+    // Remplace la méthode openTeamManagementMenu() dans Main.java par ceci :
+
+// Remplace la méthode openTeamManagementMenu() dans Main.java par ceci :
+
+    // Remplace la méthode openTeamManagementMenu() dans Main.java
+
+    // Remplace la méthode openTeamManagementMenu() dans Main.java
+
     public void openTeamManagementMenu() {
-        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
-        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAllies());
-        System.out.println("Ouverture du menu d'équipe avec " + currentTeam.size() + " alliés dans l'équipe");
-        System.out.println("Total d'alliés disponibles : " + allAvailableAllies.size());
+        // Équipe actuelle (max 4)
+        java.util.List<com.exemple.character.Ally> currentTeam = village.getAllies();
 
-        teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies);
+        // Tous les alliés (équipe + disponibles)
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>();
+        allAvailableAllies.addAll(village.getAllies()); // Équipe
+        allAvailableAllies.addAll(village.getAvailableAllies()); // Alliés disponibles
 
-        Platform.runLater(() -> {
-            System.out.println("Menu fermé, mise à jour de l'interface");
-            if (gestionRoot != null) {
-                StackPane inventoryContainer = new StackPane();
-                inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
-                gestionRoot.setBottom(inventoryContainer);
-            }
-        });
+        System.out.println("Ouverture du menu d'équipe");
+        System.out.println("  - Équipe actuelle : " + currentTeam.size() + "/4");
+        System.out.println("  - Alliés disponibles : " + village.getAvailableAllies().size());
+        System.out.println("  - Total : " + allAvailableAllies.size());
+
+        teamManagementMenu.showTeamManagementMenu(
+                primaryStage,
+                currentTeam,
+                allAvailableAllies,
+                () -> {
+                    System.out.println("Équipe mise à jour");
+
+                    // Récupère la nouvelle équipe
+                    java.util.List<com.exemple.character.Ally> newTeam = teamManagementMenu.getCurrentTeam();
+
+                    // Trouve les alliés qui ont été retirés
+                    java.util.List<com.exemple.character.Ally> removedFromTeam = new java.util.ArrayList<>(village.getAllies());
+                    removedFromTeam.removeAll(newTeam);
+
+                    // Trouve les alliés qui ont été ajoutés
+                    java.util.List<com.exemple.character.Ally> addedToTeam = new java.util.ArrayList<>(newTeam);
+                    addedToTeam.removeAll(village.getAllies());
+
+                    // Retire de l'équipe
+                    for (com.exemple.character.Ally ally : removedFromTeam) {
+                        village.removeAllyFromTeam(ally);
+                    }
+
+                    // Ajoute à l'équipe
+                    for (com.exemple.character.Ally ally : addedToTeam) {
+                        village.addAllyToTeam(ally);
+                    }
+
+                    System.out.println("Équipe finale : " + village.getAllies().size());
+                    System.out.println("Alliés disponibles : " + village.getAvailableAllies().size());
+
+                    refreshTileMenu();
+                }
+        );
     }
 
     public void switchToFight() {

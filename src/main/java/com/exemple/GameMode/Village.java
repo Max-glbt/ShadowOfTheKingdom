@@ -81,8 +81,15 @@ public class Village {
     // Variables to display week progress
     private Label weekLabel = new Label("Semaine : 1");
     private ProgressBar weekProgressBar = new ProgressBar(0);
+    private ArrayList<Ally> alliesAvailable = new ArrayList<Ally>(); // Alliés disponibles (pas en équipe)
 
     // --- Getters ---
+
+
+    public ArrayList<Ally> getAvailableAllies() {
+        return alliesAvailable;
+    }
+
     public int getWater() {
         return water;
     }
@@ -149,6 +156,26 @@ public class Village {
     // --- End getters ---
 
     // --- Setters ---
+
+    public void addAvailableAlly(Ally ally) {
+        alliesAvailable.add(ally);
+        System.out.println("Allié recruté (disponible) : " + ally.getClass().getSimpleName());
+    }
+
+    public void removeAllyFromTeam(Ally ally) {
+        if (allies.remove(ally)) {
+            alliesAvailable.add(ally);
+            System.out.println("Allié retiré de l'équipe : " + ally.getClass().getSimpleName());
+        }
+    }
+
+    public void addAllyToTeam(Ally ally) {
+        if (alliesAvailable.remove(ally)) {
+            allies.add(ally);
+            System.out.println("Allié ajouté à l'équipe : " + ally.getClass().getSimpleName());
+        }
+    }
+
     public void setWater(int water) {
         this.water += water;
         Platform.runLater(() -> waterLabel.setText(String.valueOf(this.water)));
