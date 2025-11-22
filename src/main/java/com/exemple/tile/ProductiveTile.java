@@ -157,7 +157,7 @@ public abstract class ProductiveTile extends Tile {
                     getRessources();
                 }
             }, delay, productionCycle);
-
+            
             resourceCheckTimer = new Timer();
             resourceCheckTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
@@ -198,10 +198,8 @@ public abstract class ProductiveTile extends Tile {
             resourceCheckTimer.cancel();
             resourceCheckTimer = null;
         }
-        if (isProducing) {
-            isPaused = true;
-            pauseTime = System.currentTimeMillis();
-        }
+        isPaused = true;
+        pauseTime = System.currentTimeMillis();
 
         System.out.println("Production stopped for " + name);
     }
