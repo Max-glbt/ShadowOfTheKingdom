@@ -77,7 +77,6 @@ public class Main extends Application {
     private MediaPlayer gestionMusicPlayer;
     private MediaPlayer combatMusicPlayer;
     private TrainingGround trainingGroundInstance;
-    private TeamManagementMenu teamManagementMenu;
 
     private StackPane currentOpenMenu = null;
 
@@ -96,8 +95,6 @@ public class Main extends Application {
         this.tavernInstance.setVillage(village);
 
         this.cityHall = new CityHall(village);
-
-        this.teamManagementMenu = new TeamManagementMenu();
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
@@ -219,20 +216,12 @@ public class Main extends Application {
 
         scene.setOnKeyPressed(event -> {
             System.out.println("Touche appuyée: " + event.getCode());
-            if (event.getCode() == KeyCode.C) {
-                System.out.println("Touche C détectée !");
-                switchToFight();
-            } else if (event.getCode() == KeyCode.H) {
+            if (event.getCode() == KeyCode.T) {
                 openTavernMenu();
-            } else if (event.getCode() == KeyCode.K) {
+            } else if (event.getCode() == KeyCode.S) {
                 openShopMenu();
-            } else if (event.getCode() == KeyCode.I) {
+            } else if (event.getCode() == KeyCode.H) {
                 openHallMenu();
-            } else if (event.getCode() == KeyCode.T) {
-                openTrainingGroundMenu();
-            } else if (event.getCode() == KeyCode.E) {
-                System.out.println("Ouverture du menu de gestion d'équipe");
-                openTeamManagementMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 if (currentOpenMenu != null) {
                     closeCurrentMenu();
@@ -437,14 +426,10 @@ public class Main extends Application {
         java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
         java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
 
-        System.out.println("=== Ouverture du menu d'équipe ===");
-        System.out.println("Équipe actuelle : " + currentTeam.size() + " alliés");
-        System.out.println("Total disponibles : " + allAvailableAllies.size() + " alliés");
-
+        TeamManagementMenu teamManagementMenu = new TeamManagementMenu();
         teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies);
 
         Platform.runLater(() -> {
-            System.out.println("Menu fermé, mise à jour de l'interface");
             if (gestionRoot != null) {
                 StackPane inventoryContainer = new StackPane();
                 inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
@@ -457,21 +442,7 @@ public class Main extends Application {
         closeCurrentMenu();
         grid.stopAllProduction();
         village.pauseWeekTimer();
-        openPreCombatTeamMenu();
-    }
-
-    private void openPreCombatTeamMenu() {
-        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
-        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
-
-        Runnable onTeamConfirmed = () -> {
-            Platform.runLater(() -> {
-                initializeCombat();
-                primaryStage.setScene(sceneFight);
-            });
-        };
-
-        teamManagementMenu.showPreCombatTeamMenu(primaryStage, currentTeam, allAvailableAllies, onTeamConfirmed);
+        openTeamManagementMenuBeforeFight();
     }
 
     public void switchToGestion() {
@@ -499,6 +470,31 @@ public class Main extends Application {
             gestionRoot.setBottom(inventoryContainer);
         }
     }
+    private void openTeamManagementMenuBeforeFight() {
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
+
+        TeamManagementMenu teamManagementMenu = new TeamManagementMenu();
+
+        Runnable onConfirm = () -> {
+            java.util.List<com.exemple.character.Ally> updatedTeam = teamManagementMenu.getCurrentTeam();
+
+            village.getAllies().clear();
+            village.getAllies().addAll(updatedTeam);
+
+
+            Platform.runLater(this::startCombat);
+        };
+
+        // Afficher le menu avec le callback
+        teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies, onConfirm);
+    }
+
+    private void startCombat() {
+        initializeCombat();
+        primaryStage.setScene(sceneFight);
+    }
+
 
     public void openShopMenu() {
         shopInstance.setVillage(game.getVillage());

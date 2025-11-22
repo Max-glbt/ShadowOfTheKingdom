@@ -58,7 +58,7 @@ public class Village {
     protected long lastTimePassingTime = 0;
     protected long pauseTime = 0;
     protected long weekStartTime = 0;
-    protected static final long weekCycle = 1000000;
+    protected static final long weekCycle = 100000;
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
@@ -147,21 +147,17 @@ public class Village {
     public void addAvailableAlly(Ally ally) {
         if (!alliesAvailable.contains(ally)) {
             alliesAvailable.add(ally);
-            System.out.println("Allié ajouté aux disponibles : " + ally.getClass().getSimpleName());
-            System.out.println("Total disponibles : " + alliesAvailable.size());
         }
     }
 
     public void removeAllyFromTeam(Ally ally) {
         if (allies.remove(ally)) {
-            System.out.println("Allié retiré de l'équipe : " + ally.getClass().getSimpleName());
         }
     }
 
     public void addAllyToTeam(Ally ally) {
         if (!allies.contains(ally) && allies.size() < 4) {
             allies.add(ally);
-            System.out.println("Allié ajouté à l'équipe : " + ally.getClass().getSimpleName());
         }
     }
 

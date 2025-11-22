@@ -83,7 +83,6 @@ public class TrainingGround extends ProductiveTile {
 
             allyInTraining.setExp(currentExp + expGain);
 
-            System.out.println(allyInTraining.getName() + " +50 EXP. Total: " + allyInTraining.getExp() + " / " + allyInTraining.getMaxExp() + " (Niveau " + allyInTraining.getLevel() + ")");
         }
     }
 
@@ -131,7 +130,6 @@ public class TrainingGround extends ProductiveTile {
             }
         }, 60000, 60000);
 
-        System.out.println("TrainingGround: Production forcée pour " + allyInTraining.getName());
     }
 
     @Override
@@ -339,7 +337,6 @@ public class TrainingGround extends ProductiveTile {
             Label empty = new Label("Village non initialisé");
             empty.setStyle("-fx-text-fill: red; -fx-font-size: 12px;");
             container.getChildren().add(empty);
-            System.out.println("TrainingGround: Village est null");
             return;
         }
 
@@ -348,11 +345,9 @@ public class TrainingGround extends ProductiveTile {
             Label empty = new Label("Aucun personnage disponible");
             empty.setStyle("-fx-text-fill: #888; -fx-font-size: 12px; -fx-font-style: italic;");
             container.getChildren().add(empty);
-            System.out.println("TrainingGround: Liste d'alliés disponibles vide");
             return;
         }
 
-        System.out.println("TrainingGround: Nombre d'alliés disponibles: " + allAllies.size());
 
         boolean hasAvailableAllies = false;
         for (Ally ally : allAllies) {
