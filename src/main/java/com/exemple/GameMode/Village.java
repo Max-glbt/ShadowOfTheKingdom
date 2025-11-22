@@ -1,6 +1,5 @@
 package com.exemple.GameMode;
 
-// Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -35,13 +34,14 @@ import com.exemple.character.Ally;
 import com.exemple.character.allies.*;
 
 public class Village {
-    private int water = 10000;
-    private int food = 10000;
-    private int wood = 10000;
-    private int stone = 10000;
-    private int gold = 10000;
+    private int water = 0;
+    private int food = 0;
+    private int wood = 0;
+    private int stone = 0;
+    private int gold = 100;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     private ArrayList<Ally> allies = new ArrayList<Ally>();
+    private ArrayList<Ally> alliesAvailable = new ArrayList<Ally>();
     private int week = 1;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private HBox inventoryMenu = new HBox(10);
@@ -52,7 +52,6 @@ public class Village {
     private int indexButtonMenu;
     private Main main;
 
-    // Variables to manage week system
     private Timer weekTimer;
     protected boolean isTimePassing = false;
     protected boolean isPaused = false;
@@ -63,7 +62,6 @@ public class Village {
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
-    // Variables to display ressources
     private VBox ressourceBar = new VBox(0);
     private Label waterLabel = new Label("0");
     private Label foodLabel = new Label("0");
@@ -71,17 +69,27 @@ public class Village {
     private Label stoneLabel = new Label("0");
     private Label goldLabel = new Label("0");
 
-    // Variables to display taxes
     private Label waterTaxLabel = new Label("0");
     private Label foodTaxLabel = new Label("0");
     private Label woodTaxLabel = new Label("0");
     private Label stoneTaxLabel = new Label("0");
 
     // Variables to display week progress
-    private Label weekLabel = new Label("Semaine : 1");
+    private Label weekLabel = new Label("Semaine : 1 | Retards de paiement : 0");
     private ProgressBar weekProgressBar = new ProgressBar(0);
 
-    // --- Getters ---
+    //getter
+
+    public ArrayList<Ally> getAvailableAllies() {
+        ArrayList<Ally> available = new ArrayList<>();
+        for (Ally ally : alliesAvailable) {
+            if (!ally.isDead()) {
+                available.add(ally);
+            }
+        }
+        return available;
+    }
+
     public int getWater() {
         return water;
     }
@@ -145,9 +153,36 @@ public class Village {
         return allies;
     }
 
-    // --- End getters ---
+    public ArrayList<Ally> getLivingAllies() {
+        ArrayList<Ally> livingAllies = new ArrayList<>();
+        for (Ally ally : allies) {
+            if (!ally.isDead()) {
+                livingAllies.add(ally);
+            }
+        }
+        return livingAllies;
+    }
 
-    // --- Setters ---
+
+    public void addAvailableAlly(Ally ally) {
+        if (!alliesAvailable.contains(ally)) {
+            alliesAvailable.add(ally);
+        }
+    }
+
+    public void removeAllyFromTeam(Ally ally) {
+        if (allies.remove(ally)) {
+        }
+    }
+// end of getter
+
+    //start setter
+    public void addAllyToTeam(Ally ally) {
+        if (!allies.contains(ally) && allies.size() < 4 && !ally.isDead()) {
+            allies.add(ally);
+        }
+    }
+
     public void setWater(int water) {
         this.water += water;
         Platform.runLater(() -> waterLabel.setText(String.valueOf(this.water)));
@@ -186,7 +221,6 @@ public class Village {
         taxes.set(2, taxes.get(2) + 75);
         taxes.set(3, taxes.get(3) + 50);
 
-        // Mettre à jour l'affichage des taxes
         Platform.runLater(() -> {
             waterTaxLabel.setText("-" + taxes.get(0));
             foodTaxLabel.setText("-" + taxes.get(1));
@@ -194,8 +228,6 @@ public class Village {
             stoneTaxLabel.setText("-" + taxes.get(3));
         });
     }
-
-    // --- End Setters ---
 
     public void addInventory(Tile tile) {
         if (inventory.size() >= 12) {
@@ -208,7 +240,9 @@ public class Village {
 
     public void addAlly(Ally ally) {
         allies.add(ally);
-        System.out.println("Allié recruté : " + ally.getClass().getSimpleName());
+        if (!alliesAvailable.contains(ally)) {
+            alliesAvailable.add(ally);
+        }
     }
 
     public void removeInventory(Tile tile) {
@@ -222,7 +256,7 @@ public class Village {
         inventoryMenu.setPrefHeight(100);
         inventoryMenu.setMaxHeight(100);
         inventoryMenu.setFillHeight(false);
-        
+
         inventoryCountLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;");
         StackPane.setAlignment(inventoryCountLabel, javafx.geometry.Pos.BOTTOM_RIGHT);
         StackPane.setMargin(inventoryCountLabel, new Insets(0, 10, 5, 0));
@@ -238,7 +272,6 @@ public class Village {
         tileButton.setMinSize(80, 80);
         tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
 
-        // Drag détecté
         tileButton.setOnDragDetected(event -> {
             currentDraggedButton = tileButton;
             currentDraggedTile = tile;
@@ -247,13 +280,11 @@ public class Village {
             content.putString(name);
             db.setContent(content);
 
-            // Créer une image du bouton pour le drag
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
             WritableImage snapshot = tileButton.snapshot(params, null);
             db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
 
-            // Rendre le bouton transparent au lieu de le retirer
             tileButton.setOpacity(0.3);
             event.consume();
         });
@@ -271,6 +302,13 @@ public class Village {
             event.consume();
         });
         inventoryMenu.getChildren().add(tileButton);
+    }
+
+    public void refreshInventoryMenu() {
+        inventoryMenu.getChildren().clear();
+        for (Tile tile : inventory) {
+            setInventory(tile);
+        }
     }
 
     public Village(Main main){
@@ -307,19 +345,16 @@ public class Village {
         stoneLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
         goldLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
 
-        // Style des taxes (plus petit et rouge)
         waterTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
         foodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
         woodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
         stoneTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
 
-        // Initialiser les valeurs des taxes
         waterTaxLabel.setText("-" + taxes.get(0));
         foodTaxLabel.setText("-" + taxes.get(1));
         woodTaxLabel.setText("-" + taxes.get(2));
         stoneTaxLabel.setText("-" + taxes.get(3));
 
-        // Water
         VBox waterContainer = new VBox(0);
         waterContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox waterBox = new HBox(5);
@@ -413,16 +448,19 @@ public class Village {
                 weekTimer.cancel();
             }
             isTimePassing = true;
-            isPaused = false;
 
             long delay = weekCycle;
-            if (pauseTime > 0 && lastTimePassingTime > 0) {
-                long elapsed = pauseTime - lastTimePassingTime;
+            if (isPaused && pauseTime > 0 && weekStartTime > 0) {
+                long elapsed = pauseTime - weekStartTime;
                 delay = Math.max(0, weekCycle - elapsed);
+                weekStartTime = System.currentTimeMillis() - elapsed;
+            } else {
+                weekStartTime = System.currentTimeMillis();
             }
 
-            weekStartTime = System.currentTimeMillis() - (weekCycle - delay);
-            System.out.println("Week started");
+            isPaused = false;
+            pauseTime = 0;
+
             weekTimer = new Timer();
             weekTimer.scheduleAtFixedRate(new TimerTask() {
                 @Override
@@ -435,9 +473,7 @@ public class Village {
             weekTimer.schedule(new TimerTask() {
                 @Override
                 public void run() {
-                    lastTimePassingTime = System.currentTimeMillis();
                     endWeek();
-                    System.out.println("Week ended");
                 }
             }, delay);
         }
@@ -450,12 +486,16 @@ public class Village {
         }
         isTimePassing = false;
         week ++;
+        payTaxes();
         Platform.runLater(() -> {
-            weekLabel.setText("Semaine : " + week);
+            weekLabel.setText("Semaine : " + week + " | Retards de paiement : " + numberLateToPay);
             weekProgressBar.setProgress(0);
         });
-        payTaxes();
-        Platform.runLater(() -> main.switchToFight());
+        if (numberLateToPay >= 3){
+            Platform.runLater(() -> main.switchToDefeat());
+        } else {
+            Platform.runLater(() -> main.switchToFight());
+        }
     }
 
     public void pauseWeekTimer() {
@@ -498,6 +538,5 @@ public class Village {
             numberLateToPay ++;
             isLateToPay = false;
         }
-        System.out.println("Water : " + water + "\n Food : " + food + "\n Wood : " + wood + "\n Stone : " + stone + "\n Number late to pay" + numberLateToPay);
     }
 }

@@ -129,7 +129,7 @@ public class fightTime {
 
         List<? extends Character> actualTargets = targets;
         if (skill.getName().equals("Give mana") || skill.getName().equals("Give heal") ||
-            skill.getName().equals("Give shield") || skill.getName().equals("Give heal zone")) {
+                skill.getName().equals("Give shield") || skill.getName().equals("Give heal zone")) {
             actualTargets = (actor instanceof Ally) ? playerTeam : ennemiesList;
         }
 
@@ -188,6 +188,7 @@ public class fightTime {
     private void checkDeaths() {
         playerTeam.removeIf(ally -> {
             if (ally.getHp() <= 0) {
+                ally.setDead(true); // MODIFICATION : Marquer l'allié comme mort définitivement
                 actionChat.addMessage(ally.getName() + " est mort !");
                 fightOrder.remove(ally);
                 if (village != null) {

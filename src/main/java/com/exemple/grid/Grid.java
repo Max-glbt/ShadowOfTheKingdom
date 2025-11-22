@@ -37,11 +37,6 @@ public class Grid {
         }
     }
 
-    // AJOUT : setter pour Main
-    public void setMainApp(Main mainApp) {
-        this.mainApp = mainApp;
-    }
-
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
             return false;
@@ -77,15 +72,22 @@ public class Grid {
                 btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                 switch (index) {
                     case 0:
-                        cell.setTile(new CityHall(village));
+                        cell.setTile(new CityHall(village, btn, mainApp));
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 1:
                         cell.setTile(new Tavern());
+                        if (cell.getTile() instanceof Tavern) {
+                            ((Tavern) cell.getTile()).setVillage(village);
+                        }
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 2:
                         cell.setTile(new Shop());
+                        if (cell.getTile() instanceof Shop) {
+                            ((Shop) cell.getTile()).setVillage(village);
+                        }
+
                         btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                 }
@@ -140,7 +142,7 @@ public class Grid {
                                         btn.setText(((TrainingGround) tile).getAllyName() + "est en entraînement");
                                     } else {
                                         ((ProductiveTile) tile).startProduction();
-                                        btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                                        btn.setText("Ressources\nrestantes: " + ((ProductiveTile) tile).getDurability());
                                     }
                                     ((ProductiveTile) tile).setVillage(village);
                                     ((ProductiveTile) tile).setCellAttributed(cell);
@@ -152,7 +154,7 @@ public class Grid {
                         }
                         String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;";
                         if (cell.getTile() instanceof ProductiveTile) {
-                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 18px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 10px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -50;";
                         }
                         btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
@@ -162,8 +164,7 @@ public class Grid {
                     if (cell.getTile() instanceof CityHall){
                         mainApp.openHallMenu();
                     } else if (cell.getTile() instanceof TrainingGround) {
-                        ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
-                        System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
+                        mainApp.openTrainingGroundMenu((TrainingGround) cell.getTile());
                     } else if (cell.getTile() instanceof Tavern) {
                         mainApp.openTavernMenu();
                     } else if (cell.getTile() instanceof Shop) {

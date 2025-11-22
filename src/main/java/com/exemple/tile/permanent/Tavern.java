@@ -56,18 +56,11 @@ public class Tavern extends PermanentTiles {
         int semaineActuelle = village.getWeek();
 
         if (lastRefreshWeek == -1 && personnagesActuels.isEmpty()) {
-            System.out.println("Premier chargement de la taverne...");
             personnagesActuels = randomPersonnages();
             lastRefreshWeek = semaineActuelle;
-            System.out.println("Taverne initialisée pour la semaine " + semaineActuelle);
         } else if (semaineActuelle > lastRefreshWeek) {
-            System.out.println("Nouvelle semaine détectée ! Rafraîchissement de la taverne...");
-            System.out.println("   Ancienne semaine: " + lastRefreshWeek + " → Nouvelle: " + semaineActuelle);
             personnagesActuels = randomPersonnages();
             lastRefreshWeek = semaineActuelle;
-            System.out.println("Taverne rafraîchie pour la semaine " + semaineActuelle);
-        } else {
-            System.out.println("Même semaine (" + semaineActuelle + "), personnages conservés");
         }
     }
 
@@ -84,14 +77,24 @@ public class Tavern extends PermanentTiles {
         List<Class<? extends Ally>> copie = new ArrayList<>(tousLesPersonnages);
         Collections.shuffle(copie);
 
-        for (int i = 0; i < Math.min(3, copie.size()); i++) {
+        // Générer toujours 3 personnages
+        for (int i = 0; i < 3 && i < copie.size(); i++) {
             try {
-                int level = random.nextInt(village != null ? village.getWeek() : 1) + 1;
+                // Déterminer le niveau : entre 1 et (niveauEnnemi - 4)
+                int level = 1;
+                if (village != null) {
+                    int enemyLevel = village.getWeek();
+                    int maxLevel = Math.max(1, enemyLevel - 4); // Min 1
+                    level = random.nextInt(maxLevel) + 1;
+                } else {
+                    level = random.nextInt(3) + 1;
+                }
+
                 Ally personnage = copie.get(i).getDeclaredConstructor(int.class).newInstance(level);
                 personnages.add(personnage);
-                System.out.println("Personnage créé : " + personnage.getName() + " (Level " + level + ")");
             } catch (Exception e) {
                 System.err.println("Erreur lors de la création du personnage : " + e.getMessage());
+                e.printStackTrace();
             }
         }
         return personnages;
@@ -201,7 +204,7 @@ public class Tavern extends PermanentTiles {
         Label nom = new Label(personnage.getClass().getSimpleName());
         nom.setStyle("-fx-text-fill: white; -fx-font-weight: bold;");
 
-        Label stats = new Label("HP: " + personnage.getHp() + " | ATK: " + personnage.getAttack());
+        Label stats = new Label("HP: " + personnage.getHp() + " | ATK: " + personnage.getAttack()+ " | LVL: " + personnage.getLevel());
         stats.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
 
         int prix = personnage.getPrice();
@@ -240,12 +243,13 @@ public class Tavern extends PermanentTiles {
             if (village != null && village.getGold() >= prix) {
                 village.setGold(-prix);
                 goldLabel.setText("Or : " + village.getGold());
-                village.addAlly(personnage);
+
+                village.addAvailableAlly(personnage);
+
+
+
                 personnagesActuels.remove(personnage);
                 afficherPersonnages();
-                System.out.println(personnage.getClass().getSimpleName() + " ajouté au village pour " + prix + " gold!");
-            } else {
-                System.out.println("Pas assez d'or pour acheter " + personnage.getClass().getSimpleName());
             }
         });
 

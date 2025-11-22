@@ -40,9 +40,14 @@ public class Cell {
         if (tile instanceof ProductiveTile){
             Platform.runLater(() -> {
                 if (tile instanceof TrainingGround){
-                    buttonAttributed.setText(((TrainingGround) tile).getAllyName() + " est en entraînement");
+                    TrainingGround tg = (TrainingGround) tile;
+                    if (tg.getAllyName() == null) {
+                        buttonAttributed.setText("Personne s'entraîne");
+                    } else {
+                        buttonAttributed.setText(tg.getAllyName() + " est en entraînement");
+                    }
                 } else {
-                    buttonAttributed.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                    buttonAttributed.setText("Ressources\nrestantes: " + ((ProductiveTile) tile).getDurability());
                 }
             });
         }
@@ -55,13 +60,13 @@ public class Cell {
         this.tile = null;
         buttonAttributed.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;  -fx-background-insets: 0;");
         buttonAttributed.setText("");
-        System.out.println("Tile removed from cell at row " + row + ", column " + col);
     }
 
     public void updateProgressBar() {
         if (tile instanceof ProductiveTile) {
             ProductiveTile productiveTile = (ProductiveTile) tile;
             double progress = productiveTile.getProductionProgress();
+
             if (productiveTile.getIsProducing() && !productiveTile.getIsPaused()) {
                 Platform.runLater(() -> {
                     String currentStyle = buttonAttributed.getStyle();

@@ -164,8 +164,27 @@ public class Shop extends PermanentTiles {
         button.setGraphic(buttonContent);
 
         boolean canAfford = village != null && village.getGold() >= prix;
+        boolean inventoryFull = village != null && village.getInventory().size() >= 12;
+        boolean canBuy = canAfford && !inventoryFull;
 
-        if (canAfford) {
+        if (inventoryFull) {
+            button.setStyle(
+                    "-fx-background-color: rgba(100,100,100,0.3);" +
+                            "-fx-background-radius: 10;" +
+                            "-fx-padding: 8;" +
+                            "-fx-border-color: #FF0000;" +
+                            "-fx-border-width: 3;" +
+                            "-fx-border-radius: 10;" +
+                            "-fx-opacity: 0.6;" +
+                            "-fx-cursor: not-allowed;"
+            );
+
+            Label warningLabel = new Label("Inventaire plein!");
+            warningLabel.setStyle("-fx-text-fill: red; -fx-font-size: 8px; -fx-font-weight: bold;");
+            buttonContent.getChildren().add(warningLabel);
+
+            button.setDisable(true);
+        } else if (canAfford) {
             button.setStyle(
                     "-fx-background-color: rgba(255,255,255,0.3);" +
                             "-fx-background-radius: 10;" +
@@ -188,7 +207,17 @@ public class Shop extends PermanentTiles {
         }
 
         button.setOnAction(e -> {
-            if (village != null && village.getGold() >= prix) {
+            if (village == null) {
+                System.out.println("Village non défini");
+                return;
+            }
+
+            if (village.getInventory().size() >= 12) {
+                System.out.println("Inventaire plein ! Impossible d'acheter " + tile.getName());
+                return;
+            }
+
+            if (village.getGold() >= prix) {
                 village.setGold(-prix);
                 if (goldLabel != null) {
                     goldLabel.setText("Or : " + village.getGold());
@@ -659,8 +688,23 @@ public class Shop extends PermanentTiles {
         VBox mainContent = new VBox(12);
         mainContent.setAlignment(Pos.CENTER);
 
+        HBox headerBox = new HBox(450);
+        headerBox.setAlignment(Pos.CENTER);
+
         Label label = new Label("Shop - Acheter et Vendre");
         label.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        Button closeButton = new Button("✕");
+        closeButton.setStyle(
+                "-fx-background-color: transparent;" +
+                        "-fx-text-fill: #FF0000;" +
+                        "-fx-font-size: 24px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-padding: 0;"
+        );
+
+        headerBox.getChildren().addAll(label, closeButton);
 
         Label labelAchat = new Label("Acheter des tuiles");
         labelAchat.setStyle("-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;");
@@ -684,9 +728,6 @@ public class Shop extends PermanentTiles {
                     goldLabel.setText("Or : " + village.getGold());
                 }
                 refreshTiles();
-                System.out.println("Shop rafraîchi manuellement !");
-            } else {
-                System.out.println("Pas assez d'or pour rafraîchir le shop");
             }
         });
 
@@ -717,20 +758,8 @@ public class Shop extends PermanentTiles {
 
         VBox venteSection = creerSectionVente();
 
-        Button closeButton = new Button("✕");
-        closeButton.setStyle(
-                "-fx-background-color: transparent;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-size: 22px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-cursor: hand;"
-        );
-
-        StackPane.setAlignment(closeButton, Pos.TOP_RIGHT);
-        StackPane.setMargin(closeButton, new Insets(10, 10, 0, 0));
-
         mainContent.getChildren().addAll(
-                label,
+                headerBox,
                 labelAchat,
                 boutonsContainer,
                 refreshButton,
@@ -740,7 +769,7 @@ public class Shop extends PermanentTiles {
         );
 
         StackPane container = new StackPane();
-        container.getChildren().addAll(bg, mainContent, closeButton);
+        container.getChildren().addAll(bg, mainContent);
         container.setLayoutX(widthFinal);
         container.setLayoutY(height);
 

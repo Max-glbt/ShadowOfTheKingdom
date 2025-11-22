@@ -1,6 +1,7 @@
 package com.exemple;
 
 import com.exemple.menu.*;
+
 import com.exemple.GameMode.*;
 import com.exemple.GameMode.UiFight.*;
 import com.exemple.character.allies.*;
@@ -33,7 +34,6 @@ import java.util.ArrayList;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
-// Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -42,11 +42,11 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 
-// Import gameMode
 import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
 import com.exemple.tile.permanent.CityHall;
+import com.exemple.tile.production.TrainingGround;
 
 import com.exemple.GameMode.Village;
 import javafx.scene.media.Media;
@@ -80,6 +80,9 @@ public class Main extends Application {
     private CityHall cityHall;
     private MediaPlayer gestionMusicPlayer;
     private MediaPlayer combatMusicPlayer;
+    private TrainingGround trainingGroundInstance;
+
+    private StackPane currentOpenMenu = null;
 
     @Override
     public void start(Stage stage) {
@@ -95,12 +98,23 @@ public class Main extends Application {
         this.tavernInstance = new Tavern();
         this.tavernInstance.setVillage(village);
 
-        this.cityHall = new CityHall(village);
+        this.cityHall = new CityHall(village, null, this);
 
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
+
+        Tile tavernTile = grid.getCell(0,1).getTile();
+        if (tavernTile instanceof Tavern) {
+            this.tavernInstance = (Tavern) tavernTile;
+            this.tavernInstance.setVillage(village);
+        }
+
+        Tile cityHallTile = grid.getCell(0,0).getTile();
+        if (cityHallTile instanceof CityHall) {
+            this.cityHall = (CityHall) cityHallTile;
+        }
 
         victorySceneBuilder = new VictoryScene(this);
         defeatSceneBuilder = new DefeatScene(this);
@@ -111,6 +125,9 @@ public class Main extends Application {
 
         double windowWidth = Math.min(WIDTH, screenWidth * 0.9);
         double windowHeight = Math.min(HEIGHT, screenHeight * 0.9);
+
+        this.trainingGroundInstance = new TrainingGround();
+        this.trainingGroundInstance.setVillage(village);
 
         stage.setTitle("Shadow of the Kingdom");
         stage.setWidth(WIDTH);
@@ -148,17 +165,31 @@ public class Main extends Application {
         return scene;
     }
 
+    public void closeCurrentMenu() {
+        if (currentOpenMenu != null) {
+            StackPane mainContainer = (StackPane) sceneGestion.getRoot();
+            mainContainer.getChildren().remove(currentOpenMenu);
+            currentOpenMenu = null;
+            System.out.println("Menu précédent fermé");
+        }
+    }
 
-    public void afficherMenuTile(PermanentTiles tile) {
+    public void afficherMenuTile(Tile tile) {
+        closeCurrentMenu();
+
         StackPane mainContainer = (StackPane) sceneGestion.getRoot();
-
         StackPane menuOverlay = tile.MenuTile(0, 0);
 
+        currentOpenMenu = menuOverlay;
         mainContainer.getChildren().add(menuOverlay);
 
         menuOverlay.visibleProperty().addListener((obs, oldVal, newVal) -> {
             if (!newVal) {
                 mainContainer.getChildren().remove(menuOverlay);
+                if (currentOpenMenu == menuOverlay) {
+                    currentOpenMenu = null;
+                }
+                startTimers();
             }
         });
     }
@@ -178,10 +209,9 @@ public class Main extends Application {
         centerPane.getChildren().add(gridPane);
 
         gestionRoot = new BorderPane();
-        //Potentiel probleme
         gestionRoot.setCenter(gridPane);
         BorderPane.setMargin(gridPane, new Insets(90, 0, 0, 236));
-        
+
         StackPane inventoryContainer = new StackPane();
         inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
         gestionRoot.setBottom(inventoryContainer);
@@ -200,25 +230,28 @@ public class Main extends Application {
 
         scene.setOnKeyPressed(event -> {
             System.out.println("Touche appuyée: " + event.getCode());
-            if (event.getCode() == KeyCode.C) {
-                System.out.println("Touche C détectée !");
-                switchToFight();
-            } else if (event.getCode() == KeyCode.H) {
+            if (event.getCode() == KeyCode.T) {
                 openTavernMenu();
-            } else if (event.getCode() == KeyCode.K) {
+            } else if (event.getCode() == KeyCode.S) {
                 openShopMenu();
-            } else if (event.getCode() == KeyCode.I) {
+            } else if (event.getCode() == KeyCode.H) {
                 openHallMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
-                pauseOverlay.setVisible(!pauseOverlay.isVisible());
-                if (pauseOverlay.isVisible()) {
-                    game.pauseGame();
-                    grid.stopAllProduction();
-                    village.pauseWeekTimer();
+                if (currentOpenMenu != null) {
+                    closeCurrentMenu();
                 } else {
-                    game.resumeGame();
-                    grid.startAllProduction();
-                    village.startWeek();
+                    pauseOverlay.setVisible(!pauseOverlay.isVisible());
+                    if (pauseOverlay.isVisible()) {
+                        game.pauseGame();
+                        grid.stopAllProduction();
+                        village.pauseWeekTimer();
+                        stopTimers();
+                    } else {
+                        game.resumeGame();
+                        grid.startAllProduction();
+                        village.startWeek();
+                        startTimers();
+                    }
                 }
             }
         });
@@ -441,18 +474,55 @@ public class Main extends Application {
 
     public void openTavernMenu() {
         tavernInstance.setVillage(game.getVillage());
+        stopTimers();
         afficherMenuTile(tavernInstance);
+    }
+
+    public void openTrainingGroundMenu() {
+        trainingGroundInstance.setVillage(game.getVillage());
+        afficherMenuTile(trainingGroundInstance);
+    }
+
+    public void openTrainingGroundMenu(TrainingGround trainingGround) {
+        trainingGround.setVillage(game.getVillage());
+        afficherMenuTile(trainingGround);
     }
 
     public void openHallMenu() {
         tavernInstance.setVillage(game.getVillage());
+        stopTimers();
         afficherMenuTile(cityHall);
     }
 
+    public void openTeamManagementMenu() {
+        closeCurrentMenu();
+
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>();
+        for (com.exemple.character.Ally ally : village.getAllies()) {
+            if (!ally.isDead()) {
+                currentTeam.add(ally);
+            }
+        }
+
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
+
+        TeamManagementMenu teamManagementMenu = new TeamManagementMenu();
+        teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies);
+
+        Platform.runLater(() -> {
+            if (gestionRoot != null) {
+                StackPane inventoryContainer = new StackPane();
+                inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
+                gestionRoot.setBottom(inventoryContainer);
+            }
+        });
+    }
+
     public void switchToFight() {
-        initializeCombat();
+        closeCurrentMenu();
         grid.stopAllProduction();
-        primaryStage.setScene(sceneFight);
+        village.pauseWeekTimer();
+        openTeamManagementMenuBeforeFight();
     }
 
     public void switchToGestion() {
@@ -460,8 +530,7 @@ public class Main extends Application {
         startGestionMusic();
         primaryStage.setScene(sceneGestion);
         game.endCombat();
-        grid.startAllProduction();
-        village.startWeek();
+        startTimers();
     }
 
     public void switchToStartMenu() {
@@ -507,10 +576,53 @@ public class Main extends Application {
     public void refreshTileMenu() {
         if (gestionRoot != null) {
             StackPane inventoryContainer = new StackPane();
+            village.refreshInventoryMenu();
             inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
             gestionRoot.setBottom(inventoryContainer);
         }
     }
+
+    private void openTeamManagementMenuBeforeFight() {
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>();
+        for (com.exemple.character.Ally ally : village.getAllies()) {
+            if (!ally.isDead()) {
+                currentTeam.add(ally);
+            }
+        }
+
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
+
+        TeamManagementMenu teamManagementMenu = new TeamManagementMenu();
+
+        Runnable onConfirm = () -> {
+            java.util.List<com.exemple.character.Ally> updatedTeam = teamManagementMenu.getCurrentTeam();
+
+            System.out.println("=== Mise à jour de l'équipe du village ===");
+            System.out.println("Avant - Taille équipe village : " + village.getAllies().size());
+
+            village.getAllies().clear();
+
+            for (com.exemple.character.Ally ally : updatedTeam) {
+                if (!ally.isDead()) {
+                    village.getAllies().add(ally);
+                    System.out.println("  -> Ajouté au village : " + ally.getName());
+                }
+            }
+
+            System.out.println("Après - Taille équipe village : " + village.getAllies().size());
+            System.out.println("=== Fin mise à jour ===");
+
+            Platform.runLater(this::startCombat);
+        };
+
+        teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies, onConfirm);
+    }
+
+    private void startCombat() {
+        initializeCombat();
+        primaryStage.setScene(sceneFight);
+    }
+
 
     public void openShopMenu() {
         shopInstance.setVillage(game.getVillage());
@@ -518,7 +630,18 @@ public class Main extends Application {
         if (game.getVillage().getGoldLabel() != null) {
             shopInstance.setGoldLabel(game.getVillage().getGoldLabel());
         }
+        stopTimers();
         afficherMenuTile(shopInstance);
+    }
+
+    public void stopTimers(){
+        grid.stopAllProduction();
+        village.pauseWeekTimer();
+    }
+
+    public void startTimers(){
+        grid.startAllProduction();
+        village.startWeek();
     }
 
     public static void main(String[] args) {

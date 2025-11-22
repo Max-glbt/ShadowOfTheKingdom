@@ -4,18 +4,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 import com.exemple.GameMode.Village;
+import com.exemple.Main;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 
 public class CityHall extends PermanentTiles {
     private int lvl = 1;
     private int maxLvl = 5;
     private ArrayList<Integer> cost = new ArrayList<Integer>();
     private Village village;
+    private Main main;
+    private Button button;
 
     //--- Getters ---
     public int getLvl() {
@@ -28,6 +32,10 @@ public class CityHall extends PermanentTiles {
 
     public ArrayList<Integer> getCost() {
         return cost;
+    }
+
+    public void setVillage(Village village) {
+        this.village = village;
     }
     //--- End getters ---
 
@@ -43,8 +51,12 @@ public class CityHall extends PermanentTiles {
                 village.setWood(-cost.get(2));
                 village.setStone(-cost.get(3));
                 lvl++;
+                if (lvl == maxLvl) {
+                    main.switchToVictory();
+                }
                 setNewCost();
                 village.setTaxes();
+                button.setStyle("-fx-background-image: url('/assets/tiles/permanentTiles/cityHallN" + lvl + ".png'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
             }
         }
     }
@@ -59,10 +71,12 @@ public class CityHall extends PermanentTiles {
 
     }
 
-    public CityHall(Village village) {
+    public CityHall(Village village, Button button, Main main) {
         cost.addAll(Arrays.asList(100, 150, 150, 100));
         imagePath = "/assets/tiles/permanentTiles/cityHallN1.png";
         this.village = village;
+        this.button = button;
+        this.main = main;
     }
 
     @Override
