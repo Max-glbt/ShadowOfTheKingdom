@@ -8,6 +8,9 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import java.util.List;
 
+/**
+ * Classe pour mettre en surbrillance les alliés cliquables.
+ */
 public class HighlightAllies {
 
     /**

@@ -21,16 +21,27 @@ import java.util.Random;
 import java.util.ArrayList;
 import com.exemple.GameMode.Village;
 
+/**
+ * Classe représentant la scène de victoire.
+ * Affiche les récompenses et permet de retourner au mode gestion.
+ */
 public class VictoryScene {
 
     private Main mainApp;
     private Scene scene;
     private ArrayList<Tile> rewardTiles;
 
+    /**
+     * Constructeur de la scène de victoire.
+     * @param mainApp L'application principale
+     */
     public VictoryScene(Main mainApp) {
         this.mainApp = mainApp;
     }
 
+    /**
+     * Construit la scène de victoire.
+     */
     public void buildScene() {
         StackPane root = new StackPane();
         resetStatsAllies();
@@ -88,6 +99,9 @@ public class VictoryScene {
         scene = new Scene(root, 1280, 720);
     }
 
+    /**
+     * Génère des récompenses aléatoires.
+     */
     private void generateRandomRewards() {
         rewardTiles = new ArrayList<>();
         Random random = new Random();
@@ -115,6 +129,9 @@ public class VictoryScene {
         }
     }
 
+    /**
+     * Réinitialise les statistiques des alliés.
+     */
     private void resetStatsAllies(){
         System.out.println("=== RESET STATS DEBUG ===");
         for (int i = 0; i < mainApp.getGame().getVillage().getAllies().size(); i++) {
@@ -126,12 +143,18 @@ public class VictoryScene {
         System.out.println("=== FIN RESET ===");
     }
 
+    /**
+     * Ajoute de l'expérience aux alliés.
+     */
     private void addExperienceAllies(){
         for (int i = 0; i < mainApp.getGame().getVillage().getAllies().size(); i++) {
             mainApp.getGame().getVillage().getAllies().get(i).setExp(70);
         }
     }
 
+    /**
+     * Ajoute les récompenses à l'inventaire.
+     */
     private void addRewardsToInventory() {
         Village village = mainApp.getGame().getVillage();
         if (village != null) {
@@ -143,6 +166,10 @@ public class VictoryScene {
         village.setGold(village.getGold() + 100);
     }
 
+    /**
+     * Récupère la scène.
+     * @return La scène de victoire
+     */
     public Scene getScene() {
         buildScene();
         return scene;

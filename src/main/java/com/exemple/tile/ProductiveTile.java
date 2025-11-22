@@ -11,6 +11,10 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.application.Platform;
 
+/**
+ * Classe abstraite représentant une tuile productive.
+ * Les tuiles productives génèrent des ressources au fil du temps.
+ */
 public abstract class ProductiveTile extends Tile {
     protected int production;
     protected ArrayList<Integer> cost = new ArrayList<Integer>();
@@ -28,6 +32,14 @@ public abstract class ProductiveTile extends Tile {
     protected Village village;
     protected Cell cellAttributed;
 
+    /**
+     * Constructeur d'une tuile productive.
+     * @param production Quantité de ressources produites
+     * @param cost Coût de production [eau, nourriture, bois]
+     * @param price Prix d'achat
+     * @param durability Durabilité de la tuile
+     * @param name Nom de la tuile
+     */
     public ProductiveTile(int production, ArrayList<Integer> cost, int price, int durability, String name) {
         this.production = production;
         this.cost = cost;
@@ -36,27 +48,51 @@ public abstract class ProductiveTile extends Tile {
         this.name = name;
     }
 
-    //--- Getters ---
+    /**
+     * Récupère la production.
+     * @return La quantité produite
+     */
     public int getProduction() {
         return production;
     }
+    /**
+     * Récupère le coût de production.
+     * @return La liste des coûts
+     */
     public ArrayList<Integer> getCost() {
         return cost;
     }
+    /**
+     * Récupère le prix.
+     * @return Le prix
+     */
     public int getPrice() {
         return price;
     }
+    /**
+     * Récupère la durabilité.
+     * @return La durabilité restante
+     */
     public int getDurability() {
         return durability;
     }
+    /**
+     * Vérifie si la tuile produit.
+     * @return true si en production, false sinon
+     */
     public boolean getIsProducing() {
         return isProducing;
     }
+    /**
+     * Vérifie si la production est en pause.
+     * @return true si en pause, false sinon
+     */
     public boolean getIsPaused() {
         return isPaused;
     }
-    //--- Fin Getters ---
-
+    /**
+     * Obtient les ressources produites et consomme les ressources nécessaires.
+     */
     @Override
     public void getRessources(){
         synchronized (village) {
@@ -71,6 +107,13 @@ public abstract class ProductiveTile extends Tile {
     @Override
     public abstract StackPane MenuTile(double widthFinal, double height);
 
+    /**
+     * Crée un fond d'image pour le menu.
+     * @param imagePath Chemin de l'image
+     * @param width Largeur
+     * @param height Hauteur
+     * @return Le rectangle avec l'image de fond
+     */
     protected Rectangle createBackground(String imagePath, double width, double height) {
         Image image = new Image(getClass().getResource(imagePath).toExternalForm());
         Rectangle menuBackground = new Rectangle(width, height);
@@ -81,6 +124,9 @@ public abstract class ProductiveTile extends Tile {
         return menuBackground;
     }
 
+    /**
+     * Démarre la production de ressources.
+     */
     public void startProduction() {
         if (!isProducing || isPaused) {
             if (productionTimer != null) {
@@ -126,6 +172,9 @@ public abstract class ProductiveTile extends Tile {
         }
     }
 
+    /**
+     * Arrête temporairement la production.
+     */
     public void stopProduction() {
         if (isProducing && !isPaused) {
             isPaused = true;
@@ -137,6 +186,9 @@ public abstract class ProductiveTile extends Tile {
         }
     }
 
+    /**
+     * Force l'arrêt complet de la production.
+     */
     public void forceStopProduction() {
         if (productionTimer != null) {
             productionTimer.cancel();
@@ -154,6 +206,9 @@ public abstract class ProductiveTile extends Tile {
         System.out.println("Production stopped for " + name);
     }
 
+    /**
+     * Supprime la tuile de la grille.
+     */
     public void deleteTile() {
         if (productionTimer != null) {
             productionTimer.cancel();
@@ -167,6 +222,10 @@ public abstract class ProductiveTile extends Tile {
         cellAttributed.removeTile();
     }
 
+    /**
+     * Réduit la durabilité de la tuile.
+     * @param durabilityLoose La quantité de durabilité perdue
+     */
     public void diminishDurability(int durabilityLoose) {
         durability-= durabilityLoose;
         if (durability <= 0) {
@@ -174,14 +233,26 @@ public abstract class ProductiveTile extends Tile {
         }
     }
 
+    /**
+     * Définit le village associé.
+     * @param village Le village
+     */
     public void setVillage(Village village) {
         this.village = village;
     }
 
+    /**
+     * Définit la cellule associée.
+     * @param cell La cellule
+     */
     public void setCellAttributed(Cell cell) {
         this.cellAttributed = cell;
     }
 
+    /**
+     * Calcule la progression de la production.
+     * @return La progression entre 0.0 et 1.0
+     */
     public double getProductionProgress() {
         if (!isProducing || isPaused) {
             return lastProgress;
@@ -195,6 +266,10 @@ public abstract class ProductiveTile extends Tile {
         return Math.min(progress, 1.0);
     }
 
+    /**
+     * Vérifie si le village a assez de ressources.
+     * @return true si suffisant, false sinon
+     */
     private boolean hasEnoughResources() {
         if (village == null) return true;
         synchronized (village) {

@@ -10,6 +10,9 @@ import com.exemple.GameMode.fightTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe pour afficher le tchat des actions de combat.
+ */
 public class DisplayActionTchat {
 
     private Group combatRoot;
@@ -24,6 +27,10 @@ public class DisplayActionTchat {
     private static final int LINE_HEIGHT = 15;
     private static final int FONT_SIZE = 9;
 
+    /**
+     * Constructeur.
+     * @param combatRoot Le groupe racine du combat
+     */
     public DisplayActionTchat(Group combatRoot) {
         this.combatRoot = combatRoot;
         createTchatPanel();
@@ -41,6 +48,10 @@ public class DisplayActionTchat {
         combatRoot.getChildren().add(tchatPanel);
     }
 
+    /**
+     * Ajoute un message au tchat.
+     * @param text Le message à ajouter
+     */
     public void addMessage(String text) {
         tchatMessages.add(text);
 
@@ -72,11 +83,17 @@ public class DisplayActionTchat {
         }
     }
 
+    /**
+     * Efface tous les messages.
+     */
     public void clearMessages() {
         tchatMessages.clear();
         refreshDisplay();
     }
 
+    /**
+     * Cache le tchat.
+     */
     public void hide() {
         tchatPanel.getChildren().clear();
         tchatPanel.setVisible(false);

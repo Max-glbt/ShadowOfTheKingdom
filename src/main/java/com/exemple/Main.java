@@ -53,6 +53,10 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
 
+/**
+ * Classe principale de l'application Shadow of the Kingdom.
+ * Gère l'interface JavaFX, les scènes de jeu et les transitions entre les différents modes.
+ */
 public class Main extends Application {
 
     private static final int WIDTH = 1280;
@@ -84,6 +88,11 @@ public class Main extends Application {
 
     private StackPane currentOpenMenu = null;
 
+    /**
+     * Point d'entrée de l'application JavaFX.
+     * Initialise toutes les scènes et composants du jeu.
+     * @param stage La fenêtre principale de l'application
+     */
     @Override
     public void start(Stage stage) {
         this.primaryStage = stage;
@@ -137,6 +146,10 @@ public class Main extends Application {
         stage.show();
     }
 
+    /**
+     * Construit la scène du menu principal.
+     * @return La scène du menu principal
+     */
     private Scene buildMainMenuScene() {
         ImageView background = new ImageView(new Image("/assets/MenuStart.png"));
         background.setPreserveRatio(false);
@@ -165,6 +178,9 @@ public class Main extends Application {
         return scene;
     }
 
+    /**
+     * Ferme le menu actuellement ouvert.
+     */
     public void closeCurrentMenu() {
         if (currentOpenMenu != null) {
             StackPane mainContainer = (StackPane) sceneGestion.getRoot();
@@ -174,6 +190,10 @@ public class Main extends Application {
         }
     }
 
+    /**
+     * Affiche le menu d'une tuile spécifique.
+     * @param tile La tuile dont le menu doit être affiché
+     */
     public void afficherMenuTile(Tile tile) {
         closeCurrentMenu();
 
@@ -194,6 +214,10 @@ public class Main extends Application {
         });
     }
 
+    /**
+     * Construit la scène de gestion du village.
+     * @return La scène de gestion
+     */
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
         background.setFitWidth(WIDTH);
@@ -261,6 +285,10 @@ public class Main extends Application {
         return scene;
     }
 
+    /**
+     * Construit la scène de combat.
+     * @return La scène de combat
+     */
     private Scene buildCombatScene() {
         combatRoot = new Group();
 
@@ -291,6 +319,10 @@ public class Main extends Application {
         return scene;
     }
 
+    /**
+     * Crée l'overlay du menu pause.
+     * @return Le conteneur du menu pause
+     */
     private StackPane createPauseOverlay() {
 
         Rectangle darkOverlay = new Rectangle();
@@ -323,9 +355,22 @@ public class Main extends Application {
         return pauseContainer;
     }
 
+    /**
+     * Initialise le système de combat avec les ennemis et les alliés.
+     */
     private void initializeCombat() {
         if (combatLogic != null) {
             cleanupCombat();
+        }
+
+        // S'assurer que le fond d'écran est présent
+        if (!combatRoot.getChildren().contains(combatBackground)) {
+            combatBackground = new ImageView(new Image("/assets/scene2DFight.png"));
+            combatBackground.setFitWidth(1300);
+            combatBackground.setFitHeight(HEIGHT);
+            combatBackground.setPreserveRatio(false);
+            combatBackground.setSmooth(true);
+            combatRoot.getChildren().add(0, combatBackground); // Ajouter en position 0 pour qu'il soit en arrière-plan
         }
 
         combatLogic = new fightTime();
@@ -373,6 +418,9 @@ public class Main extends Application {
         displayTurn = new DisplayTurn(combatRoot, combatLogic);
     }
 
+    /**
+     * Démarre la musique de la scène de gestion.
+     */
     private void startGestionMusic() {
         stopCombatMusic();
 
@@ -386,28 +434,43 @@ public class Main extends Application {
         gestionMusicPlayer.play();
     }
 
+    /**
+     * Arrête la musique de la scène de gestion.
+     */
     private void stopGestionMusic() {
         if (gestionMusicPlayer != null) {
             gestionMusicPlayer.stop();
         }
     }
 
+    /**
+     * Arrête la musique de combat.
+     */
     private void stopCombatMusic() {
         if (combatMusicPlayer != null) {
             combatMusicPlayer.stop();
         }
     }
 
+    /**
+     * Bascule vers la scène de victoire.
+     */
     public void switchToVictory() {
         cleanupCombat();
         primaryStage.setScene(victorySceneBuilder.getScene());
     }
 
+    /**
+     * Bascule vers la scène de défaite.
+     */
     public void switchToDefeat() {
         cleanupCombat();
         primaryStage.setScene(defeatSceneBuilder.getScene());
     }
 
+    /**
+     * Nettoie tous les éléments du combat.
+     */
     private void cleanupCombat() {
         if (combatRoot != null) {
             combatRoot.getChildren().clear();
@@ -445,19 +508,24 @@ public class Main extends Application {
         }
     }
 
+    /**
+     * Met à jour l'état du combat et passe au tour suivant.
+     */
     public void updateCombat() {
         combatLogic.nextTurn();
         spritesDisplay.displaySprites();
 
         PauseTransition pause = new PauseTransition(Duration.seconds(1.3));
         pause.setOnFinished(event -> {
-            indicatorTurnUpdate.updateTurnIndicator();
+            if (indicatorTurnUpdate != null) {
+                indicatorTurnUpdate.updateTurnIndicator();
+            }
 
             if (displayTurn != null) {
                 displayTurn.updateDisplay();
             }
 
-            if (combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
+            if (combatLogic != null && combatLogic.getCombatState() == fightTime.CombatState.ENEMY_TURN) {
                 combatLogic.autoPlayEnemyTurn();
             }
 
@@ -468,28 +536,44 @@ public class Main extends Application {
         pause.play();
     }
 
+    /**
+     * Ouvre le menu de la taverne.
+     */
     public void openTavernMenu() {
         tavernInstance.setVillage(game.getVillage());
         stopTimers();
         afficherMenuTile(tavernInstance);
     }
 
+    /**
+     * Ouvre le menu du terrain d'entraînement.
+     */
     public void openTrainingGroundMenu() {
         trainingGroundInstance.setVillage(game.getVillage());
         afficherMenuTile(trainingGroundInstance);
     }
 
+    /**
+     * Ouvre le menu d'un terrain d'entraînement spécifique.
+     * @param trainingGround Le terrain d'entraînement à ouvrir
+     */
     public void openTrainingGroundMenu(TrainingGround trainingGround) {
         trainingGround.setVillage(game.getVillage());
         afficherMenuTile(trainingGround);
     }
 
+    /**
+     * Ouvre le menu de l'hôtel de ville.
+     */
     public void openHallMenu() {
         tavernInstance.setVillage(game.getVillage());
         stopTimers();
         afficherMenuTile(cityHall);
     }
 
+    /**
+     * Ouvre le menu de gestion d'équipe.
+     */
     public void openTeamManagementMenu() {
         closeCurrentMenu();
 
@@ -514,6 +598,9 @@ public class Main extends Application {
         });
     }
 
+    /**
+     * Bascule vers le mode combat.
+     */
     public void switchToFight() {
         closeCurrentMenu();
         grid.stopAllProduction();
@@ -521,6 +608,9 @@ public class Main extends Application {
         openTeamManagementMenuBeforeFight();
     }
 
+    /**
+     * Bascule vers le mode gestion du village.
+     */
     public void switchToGestion() {
         stopCombatMusic();
         startGestionMusic();
@@ -529,11 +619,17 @@ public class Main extends Application {
         startTimers();
     }
 
+    /**
+     * Bascule vers le menu de démarrage.
+     */
     public void switchToStartMenu() {
         primaryStage.setScene(sceneMainMenu);
         game.startScene();
     }
 
+    /**
+     * Réinitialise complètement le jeu.
+     */
     public void resetGame() {
         stopGestionMusic();
         stopCombatMusic();
@@ -565,10 +661,17 @@ public class Main extends Application {
         System.out.println("Jeu réinitialisé");
     }
 
+    /**
+     * Récupère l'instance du jeu.
+     * @return L'instance du jeu
+     */
     public Game getGame() {
         return game;
     }
 
+    /**
+     * Rafraîchit le menu des tuiles.
+     */
     public void refreshTileMenu() {
         if (gestionRoot != null) {
             StackPane inventoryContainer = new StackPane();
@@ -578,6 +681,9 @@ public class Main extends Application {
         }
     }
 
+    /**
+     * Ouvre le menu de gestion d'équipe avant un combat.
+     */
     private void openTeamManagementMenuBeforeFight() {
         java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>();
         for (com.exemple.character.Ally ally : village.getAllies()) {
@@ -614,12 +720,18 @@ public class Main extends Application {
         teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies, onConfirm);
     }
 
+    /**
+     * Démarre le combat.
+     */
     private void startCombat() {
         initializeCombat();
         primaryStage.setScene(sceneFight);
     }
 
 
+    /**
+     * Ouvre le menu de la boutique.
+     */
     public void openShopMenu() {
         shopInstance.setVillage(game.getVillage());
         shopInstance.setMain(this);
@@ -630,16 +742,26 @@ public class Main extends Application {
         afficherMenuTile(shopInstance);
     }
 
+    /**
+     * Arrête tous les timers du jeu.
+     */
     public void stopTimers(){
         grid.stopAllProduction();
         village.pauseWeekTimer();
     }
 
+    /**
+     * Démarre tous les timers du jeu.
+     */
     public void startTimers(){
         grid.startAllProduction();
         village.startWeek();
     }
 
+    /**
+     * Point d'entrée principal de l'application.
+     * @param args Arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         launch(args);
     }

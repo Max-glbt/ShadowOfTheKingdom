@@ -11,11 +11,19 @@ import com.exemple.character.Character;
 import com.exemple.character.Ally;
 import java.util.List;
 
+/**
+ * Classe pour afficher l'ordre des tours de combat.
+ */
 public class DisplayTurn {
 
     private Group turnPanel;
     private fightTime combatLogic;
 
+    /**
+     * Constructeur.
+     * @param combatRoot Le groupe racine du combat
+     * @param combatLogic La logique de combat
+     */
     public DisplayTurn(Group combatRoot, fightTime combatLogic) {
         this.combatLogic = combatLogic;
         this.turnPanel = new Group();
@@ -23,6 +31,9 @@ public class DisplayTurn {
         updateDisplay();
     }
 
+    /**
+     * Met à jour l'affichage de l'ordre des tours.
+     */
     public void updateDisplay() {
         turnPanel.getChildren().clear();
         turnPanel.setVisible(true);
@@ -61,6 +72,9 @@ public class DisplayTurn {
 
     }
 
+    /**
+     * Cache l'affichage.
+     */
     public void hide() {
         turnPanel.getChildren().clear();
         turnPanel.setVisible(false);

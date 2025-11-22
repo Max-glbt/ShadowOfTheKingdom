@@ -13,6 +13,9 @@ import com.exemple.character.Ennemies;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe pour afficher les sprites des personnages en combat.
+ */
 public class SpritesDisplay {
 
     private fightTime combatLogic;
@@ -23,6 +26,11 @@ public class SpritesDisplay {
     private List<Text> enemyTexts = new ArrayList<>();
     private DisplayCurrentInfoAlly displayInfoAlly;
 
+    /**
+     * Constructeur.
+     * @param combatLogic La logique de combat
+     * @param combatRoot Le groupe racine du combat
+     */
     public SpritesDisplay(fightTime combatLogic, Group combatRoot) {
         this.combatLogic = combatLogic;
         this.combatRoot = combatRoot;
@@ -32,6 +40,9 @@ public class SpritesDisplay {
         this.displayInfoAlly = displayInfoAlly;
     }
 
+    /**
+     * Affiche tous les sprites des personnages.
+     */
     public void displaySprites() {
 
         hide();
@@ -115,6 +126,9 @@ public class SpritesDisplay {
         return enemyTexts;
     }
 
+    /**
+     * Cache tous les sprites.
+     */
     public void hide(){
         for (ImageView sprite : allySprites) {
             combatRoot.getChildren().remove(sprite);
@@ -134,7 +148,11 @@ public class SpritesDisplay {
         enemyTexts.clear();
     }
 
-    /** Récupère la position d'un personnage pour afficher les dégâts **/
+    /**
+     * Récupère la position X d'un personnage.
+     * @param character Le personnage
+     * @return La position X
+     */
     public int getCharacterX(com.exemple.character.Character character) {
         List<Ally> allies = combatLogic.getPlayerTeam();
         for (int i = 0; i < allies.size(); i++) {

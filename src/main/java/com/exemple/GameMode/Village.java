@@ -33,6 +33,10 @@ import com.exemple.Main;
 import com.exemple.character.Ally;
 import com.exemple.character.allies.*;
 
+/**
+ * Classe représentant le village du joueur.
+ * Gère les ressources, les alliés, l'inventaire et le cycle des semaines.
+ */
 public class Village {
     private int water = 0;
     private int food = 0;
@@ -311,6 +315,10 @@ public class Village {
         }
     }
 
+    /**
+     * Constructeur du village.
+     * @param main L'application principale
+     */
     public Village(Main main){
         this.main = main;
         taxes.addAll(Arrays.asList(100,150,150,0));
@@ -330,6 +338,9 @@ public class Village {
         addInventory(new WheatField());
     }
 
+    /**
+     * Initialise la barre de ressources.
+     */
     public void initRessourceBar(){
         ressourceBar.setPadding(new Insets(5));
         ressourceBar.setStyle("-fx-background-color: #404040; -fx-border-color: gold; -fx-border-width: 2;");
@@ -431,6 +442,10 @@ public class Village {
         ressourceBar.getChildren().addAll(weekLabel, weekProgressBar);
     }
 
+    /**
+     * Consomme des ressources.
+     * @param ressources Liste des ressources à consommer
+     */
     public void consumeRessources(ArrayList<Integer> ressources){
         if (ressources.size() >= 4) {
             setWater(-ressources.get(0));
@@ -442,6 +457,9 @@ public class Village {
         }
     }
 
+    /**
+     * Démarre le cycle d'une semaine.
+     */
     public void startWeek(){
         if (!isTimePassing || isPaused) {
             if (weekTimer != null) {
@@ -479,6 +497,9 @@ public class Village {
         }
     }
 
+    /**
+     * Termine la semaine et déclenche le paiement des taxes.
+     */
     public void endWeek(){
         if (weekTimer != null) {
             weekTimer.cancel();
@@ -498,6 +519,9 @@ public class Village {
         }
     }
 
+    /**
+     * Met en pause le timer de la semaine.
+     */
     public void pauseWeekTimer() {
         if (isTimePassing && !isPaused) {
             isPaused = true;
@@ -509,6 +533,9 @@ public class Village {
         }
     }
 
+    /**
+     * Paie les taxes hebdomadaires.
+     */
     public void payTaxes(){
         if (water - taxes.get(0) < 0){
             water = 0;

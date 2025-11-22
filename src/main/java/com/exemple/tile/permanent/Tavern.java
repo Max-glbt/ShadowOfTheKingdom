@@ -22,6 +22,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Tuile permanente représentant la taverne.
+ * Permet de recruter de nouveaux alliés.
+ */
 public class Tavern extends PermanentTiles {
     private List<Class<? extends Ally>> tousLesPersonnages;
     private List<Ally> personnagesActuels;
@@ -31,6 +35,9 @@ public class Tavern extends PermanentTiles {
     private Label goldLabel;
     private int lastRefreshWeek = -1;
 
+    /**
+     * Constructeur de la taverne.
+     */
     public Tavern() {
         super();
         imagePath = "/assets/tiles/permanentTiles/tavern.png";
@@ -46,6 +53,10 @@ public class Tavern extends PermanentTiles {
         personnagesActuels = new ArrayList<>();
     }
 
+    /**
+     * Définit le village associé.
+     * @param village Le village
+     */
     public void setVillage(Village village) {
         this.village = village;
     }
@@ -64,6 +75,9 @@ public class Tavern extends PermanentTiles {
         }
     }
 
+    /**
+     * Rafraîchit les personnages disponibles.
+     */
     public void refreshPerso() {
         personnagesActuels = randomPersonnages();
         if (village != null) {
@@ -72,6 +86,10 @@ public class Tavern extends PermanentTiles {
         afficherPersonnages();
     }
 
+    /**
+     * Génère une liste aléatoire de personnages.
+     * @return La liste de personnages
+     */
     public List<Ally> randomPersonnages() {
         List<Ally> personnages = new ArrayList<>();
         List<Class<? extends Ally>> copie = new ArrayList<>(tousLesPersonnages);

@@ -5,8 +5,16 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant un soigneur.
+ * Spécialisé dans les soins et le support d'équipe.
+ */
 public class Healer extends Ally{
 
+    /**
+     * Constructeur de la classe Healer.
+     * @param level Le niveau initial du soigneur
+     */
     public Healer(int level){
         super(
                 "Healer", // name
@@ -28,6 +36,9 @@ public class Healer extends Ally{
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;

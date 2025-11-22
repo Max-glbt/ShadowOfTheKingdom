@@ -21,6 +21,10 @@ import javafx.scene.paint.ImagePattern;
 
 import java.util.*;
 
+/**
+ * Tuile permanente représentant la boutique.
+ * Permet d'acheter et vendre des tuiles et des ressources.
+ */
 public class Shop extends PermanentTiles {
 
     private List<Class<? extends ProductiveTile>> TilesDispo;
@@ -45,6 +49,9 @@ public class Shop extends PermanentTiles {
 
     private String backgroundImage;
 
+    /**
+     * Constructeur de la boutique.
+     */
     public Shop() {
         imagePath = "/assets/tiles/permanentTiles/shop.png";
         backgroundImage = "/assets/ShopBackground.png";
@@ -65,6 +72,10 @@ public class Shop extends PermanentTiles {
         return backgroundImage;
     }
 
+    /**
+     * Définit le village associé.
+     * @param village Le village
+     */
     public void setVillage(Village village) {
         this.village = village;
     }
@@ -73,6 +84,10 @@ public class Shop extends PermanentTiles {
         this.goldLabel = goldLabel;
     }
 
+    /**
+     * Définit la référence vers Main.
+     * @param main L'application principale
+     */
     public void setMain(Main main) {
         this.main = main;
     }
@@ -94,6 +109,10 @@ public class Shop extends PermanentTiles {
         }
     }
 
+    /**
+     * Génère une liste aléatoire de tuiles à vendre.
+     * @return La liste de tuiles
+     */
     public List<ProductiveTile> randomTiles() {
         List<ProductiveTile> tiles = new ArrayList<>();
         List<Class<? extends ProductiveTile>> copie = new ArrayList<>(TilesDispo);
@@ -110,6 +129,9 @@ public class Shop extends PermanentTiles {
         return tiles;
     }
 
+    /**
+     * Rafraîchit les tuiles disponibles dans la boutique.
+     */
     public void refreshTiles() {
         TilesActuel = randomTiles();
 
@@ -373,6 +395,10 @@ public class Shop extends PermanentTiles {
         }
     }
 
+    /**
+     * Active le mode vente de tuiles.
+     * @param mainContainer Le conteneur principal
+     */
     public void activerModeVente(StackPane mainContainer) {
         if (village == null) {
             System.out.println("Village non défini");

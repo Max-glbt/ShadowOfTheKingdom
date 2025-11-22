@@ -24,20 +24,35 @@ import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.application.Platform;
 
+/**
+ * Tuile représentant un terrain d'entraînement.
+ * Permet d'entraîner un allié pour lui faire gagner de l'expérience.
+ */
 public class TrainingGround extends ProductiveTile {
 
     private Ally allyInTraining;
     private Ally selectedAlly;
 
+    /**
+     * Constructeur du terrain d'entraînement.
+     */
     public TrainingGround() {
         super(0, new ArrayList<>(Arrays.asList(0, 0, 0, 0)), 40, 0, "TrainingGround");
         imagePath = "/assets/tiles/productiveTiles/trainingGround.png";
     }
 
+    /**
+     * Définit le village associé.
+     * @param village Le village
+     */
     public void setVillage(Village village) {
         this.village = village;
     }
 
+    /**
+     * Place un allié en entraînement.
+     * @param ally L'allié à entraîner
+     */
     public void setAllyInTraining(Ally ally) {
         this.allyInTraining = ally;
         ally.setIsTraining(true);
@@ -57,6 +72,9 @@ public class TrainingGround extends ProductiveTile {
         startProduction();
     }
 
+    /**
+     * Retire l'allié en entraînement.
+     */
     public void removeAllyInTraining() {
         if (allyInTraining != null) {
             allyInTraining.setIsTraining(false);
@@ -69,6 +87,10 @@ public class TrainingGround extends ProductiveTile {
         }
     }
 
+    /**
+     * Récupère le nom de l'allié en entraînement.
+     * @return Le nom ou null
+     */
     public String getAllyName() {
         if (allyInTraining == null) {
             return null;
@@ -76,6 +98,9 @@ public class TrainingGround extends ProductiveTile {
         return allyInTraining.getName();
     }
 
+    /**
+     * Donne de l'expérience à l'allié en entraînement.
+     */
     public void giveExp() {
         if (allyInTraining != null) {
             int currentExp = allyInTraining.getExp();
@@ -86,6 +111,9 @@ public class TrainingGround extends ProductiveTile {
         }
     }
 
+    /**
+     * Arrête complètement la production.
+     */
     public void stopTotallyProduction() {
         if (productionTimer != null) {
             productionTimer.cancel();
