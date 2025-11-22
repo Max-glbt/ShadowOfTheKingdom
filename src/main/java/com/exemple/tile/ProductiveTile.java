@@ -90,7 +90,6 @@ public abstract class ProductiveTile extends Tile {
                 resourceCheckTimer.cancel();
             }
             isProducing = true;
-            isPaused = false;
 
             long delay = productionCycle;
             if (isPaused && pauseTime > 0 && productionStartTime > 0) {
@@ -100,8 +99,6 @@ public abstract class ProductiveTile extends Tile {
             } else {
                 productionStartTime = System.currentTimeMillis();
             }
-
-            productionStartTime = System.currentTimeMillis() - (productionCycle - delay);
 
             isPaused = false;
             pauseTime = 0;
@@ -114,18 +111,19 @@ public abstract class ProductiveTile extends Tile {
                     getRessources();
                 }
             }, delay, productionCycle);
-        }
-        resourceCheckTimer = new Timer();
-        resourceCheckTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                if (!hasEnoughResources()) {
-                    stopProduction();
-                } else if (isPaused && hasEnoughResources()) {
-                    startProduction();
+
+            resourceCheckTimer = new Timer();
+            resourceCheckTimer.scheduleAtFixedRate(new TimerTask() {
+                @Override
+                public void run() {
+                    if (!hasEnoughResources()) {
+                        stopProduction();
+                    } else if (isPaused && hasEnoughResources()) {
+                        startProduction();
+                    }
                 }
-            }
-        }, 10, 10);
+            }, 10, 10);
+        }
     }
 
     public void stopProduction() {
@@ -148,8 +146,10 @@ public abstract class ProductiveTile extends Tile {
             resourceCheckTimer.cancel();
             resourceCheckTimer = null;
         }
-        isPaused = true;
-        pauseTime = System.currentTimeMillis();
+        if (isProducing) {
+            isPaused = true;
+            pauseTime = System.currentTimeMillis();
+        }
 
         System.out.println("Production stopped for " + name);
     }
