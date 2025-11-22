@@ -74,7 +74,6 @@ public class Village {
     private Label woodTaxLabel = new Label("0");
     private Label stoneTaxLabel = new Label("0");
 
-    private Label weekLabel = new Label("Semaine : 1");
     // Variables to display week progress
     private Label weekLabel = new Label("Semaine : 1 | Retards de paiement : 0");
     private ProgressBar weekProgressBar = new ProgressBar(0);

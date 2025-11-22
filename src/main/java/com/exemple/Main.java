@@ -94,17 +94,12 @@ public class Main extends Application {
         this.tavernInstance = new Tavern();
         this.tavernInstance.setVillage(village);
 
-        this.cityHall = new CityHall(village);
+        this.cityHall = new CityHall(village, null, this);
+
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
         sceneFight = buildCombatScene();
-
-        Tile shopTile = grid.getCell(0,2).getTile();
-        if (shopTile instanceof Shop) {
-            this.shopInstance = (Shop) shopTile;
-            this.shopInstance.setMain(this);
-        }
 
         Tile tavernTile = grid.getCell(0,1).getTile();
         if (tavernTile instanceof Tavern) {
@@ -250,16 +245,15 @@ public class Main extends Application {
                         grid.stopAllProduction();
                         village.pauseWeekTimer();
                         stopTimers();
-
                     } else {
                         game.resumeGame();
                         grid.startAllProduction();
                         village.startWeek();
                         startTimers();
-
                     }
+                }
             }
-        });
+        });  // CORRECTION : Ajout de la parenthèse et accolade manquantes
 
         mainContainer.setFocusTraversable(true);
         scene.setOnMouseClicked(e -> mainContainer.requestFocus());
@@ -342,7 +336,19 @@ public class Main extends Application {
         combatMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         combatMusicPlayer.play();
 
+        System.out.println("=== Initialisation du combat ===");
+        System.out.println("Alliés dans l'équipe du village : " + village.getAllies().size());
+        for (com.exemple.character.Ally ally : village.getAllies()) {
+            System.out.println("  - " + ally.getName() + " (mort: " + ally.isDead() + ")");
+        }
+
         combatLogic.setPLayerTeam(village.getAllies());
+
+        System.out.println("Alliés dans l'équipe de combat : " + combatLogic.getPlayerTeam().size());
+        for (com.exemple.character.Ally ally : combatLogic.getPlayerTeam()) {
+            System.out.println("  - " + ally.getName());
+        }
+        System.out.println("=== Fin initialisation ===");
 
         int Week = village.getWeek();
         combatLogic.getEnnemiesList()
@@ -515,14 +521,20 @@ public class Main extends Application {
         Runnable onConfirm = () -> {
             java.util.List<com.exemple.character.Ally> updatedTeam = teamManagementMenu.getCurrentTeam();
 
+            System.out.println("=== Mise à jour de l'équipe du village ===");
+            System.out.println("Avant - Taille équipe village : " + village.getAllies().size());
 
             village.getAllies().clear();
 
             for (com.exemple.character.Ally ally : updatedTeam) {
                 if (!ally.isDead()) {
                     village.getAllies().add(ally);
+                    System.out.println("  -> Ajouté au village : " + ally.getName());
                 }
             }
+
+            System.out.println("Après - Taille équipe village : " + village.getAllies().size());
+            System.out.println("=== Fin mise à jour ===");
 
             Platform.runLater(this::startCombat);
         };
