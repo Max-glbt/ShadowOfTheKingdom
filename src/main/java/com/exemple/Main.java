@@ -31,7 +31,6 @@ import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import com.exemple.tile.production.Forest;
 
-// Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -40,7 +39,6 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
 
-// Import gameMode
 import com.exemple.tile.permanent.Shop;
 import com.exemple.GameMode.*;
 import com.exemple.tile.permanent.Tavern;
@@ -80,6 +78,8 @@ public class Main extends Application {
     private MediaPlayer combatMusicPlayer;
     private TrainingGround trainingGroundInstance;
     private TeamManagementMenu teamManagementMenu;
+
+    private StackPane currentOpenMenu = null;
 
     @Override
     public void start(Stage stage) {
@@ -155,17 +155,30 @@ public class Main extends Application {
         return scene;
     }
 
+    public void closeCurrentMenu() {
+        if (currentOpenMenu != null) {
+            StackPane mainContainer = (StackPane) sceneGestion.getRoot();
+            mainContainer.getChildren().remove(currentOpenMenu);
+            currentOpenMenu = null;
+            System.out.println("Menu précédent fermé");
+        }
+    }
 
     public void afficherMenuTile(Tile tile) {
-        StackPane mainContainer = (StackPane) sceneGestion.getRoot();
+        closeCurrentMenu();
 
+        StackPane mainContainer = (StackPane) sceneGestion.getRoot();
         StackPane menuOverlay = tile.MenuTile(0, 0);
 
+        currentOpenMenu = menuOverlay;
         mainContainer.getChildren().add(menuOverlay);
 
         menuOverlay.visibleProperty().addListener((obs, oldVal, newVal) -> {
             if (!newVal) {
                 mainContainer.getChildren().remove(menuOverlay);
+                if (currentOpenMenu == menuOverlay) {
+                    currentOpenMenu = null;
+                }
             }
         });
     }
@@ -221,15 +234,19 @@ public class Main extends Application {
                 System.out.println("Ouverture du menu de gestion d'équipe");
                 openTeamManagementMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
-                pauseOverlay.setVisible(!pauseOverlay.isVisible());
-                if (pauseOverlay.isVisible()) {
-                    game.pauseGame();
-                    grid.stopAllProduction();
-                    village.pauseWeekTimer();
+                if (currentOpenMenu != null) {
+                    closeCurrentMenu();
                 } else {
-                    game.resumeGame();
-                    grid.startAllProduction();
-                    village.startWeek();
+                    pauseOverlay.setVisible(!pauseOverlay.isVisible());
+                    if (pauseOverlay.isVisible()) {
+                        game.pauseGame();
+                        grid.stopAllProduction();
+                        village.pauseWeekTimer();
+                    } else {
+                        game.resumeGame();
+                        grid.startAllProduction();
+                        village.startWeek();
+                    }
                 }
             }
         });
@@ -414,68 +431,47 @@ public class Main extends Application {
         afficherMenuTile(cityHall);
     }
 
-    // Remplace la méthode openTeamManagementMenu() dans Main.java par ceci :
-
-// Remplace la méthode openTeamManagementMenu() dans Main.java par ceci :
-
-    // Remplace la méthode openTeamManagementMenu() dans Main.java
-
-    // Remplace la méthode openTeamManagementMenu() dans Main.java
-
     public void openTeamManagementMenu() {
-        // Équipe actuelle (max 4)
-        java.util.List<com.exemple.character.Ally> currentTeam = village.getAllies();
+        closeCurrentMenu();
 
-        // Tous les alliés (équipe + disponibles)
-        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>();
-        allAvailableAllies.addAll(village.getAllies()); // Équipe
-        allAvailableAllies.addAll(village.getAvailableAllies()); // Alliés disponibles
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
 
-        System.out.println("Ouverture du menu d'équipe");
-        System.out.println("  - Équipe actuelle : " + currentTeam.size() + "/4");
-        System.out.println("  - Alliés disponibles : " + village.getAvailableAllies().size());
-        System.out.println("  - Total : " + allAvailableAllies.size());
+        System.out.println("=== Ouverture du menu d'équipe ===");
+        System.out.println("Équipe actuelle : " + currentTeam.size() + " alliés");
+        System.out.println("Total disponibles : " + allAvailableAllies.size() + " alliés");
 
-        teamManagementMenu.showTeamManagementMenu(
-                primaryStage,
-                currentTeam,
-                allAvailableAllies,
-                () -> {
-                    System.out.println("Équipe mise à jour");
+        teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies);
 
-                    // Récupère la nouvelle équipe
-                    java.util.List<com.exemple.character.Ally> newTeam = teamManagementMenu.getCurrentTeam();
-
-                    // Trouve les alliés qui ont été retirés
-                    java.util.List<com.exemple.character.Ally> removedFromTeam = new java.util.ArrayList<>(village.getAllies());
-                    removedFromTeam.removeAll(newTeam);
-
-                    // Trouve les alliés qui ont été ajoutés
-                    java.util.List<com.exemple.character.Ally> addedToTeam = new java.util.ArrayList<>(newTeam);
-                    addedToTeam.removeAll(village.getAllies());
-
-                    // Retire de l'équipe
-                    for (com.exemple.character.Ally ally : removedFromTeam) {
-                        village.removeAllyFromTeam(ally);
-                    }
-
-                    // Ajoute à l'équipe
-                    for (com.exemple.character.Ally ally : addedToTeam) {
-                        village.addAllyToTeam(ally);
-                    }
-
-                    System.out.println("Équipe finale : " + village.getAllies().size());
-                    System.out.println("Alliés disponibles : " + village.getAvailableAllies().size());
-
-                    refreshTileMenu();
-                }
-        );
+        Platform.runLater(() -> {
+            System.out.println("Menu fermé, mise à jour de l'interface");
+            if (gestionRoot != null) {
+                StackPane inventoryContainer = new StackPane();
+                inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
+                gestionRoot.setBottom(inventoryContainer);
+            }
+        });
     }
 
     public void switchToFight() {
-        initializeCombat();
+        closeCurrentMenu();
         grid.stopAllProduction();
-        primaryStage.setScene(sceneFight);
+        village.pauseWeekTimer();
+        openPreCombatTeamMenu();
+    }
+
+    private void openPreCombatTeamMenu() {
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAvailableAllies());
+
+        Runnable onTeamConfirmed = () -> {
+            Platform.runLater(() -> {
+                initializeCombat();
+                primaryStage.setScene(sceneFight);
+            });
+        };
+
+        teamManagementMenu.showPreCombatTeamMenu(primaryStage, currentTeam, allAvailableAllies, onTeamConfirmed);
     }
 
     public void switchToGestion() {

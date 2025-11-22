@@ -50,7 +50,10 @@ public class TrainingGround extends ProductiveTile {
         while (cost.size() < 3) {
             cost.add(0);
         }
-        cellAttributed.changeTextButton();
+
+        if (cellAttributed != null) {
+            cellAttributed.changeTextButton();
+        }
         startProduction();
     }
 
@@ -61,6 +64,9 @@ public class TrainingGround extends ProductiveTile {
         }
         stopTotallyProduction();
 
+        if (cellAttributed != null) {
+            cellAttributed.changeTextButton();
+        }
     }
 
     public String getAllyName() {
@@ -74,10 +80,9 @@ public class TrainingGround extends ProductiveTile {
         if (allyInTraining != null) {
             int currentExp = allyInTraining.getExp();
             int expGain = 50;
-            
+
             allyInTraining.setExp(currentExp + expGain);
-            
-            // Afficher les logs pour debug
+
             System.out.println(allyInTraining.getName() + " +50 EXP. Total: " + allyInTraining.getExp() + " / " + allyInTraining.getMaxExp() + " (Niveau " + allyInTraining.getLevel() + ")");
         }
     }
@@ -105,19 +110,18 @@ public class TrainingGround extends ProductiveTile {
         if (allyInTraining == null) {
             return;
         }
-        
-        // Forcer le démarrage de la production
+
         if (productionTimer != null) {
             productionTimer.cancel();
         }
         if (resourceCheckTimer != null) {
             resourceCheckTimer.cancel();
         }
-        
+
         isProducing = true;
         isPaused = false;
         productionStartTime = System.currentTimeMillis();
-        
+
         productionTimer = new java.util.Timer();
         productionTimer.scheduleAtFixedRate(new java.util.TimerTask() {
             @Override
@@ -126,16 +130,14 @@ public class TrainingGround extends ProductiveTile {
                 productionStartTime = System.currentTimeMillis();
             }
         }, 60000, 60000);
-        
+
         System.out.println("TrainingGround: Production forcée pour " + allyInTraining.getName());
     }
 
     @Override
     public StackPane MenuTile(double widthFinal, double height) {
-        // Réinitialiser selectedAlly pour éviter les conflits avec plusieurs TrainingGrounds
         selectedAlly = null;
-        
-        // Créer le fond
+
         Rectangle bg;
         try {
             bg = createBackground("/assets/TrainingGroundBackground.png", 600, 500);
@@ -219,7 +221,6 @@ public class TrainingGround extends ProductiveTile {
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefViewportHeight(480);
 
-        // Overlay final
         StackPane overlay = new StackPane();
         overlay.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7);");
         overlay.getChildren().addAll(bg, scrollPane);
@@ -310,6 +311,7 @@ public class TrainingGround extends ProductiveTile {
 
                 ProgressBar expBar = new ProgressBar((double) allyInTraining.getExp() / allyInTraining.getMaxExp());
                 expBar.setPrefWidth(200);
+                expBar.setStyle("-fx-accent: #90EE90;");
 
                 box.getChildren().addAll(img, name, level, exp, expBar);
             } catch (Exception e) {
@@ -318,7 +320,7 @@ public class TrainingGround extends ProductiveTile {
                 box.getChildren().add(error);
             }
         } else {
-            Label empty = new Label("Aucun personnage en entraînement");
+            Label empty = new Label("Personne s'entraîne");
             empty.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;");
             box.getChildren().add(empty);
         }
@@ -328,28 +330,42 @@ public class TrainingGround extends ProductiveTile {
 
     private void populateAllyButtons(HBox container, VBox displayBox, VBox costsBox, Button actionButton) {
         container.getChildren().clear();
-        container.setMaxWidth(300);
-        container.setPrefWidth(300);
+        container.setMaxWidth(500);
+        container.setPrefWidth(500);
         container.setPadding(new Insets(8));
         container.setSpacing(8);
 
-        if (village == null || village.getAllies() == null || village.getAllies().isEmpty()) {
-            Label empty = new Label("Aucun personnage disponible");
-            empty.setStyle("-fx-text-fill: #888; -fx-font-size: 12px; -fx-font-style: italic;");
+        if (village == null) {
+            Label empty = new Label("Village non initialisé");
+            empty.setStyle("-fx-text-fill: red; -fx-font-size: 12px;");
             container.getChildren().add(empty);
+            System.out.println("TrainingGround: Village est null");
             return;
         }
 
-        boolean isAvailableTraining = false;
-        for (Ally ally : village.getAllies()) {
+        java.util.List<Ally> allAllies = village.getAvailableAllies();
+        if (allAllies == null || allAllies.isEmpty()) {
+            Label empty = new Label("Aucun personnage disponible");
+            empty.setStyle("-fx-text-fill: #888; -fx-font-size: 12px; -fx-font-style: italic;");
+            container.getChildren().add(empty);
+            System.out.println("TrainingGround: Liste d'alliés disponibles vide");
+            return;
+        }
+
+        System.out.println("TrainingGround: Nombre d'alliés disponibles: " + allAllies.size());
+
+        boolean hasAvailableAllies = false;
+        for (Ally ally : allAllies) {
+            System.out.println("  - " + ally.getName() + " (en entraînement: " + ally.getIsTraining() + ")");
+
             if (!ally.getIsTraining()) {
                 Button b = createAllyButton(ally, displayBox, container, costsBox, actionButton);
                 container.getChildren().add(b);
-                isAvailableTraining = true;
+                hasAvailableAllies = true;
             }
         }
 
-        if (!isAvailableTraining) {
+        if (!hasAvailableAllies) {
             Label empty = new Label("Tous les personnages s'entraînent déjà");
             empty.setStyle("-fx-text-fill: #888; -fx-font-size: 12px; -fx-font-style: italic;");
             container.getChildren().add(empty);
@@ -366,7 +382,7 @@ public class TrainingGround extends ProductiveTile {
             img.setFitHeight(50);
             img.setPreserveRatio(true);
 
-            Label name = new Label(ally.getClass().getSimpleName());
+            Label name = new Label(ally.getName());
             name.setStyle("-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;");
 
             Label level = new Label("Lvl " + ally.getLevel());
@@ -381,6 +397,8 @@ public class TrainingGround extends ProductiveTile {
 
         Button button = new Button();
         button.setGraphic(content);
+        button.setMinWidth(80);
+        button.setPrefWidth(80);
 
         updateButtonStyle(button, false);
 

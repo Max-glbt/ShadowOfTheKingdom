@@ -1,6 +1,5 @@
 package com.exemple.GameMode;
 
-// Import needed for drag and drop
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -24,7 +23,6 @@ import java.util.Timer;
 import java.util.TimerTask;
 import com.exemple.tile.permanent.Shop;
 
-
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -43,6 +41,7 @@ public class Village {
     private int gold = 10000;
     private ArrayList<Integer> taxes = new ArrayList<Integer>();
     private ArrayList<Ally> allies = new ArrayList<Ally>();
+    private ArrayList<Ally> alliesAvailable = new ArrayList<Ally>();
     private int week = 1;
     private ArrayList<Tile> inventory = new ArrayList<Tile>();
     private HBox inventoryMenu = new HBox(10);
@@ -53,7 +52,6 @@ public class Village {
     private int indexButtonMenu;
     private Main main;
 
-    // Variables to manage week system
     private Timer weekTimer;
     protected boolean isTimePassing = false;
     protected boolean isPaused = false;
@@ -64,7 +62,6 @@ public class Village {
     private boolean isLateToPay = false;
     private int numberLateToPay = 0;
 
-    // Variables to display ressources
     private VBox ressourceBar = new VBox(0);
     private Label waterLabel = new Label("0");
     private Label foodLabel = new Label("0");
@@ -72,19 +69,13 @@ public class Village {
     private Label stoneLabel = new Label("0");
     private Label goldLabel = new Label("0");
 
-    // Variables to display taxes
     private Label waterTaxLabel = new Label("0");
     private Label foodTaxLabel = new Label("0");
     private Label woodTaxLabel = new Label("0");
     private Label stoneTaxLabel = new Label("0");
 
-    // Variables to display week progress
     private Label weekLabel = new Label("Semaine : 1");
     private ProgressBar weekProgressBar = new ProgressBar(0);
-    private ArrayList<Ally> alliesAvailable = new ArrayList<Ally>(); // Alliés disponibles (pas en équipe)
-
-    // --- Getters ---
-
 
     public ArrayList<Ally> getAvailableAllies() {
         return alliesAvailable;
@@ -153,24 +144,22 @@ public class Village {
         return allies;
     }
 
-    // --- End getters ---
-
-    // --- Setters ---
-
     public void addAvailableAlly(Ally ally) {
-        alliesAvailable.add(ally);
-        System.out.println("Allié recruté (disponible) : " + ally.getClass().getSimpleName());
+        if (!alliesAvailable.contains(ally)) {
+            alliesAvailable.add(ally);
+            System.out.println("Allié ajouté aux disponibles : " + ally.getClass().getSimpleName());
+            System.out.println("Total disponibles : " + alliesAvailable.size());
+        }
     }
 
     public void removeAllyFromTeam(Ally ally) {
         if (allies.remove(ally)) {
-            alliesAvailable.add(ally);
             System.out.println("Allié retiré de l'équipe : " + ally.getClass().getSimpleName());
         }
     }
 
     public void addAllyToTeam(Ally ally) {
-        if (alliesAvailable.remove(ally)) {
+        if (!allies.contains(ally) && allies.size() < 4) {
             allies.add(ally);
             System.out.println("Allié ajouté à l'équipe : " + ally.getClass().getSimpleName());
         }
@@ -214,7 +203,6 @@ public class Village {
         taxes.set(2, taxes.get(2) + 75);
         taxes.set(3, taxes.get(3) + 50);
 
-        // Mettre à jour l'affichage des taxes
         Platform.runLater(() -> {
             waterTaxLabel.setText("-" + taxes.get(0));
             foodTaxLabel.setText("-" + taxes.get(1));
@@ -222,8 +210,6 @@ public class Village {
             stoneTaxLabel.setText("-" + taxes.get(3));
         });
     }
-
-    // --- End Setters ---
 
     public void addInventory(Tile tile) {
         if (inventory.size() >= 12) {
@@ -236,7 +222,10 @@ public class Village {
 
     public void addAlly(Ally ally) {
         allies.add(ally);
-        System.out.println("Allié recruté : " + ally.getClass().getSimpleName());
+        if (!alliesAvailable.contains(ally)) {
+            alliesAvailable.add(ally);
+        }
+        System.out.println("Allié recruté (équipe + disponible) : " + ally.getClass().getSimpleName());
     }
 
     public void removeInventory(Tile tile) {
@@ -266,7 +255,6 @@ public class Village {
         tileButton.setMinSize(80, 80);
         tileButton.setStyle("-fx-background-image: url('" + tile.getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
 
-        // Drag détecté
         tileButton.setOnDragDetected(event -> {
             currentDraggedButton = tileButton;
             currentDraggedTile = tile;
@@ -275,13 +263,11 @@ public class Village {
             content.putString(name);
             db.setContent(content);
 
-            // Créer une image du bouton pour le drag
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
             WritableImage snapshot = tileButton.snapshot(params, null);
             db.setDragView(snapshot, snapshot.getWidth()/2, snapshot.getHeight()/2);
 
-            // Rendre le bouton transparent au lieu de le retirer
             tileButton.setOpacity(0.3);
             event.consume();
         });
@@ -301,7 +287,6 @@ public class Village {
         inventoryMenu.getChildren().add(tileButton);
     }
 
-
     public Village(Main main){
         this.main = main;
         taxes.addAll(Arrays.asList(100,150,150,0));
@@ -312,10 +297,16 @@ public class Village {
         Platform.runLater(() -> woodLabel.setText(String.valueOf(this.wood)));
         Platform.runLater(() -> stoneLabel.setText(String.valueOf(this.stone)));
         Platform.runLater(() -> goldLabel.setText(String.valueOf(this.gold)));
+
         addAlly(new Paladin(2));
         addAlly(new Paladin(2));
         addAlly(new Paladin(2));
         addAlly(new Paladin(2));
+
+        System.out.println("=== Village initialisé ===");
+        System.out.println("Équipe : " + allies.size() + " alliés");
+        System.out.println("Disponibles : " + alliesAvailable.size() + " alliés");
+
         addInventory(new Well());
         addInventory(new Mine());
         addInventory(new TrainingGround());
@@ -337,19 +328,16 @@ public class Village {
         stoneLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
         goldLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;  -fx-font-weight: bold;");
 
-        // Style des taxes (plus petit et rouge)
         waterTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
         foodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
         woodTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
         stoneTaxLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: red;  -fx-font-weight: bold; -fx-padding: -8 0 0 20;");
 
-        // Initialiser les valeurs des taxes
         waterTaxLabel.setText("-" + taxes.get(0));
         foodTaxLabel.setText("-" + taxes.get(1));
         woodTaxLabel.setText("-" + taxes.get(2));
         stoneTaxLabel.setText("-" + taxes.get(3));
 
-        // Water
         VBox waterContainer = new VBox(0);
         waterContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox waterBox = new HBox(5);
@@ -360,7 +348,6 @@ public class Village {
         waterBox.getChildren().addAll(waterIcon, waterLabel);
         waterContainer.getChildren().addAll(waterBox, waterTaxLabel);
 
-        // Food
         VBox foodContainer = new VBox(0);
         foodContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox foodBox = new HBox(5);
@@ -371,7 +358,6 @@ public class Village {
         foodBox.getChildren().addAll(foodIcon, foodLabel);
         foodContainer.getChildren().addAll(foodBox, foodTaxLabel);
 
-        // Wood
         VBox woodContainer = new VBox(0);
         woodContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox woodBox = new HBox(5);
@@ -382,7 +368,6 @@ public class Village {
         woodBox.getChildren().addAll(woodIcon, woodLabel);
         woodContainer.getChildren().addAll(woodBox, woodTaxLabel);
 
-        // Stone
         VBox stoneContainer = new VBox(0);
         stoneContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox stoneBox = new HBox(5);
@@ -393,7 +378,6 @@ public class Village {
         stoneBox.getChildren().addAll(stoneIcon, stoneLabel);
         stoneContainer.getChildren().addAll(stoneBox, stoneTaxLabel);
 
-        // Gold (pas de taxe)
         VBox goldContainer = new VBox(2);
         goldContainer.setAlignment(javafx.geometry.Pos.CENTER);
         HBox goldBox = new HBox(5);
@@ -413,7 +397,6 @@ public class Village {
         statsContainer.getChildren().addAll(waterContainer, foodContainer, woodContainer, stoneContainer, goldContainer);
         ressourceBar.getChildren().add(statsContainer);
 
-        // Week info
         weekLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding : 10 0 0 0;");
         weekLabel.setMaxWidth(Double.MAX_VALUE);
         weekLabel.setAlignment(javafx.geometry.Pos.CENTER);

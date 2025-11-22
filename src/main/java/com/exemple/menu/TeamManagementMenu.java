@@ -4,7 +4,6 @@ import com.exemple.character.Ally;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -13,138 +12,120 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TeamManagementMenu {
 
-    private List<Ally> allAvailableAllies = new ArrayList<>();
+    private List<Ally> allAllies = new ArrayList<>();
     private List<Ally> currentTeam = new ArrayList<>();
     private Ally selectedAlly = null;
-    private Stage primaryStage;
-    private StackPane mainContainer;
-    private StackPane menuOverlay;
-    private Runnable onConfirm;
-    private VBox currentTeamSection;
-    private VBox availableSection;
-    private Label teamInfo;
-    private ScrollPane mainScrollPane;
+    private boolean isAddingToTeam = true;
 
     public void showTeamManagementMenu(Stage primaryStage, List<Ally> playerTeam, List<Ally> availableAllies) {
-        this.primaryStage = primaryStage;
+        List<Ally> originalTeam = playerTeam;
+
         this.currentTeam = new ArrayList<>(playerTeam);
-        this.allAvailableAllies = new ArrayList<>(availableAllies);
-        this.onConfirm = () -> {};
+        this.allAllies = new ArrayList<>(availableAllies);
 
-        displayMenu();
+        Stage menuStage = new Stage();
+        menuStage.initModality(Modality.APPLICATION_MODAL);
+        menuStage.setTitle("Gestion d'équipe");
+
+        StackPane root = MenuTeamMana(800, 600, menuStage, originalTeam);
+        Scene scene = new Scene(root, 800, 600);
+        menuStage.setScene(scene);
+        menuStage.showAndWait();
     }
 
-    public void showTeamManagementMenu(Stage primaryStage, List<Ally> playerTeam, List<Ally> availableAllies, Runnable onConfirm) {
-        this.primaryStage = primaryStage;
-        this.currentTeam = new ArrayList<>(playerTeam);
-        this.allAvailableAllies = new ArrayList<>(availableAllies);
-        this.onConfirm = onConfirm != null ? onConfirm : () -> {};
+    public StackPane MenuTeamMana(double width, double height, Stage menuStage, List<Ally> playerTeam) {
+        StackPane mainPane = new StackPane();
 
-        displayMenu();
-    }
+        // Background
+        Rectangle bg = createBackground("/assets/cityHallMenu.jpg", width, height);
 
-    private void displayMenu() {
-        // Récupère le container principal de la scène
-        if (primaryStage.getScene().getRoot() instanceof StackPane) {
-            mainContainer = (StackPane) primaryStage.getScene().getRoot();
-        } else {
-            // Si ce n'est pas un StackPane, on en crée un
-            mainContainer = new StackPane();
-        }
-
-        // Crée l'overlay (fond noir semi-transparent)
-        Rectangle darkOverlay = new Rectangle();
-        darkOverlay.setFill(Color.rgb(0, 0, 0, 0.85)); // Opacité plus forte (0.85 au lieu de 0.7)
-        darkOverlay.setWidth(1280);
-        darkOverlay.setHeight(720);
-        darkOverlay.widthProperty().bind(primaryStage.widthProperty());
-        darkOverlay.heightProperty().bind(primaryStage.heightProperty());
-
-        // Crée le menu
-        VBox menuContent = createMenuContent();
-
-        // Conteneur du menu (plus petit, centré)
-        VBox menuContainer = new VBox(20);
-        menuContainer.setAlignment(Pos.CENTER);
-        menuContainer.setPadding(new Insets(20));
-        menuContainer.setStyle("-fx-background-color: rgba(30, 30, 50, 0.95); -fx-border-color: #FFD700; -fx-border-width: 3; -fx-background-radius: 15;");
-        menuContainer.setPrefWidth(600);
-        menuContainer.setPrefHeight(550);
-        menuContainer.setMaxWidth(600);
-        menuContainer.setMaxHeight(550);
-        menuContainer.getChildren().add(menuContent);
-
-        // Overlay principal
-        menuOverlay = new StackPane();
-        menuOverlay.getChildren().addAll(darkOverlay, menuContainer);
-        menuOverlay.setAlignment(Pos.CENTER);
-
-        // Ajoute le menu à la scène principale
-        mainContainer.getChildren().add(menuOverlay);
-    }
-
-    private VBox createMenuContent() {
-        VBox mainContent = new VBox(15);
+        // Conteneur principal
+        VBox mainContent = new VBox(20);
         mainContent.setAlignment(Pos.TOP_CENTER);
+        mainContent.setPadding(new Insets(30));
+        mainContent.setMaxWidth(750);
 
-        Label title = new Label("Gestion d'Équipe");
-        title.setStyle("-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;");
+        Label title = new Label("Gestion d'équipe");
+        title.setStyle("-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 5, 0.5, 0, 2);");
+        Label teamInfo = new Label("Équipe actuelle : " + currentTeam.size() + "/4");
+        teamInfo.setStyle("-fx-text-fill: #FFD700; -fx-font-size: 16px; -fx-font-weight: bold;");
 
-        teamInfo = new Label("Équipe actuelle : " + currentTeam.size() + "/4");
-        teamInfo.setStyle("-fx-text-fill: #FFD700; -fx-font-size: 14px;");
+        VBox currentTeamSection = createTeamSection("Équipe actuelle (4 max)", currentTeam, true);
 
-        currentTeamSection = createTeamSection("Équipe actuelle (4 max)", currentTeam, true);
-        availableSection = createTeamSection("Alliés disponibles", getAvailableAllies(), false);
+        VBox availableSection = createTeamSection("Alliés disponibles", getAvailableAllies(), false);
 
-        VBox scrollContent = new VBox(15);
-        scrollContent.getChildren().addAll(currentTeamSection, availableSection);
+        HBox actionButtons = new HBox(15);
+        actionButtons.setAlignment(Pos.CENTER);
 
-        ScrollPane scrollPane = new ScrollPane(scrollContent);
-        scrollPane.setFitToWidth(true);
-        scrollPane.setStyle("-fx-control-inner-background: rgba(0, 0, 0, 0.5); -fx-background-color: transparent; -fx-focus-color: transparent;");
-        scrollPane.setPrefHeight(350);
-        VBox.setVgrow(scrollPane, Priority.ALWAYS);
-
-        HBox buttonContainer = new HBox(15);
-        buttonContainer.setAlignment(Pos.CENTER);
-        buttonContainer.setPadding(new Insets(10, 0, 0, 0));
-
-        Button confirmButton = new Button("Confirmer");
-        styleButton(confirmButton, "#28a745");
-        confirmButton.setOnAction(e -> confirmTeam());
-
+        Button addButton = new Button("Ajouter à l'équipe");
+        Button removeButton = new Button("Retirer de l'équipe");
+        Button saveButton = new Button("Sauvegarder");
         Button cancelButton = new Button("Annuler");
-        styleButton(cancelButton, "#dc3545");
-        cancelButton.setOnAction(e -> closeMenu());
 
-        buttonContainer.getChildren().addAll(confirmButton, cancelButton);
+        styleButton(addButton, "#28a745");
+        styleButton(removeButton, "#dc3545");
+        styleButton(saveButton, "#007bff");
+        styleButton(cancelButton, "#6c757d");
 
-        mainContent.getChildren().addAll(title, teamInfo, scrollPane, buttonContainer);
+        addButton.setOnAction(e -> {
+            if (selectedAlly != null && !currentTeam.contains(selectedAlly) && currentTeam.size() < 4) {
+                currentTeam.add(selectedAlly);
+                refreshDisplay(mainContent, currentTeamSection, availableSection, teamInfo);
+            }
+        });
 
-        this.mainScrollPane = scrollPane;
-        return mainContent;
+        removeButton.setOnAction(e -> {
+            if (selectedAlly != null && currentTeam.contains(selectedAlly)) {
+                currentTeam.remove(selectedAlly);
+                refreshDisplay(mainContent, currentTeamSection, availableSection, teamInfo);
+            }
+        });
+
+        saveButton.setOnAction(e -> {
+            if (currentTeam.size() == 4) {
+                playerTeam.clear();
+                playerTeam.addAll(currentTeam);
+                menuStage.close();
+            } else {
+                showAlert("Vous devez avoir exactement 4 alliés dans votre équipe !");
+            }
+        });
+
+        cancelButton.setOnAction(e -> menuStage.close());
+
+        actionButtons.getChildren().addAll(addButton, removeButton, saveButton, cancelButton);
+
+        mainContent.getChildren().addAll(title, teamInfo, currentTeamSection, availableSection, actionButtons);
+
+        ScrollPane scrollPane = new ScrollPane(mainContent);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+
+        mainPane.getChildren().addAll(bg, scrollPane);
+        return mainPane;
     }
 
     private VBox createTeamSection(String sectionTitle, List<Ally> allies, boolean isCurrentTeam) {
         VBox section = new VBox(10);
         section.setAlignment(Pos.CENTER);
-        section.setStyle("-fx-background-color: rgba(60, 60, 80, 0.6); -fx-padding: 12; -fx-background-radius: 8; -fx-border-color: #FFD700; -fx-border-width: 1.5;");
+        section.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6); -fx-padding: 15; -fx-background-radius: 10;");
 
         Label sectionLabel = new Label(sectionTitle);
-        sectionLabel.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;");
+        sectionLabel.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;");
 
-        HBox buttonsContainer = new HBox(8);
+        HBox buttonsContainer = new HBox(10);
         buttonsContainer.setAlignment(Pos.CENTER);
-        buttonsContainer.setPadding(new Insets(8));
+        buttonsContainer.setPadding(new Insets(10));
 
         for (Ally ally : allies) {
-            Button allyButton = createAllyButton(ally, buttonsContainer, isCurrentTeam);
+            Button allyButton = createAllyButton(ally, buttonsContainer);
             buttonsContainer.getChildren().add(allyButton);
         }
 
@@ -152,35 +133,34 @@ public class TeamManagementMenu {
         return section;
     }
 
-    private Button createAllyButton(Ally ally, HBox container, boolean isCurrentTeam) {
-        VBox content = new VBox(3);
+    private Button createAllyButton(Ally ally, HBox container) {
+        VBox content = new VBox(5);
         content.setAlignment(Pos.CENTER);
 
         try {
             ImageView img = new ImageView(ally.getSprite());
-            img.setFitWidth(50);
-            img.setFitHeight(50);
+            img.setFitWidth(60);
+            img.setFitHeight(60);
             img.setPreserveRatio(true);
 
             Label name = new Label(ally.getName());
-            name.setStyle("-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;");
+            name.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;");
 
-            Label level = new Label("Niv. " + ally.getLevel());
-            level.setStyle("-fx-text-fill: #FFD700; -fx-font-size: 9px;");
+            Label level = new Label("Niveau " + ally.getLevel());
+            level.setStyle("-fx-text-fill: #FFD700; -fx-font-size: 10px;");
 
             content.getChildren().addAll(img, name, level);
         } catch (Exception e) {
             Label fallback = new Label(ally.getName() + "\nNiv. " + ally.getLevel());
-            fallback.setStyle("-fx-text-fill: white; -fx-font-size: 10px;");
+            fallback.setStyle("-fx-text-fill: white; -fx-font-size: 12px;");
             content.getChildren().add(fallback);
         }
 
         Button button = new Button();
         button.setGraphic(content);
-        button.setMinWidth(80);
-        button.setMinHeight(80);
-        button.setPrefWidth(80);
-        button.setPrefHeight(80);
+        button.setMinWidth(100);
+        button.setMinHeight(100);
+
         updateButtonStyle(button, false);
 
         button.setOnAction(e -> {
@@ -193,21 +173,6 @@ public class TeamManagementMenu {
             }
 
             updateButtonStyle(button, true);
-
-            if (isCurrentTeam) {
-                currentTeam.remove(ally);
-                System.out.println(ally.getName() + " retiré de l'équipe");
-            } else {
-                if (currentTeam.size() < 4) {
-                    currentTeam.add(ally);
-                    System.out.println(ally.getName() + " ajouté à l'équipe");
-                } else {
-                    showAlert("L'équipe est complète (4 personnages maximum) !");
-                    return;
-                }
-            }
-
-            refreshDisplay();
         });
 
         return button;
@@ -217,15 +182,15 @@ public class TeamManagementMenu {
         if (selected) {
             button.setStyle(
                     "-fx-background-color: linear-gradient(to bottom, #FFD700, #FFA500);" +
-                            "-fx-border-color: #FFD700; -fx-border-width: 2px;" +
-                            "-fx-background-radius: 8; -fx-border-radius: 8;" +
-                            "-fx-effect: dropshadow(gaussian, gold, 8, 0.7, 0, 0);"
+                            "-fx-border-color: #FFD700; -fx-border-width: 3px;" +
+                            "-fx-background-radius: 10; -fx-border-radius: 10;" +
+                            "-fx-effect: dropshadow(gaussian, gold, 10, 0.7, 0, 0);"
             );
         } else {
             button.setStyle(
                     "-fx-background-color: linear-gradient(to bottom, #4a5568, #2d3748);" +
-                            "-fx-border-color: #718096; -fx-border-width: 1px;" +
-                            "-fx-background-radius: 8; -fx-border-radius: 8;"
+                            "-fx-border-color: #718096; -fx-border-width: 2px;" +
+                            "-fx-background-radius: 10; -fx-border-radius: 10;"
             );
         }
     }
@@ -234,9 +199,9 @@ public class TeamManagementMenu {
         button.setStyle(
                 "-fx-background-color: " + color + ";" +
                         "-fx-text-fill: white;" +
-                        "-fx-font-size: 12px;" +
+                        "-fx-font-size: 14px;" +
                         "-fx-font-weight: bold;" +
-                        "-fx-padding: 8 16;" +
+                        "-fx-padding: 10 20;" +
                         "-fx-background-radius: 5;" +
                         "-fx-cursor: hand;"
         );
@@ -246,7 +211,7 @@ public class TeamManagementMenu {
 
     private List<Ally> getAvailableAllies() {
         List<Ally> available = new ArrayList<>();
-        for (Ally ally : allAvailableAllies) {
+        for (Ally ally : allAllies) {
             if (!currentTeam.contains(ally)) {
                 available.add(ally);
             }
@@ -254,50 +219,52 @@ public class TeamManagementMenu {
         return available;
     }
 
-    private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle("Attention");
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    private void refreshDisplay() {
+    private void refreshDisplay(VBox mainContent, VBox currentTeamSection, VBox availableSection, Label teamInfo) {
         selectedAlly = null;
         teamInfo.setText("Équipe actuelle : " + currentTeam.size() + "/4");
 
-        if (mainScrollPane != null) {
-            VBox scrollContent = new VBox(15);
-            currentTeamSection = createTeamSection("Équipe actuelle (4 max)", currentTeam, true);
-            availableSection = createTeamSection("Alliés disponibles", getAvailableAllies(), false);
-            scrollContent.getChildren().addAll(currentTeamSection, availableSection);
-            mainScrollPane.setContent(scrollContent);
-        }
+        mainContent.getChildren().remove(currentTeamSection);
+        mainContent.getChildren().remove(availableSection);
+
+        VBox newCurrentTeam = createTeamSection("Équipe actuelle (4 max)", currentTeam, true);
+        VBox newAvailable = createTeamSection("Alliés disponibles", getAvailableAllies(), false);
+
+        mainContent.getChildren().add(2, newCurrentTeam);
+        mainContent.getChildren().add(3, newAvailable);
     }
 
-    public List<Ally> getCurrentTeam() {
-        return currentTeam;
+    private void showAlert(String message) {
+        Stage alertStage = new Stage();
+        alertStage.initModality(Modality.APPLICATION_MODAL);
+        alertStage.setTitle("Attention");
+
+        VBox content = new VBox(20);
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(30));
+        content.setStyle("-fx-background-color: #2d3748;");
+
+        Label messageLabel = new Label(message);
+        messageLabel.setStyle("-fx-text-fill: white; -fx-font-size: 16px;");
+
+        Button okButton = new Button("OK");
+        styleButton(okButton, "#007bff");
+        okButton.setOnAction(e -> alertStage.close());
+
+        content.getChildren().addAll(messageLabel, okButton);
+
+        Scene scene = new Scene(content, 300, 150);
+        alertStage.setScene(scene);
+        alertStage.showAndWait();
     }
 
-    private void confirmTeam() {
-        if (currentTeam.isEmpty()) {
-            showAlert("L'équipe ne peut pas être vide !");
-            return;
+    private Rectangle createBackground(String imagePath, double width, double height) {
+        Rectangle bg = new Rectangle(width, height);
+        try {
+            Image image = new Image(getClass().getResourceAsStream(imagePath));
+            bg.setFill(new javafx.scene.paint.ImagePattern(image));
+        } catch (Exception e) {
+            bg.setFill(Color.rgb(40, 40, 60, 0.95));
         }
-
-        System.out.println("Équipe confirmée avec " + currentTeam.size() + " alliés");
-        for (Ally ally : currentTeam) {
-            System.out.println("  - " + ally.getName());
-        }
-
-        if (onConfirm != null) {
-            onConfirm.run();
-        }
-
-    }
-
-    private void closeMenu() {
-        if (mainContainer != null && menuOverlay != null) {
-            mainContainer.getChildren().remove(menuOverlay);
-        }
+        return bg;
     }
 }

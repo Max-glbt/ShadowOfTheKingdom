@@ -164,8 +164,27 @@ public class Shop extends PermanentTiles {
         button.setGraphic(buttonContent);
 
         boolean canAfford = village != null && village.getGold() >= prix;
+        boolean inventoryFull = village != null && village.getInventory().size() >= 12;
+        boolean canBuy = canAfford && !inventoryFull;
 
-        if (canAfford) {
+        if (inventoryFull) {
+            button.setStyle(
+                    "-fx-background-color: rgba(100,100,100,0.3);" +
+                            "-fx-background-radius: 10;" +
+                            "-fx-padding: 8;" +
+                            "-fx-border-color: #FF0000;" +
+                            "-fx-border-width: 3;" +
+                            "-fx-border-radius: 10;" +
+                            "-fx-opacity: 0.6;" +
+                            "-fx-cursor: not-allowed;"
+            );
+
+            Label warningLabel = new Label("Inventaire plein!");
+            warningLabel.setStyle("-fx-text-fill: red; -fx-font-size: 8px; -fx-font-weight: bold;");
+            buttonContent.getChildren().add(warningLabel);
+
+            button.setDisable(true);
+        } else if (canAfford) {
             button.setStyle(
                     "-fx-background-color: rgba(255,255,255,0.3);" +
                             "-fx-background-radius: 10;" +
@@ -188,7 +207,17 @@ public class Shop extends PermanentTiles {
         }
 
         button.setOnAction(e -> {
-            if (village != null && village.getGold() >= prix) {
+            if (village == null) {
+                System.out.println("Village non défini");
+                return;
+            }
+
+            if (village.getInventory().size() >= 12) {
+                System.out.println("Inventaire plein ! Impossible d'acheter " + tile.getName());
+                return;
+            }
+
+            if (village.getGold() >= prix) {
                 village.setGold(-prix);
                 if (goldLabel != null) {
                     goldLabel.setText("Or : " + village.getGold());
