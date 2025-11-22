@@ -79,6 +79,7 @@ public class Main extends Application {
     private MediaPlayer gestionMusicPlayer;
     private MediaPlayer combatMusicPlayer;
     private TrainingGround trainingGroundInstance;
+    private TeamManagementMenu teamManagementMenu;
 
     @Override
     public void start(Stage stage) {
@@ -96,6 +97,7 @@ public class Main extends Application {
 
         this.cityHall = new CityHall(village);
 
+        this.teamManagementMenu = new TeamManagementMenu();
 
         sceneMainMenu = buildMainMenuScene();
         sceneGestion = buildGestionScene();
@@ -168,7 +170,6 @@ public class Main extends Application {
         });
     }
 
-    // Dans la méthode buildGestionScene(), remplacez cette partie :
     private Scene buildGestionScene() {
         ImageView background = new ImageView(new Image("/assets/map2dGame.png"));
         background.setFitWidth(WIDTH);
@@ -216,6 +217,9 @@ public class Main extends Application {
                 openHallMenu();
             } else if (event.getCode() == KeyCode.T) {
                 openTrainingGroundMenu();
+            } else if (event.getCode() == KeyCode.E) {
+                System.out.println("Ouverture du menu de gestion d'équipe");
+                openTeamManagementMenu();
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 pauseOverlay.setVisible(!pauseOverlay.isVisible());
                 if (pauseOverlay.isVisible()) {
@@ -408,6 +412,24 @@ public class Main extends Application {
     public void openHallMenu() {
         tavernInstance.setVillage(game.getVillage());
         afficherMenuTile(cityHall);
+    }
+
+    public void openTeamManagementMenu() {
+        java.util.List<com.exemple.character.Ally> currentTeam = new java.util.ArrayList<>(village.getAllies());
+        java.util.List<com.exemple.character.Ally> allAvailableAllies = new java.util.ArrayList<>(village.getAllies());
+        System.out.println("Ouverture du menu d'équipe avec " + currentTeam.size() + " alliés dans l'équipe");
+        System.out.println("Total d'alliés disponibles : " + allAvailableAllies.size());
+
+        teamManagementMenu.showTeamManagementMenu(primaryStage, currentTeam, allAvailableAllies);
+
+        Platform.runLater(() -> {
+            System.out.println("Menu fermé, mise à jour de l'interface");
+            if (gestionRoot != null) {
+                StackPane inventoryContainer = new StackPane();
+                inventoryContainer.getChildren().addAll(village.getInventoryMenu(), village.getInventoryCountLabel());
+                gestionRoot.setBottom(inventoryContainer);
+            }
+        });
     }
 
     public void switchToFight() {
