@@ -48,7 +48,7 @@ public class DefeatScene {
         returnButton.setPrefWidth(300);
         returnButton.setPrefHeight(50);
         returnButton.setStyle("-fx-font-size: 18px; -fx-background-color: #8B0000; -fx-text-fill: white;");
-        returnButton.setTranslateY(350);
+        returnButton.setTranslateY(150);
         returnButton.setOnAction(e -> {
             mainApp.resetGame();
             mainApp.switchToStartMenu();
