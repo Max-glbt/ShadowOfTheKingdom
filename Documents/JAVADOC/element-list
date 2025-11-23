@@ -1,0 +1,12 @@
+com.exemple
+com.exemple.character
+com.exemple.character.allies
+com.exemple.character.enemies
+com.exemple.character.skills
+com.exemple.GameMode
+com.exemple.GameMode.UiFight
+com.exemple.grid
+com.exemple.menu
+com.exemple.tile
+com.exemple.tile.permanent
+com.exemple.tile.production
