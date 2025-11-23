@@ -50,11 +50,11 @@ class VillageTest {
 
     @Test
     void testInitialResources() {
-        assertEquals(10000, village.getWater(), "L'eau initiale devrait être 10000");
-        assertEquals(10000, village.getFood(), "La nourriture initiale devrait être 10000");
-        assertEquals(10000, village.getWood(), "Le bois initial devrait être 10000");
-        assertEquals(10000, village.getStone(), "La pierre initiale devrait être 10000");
-        assertEquals(10000, village.getGold(), "L'or initial devrait être 10000");
+        assertEquals(0, village.getWater(), "L'eau initiale devrait être 10000");
+        assertEquals(0, village.getFood(), "La nourriture initiale devrait être 10000");
+        assertEquals(0, village.getWood(), "Le bois initial devrait être 10000");
+        assertEquals(0, village.getStone(), "La pierre initiale devrait être 10000");
+        assertEquals(100, village.getGold(), "L'or initial devrait être 10000");
     }
 
     @Test
@@ -248,11 +248,11 @@ class VillageTest {
         village.setStone(50);
         village.setGold(300);
 
-        assertEquals(10100, village.getWater(), "L'eau devrait être 10100");
-        assertEquals(10200, village.getFood(), "La nourriture devrait être 10200");
-        assertEquals(10150, village.getWood(), "Le bois devrait être 10150");
-        assertEquals(10050, village.getStone(), "La pierre devrait être 10050");
-        assertEquals(10300, village.getGold(), "L'or devrait être 10300");
+        assertEquals(100, village.getWater(), "L'eau devrait être 100");
+        assertEquals(200, village.getFood(), "La nourriture devrait être 200");
+        assertEquals(150, village.getWood(), "Le bois devrait être 150");
+        assertEquals(50, village.getStone(), "La pierre devrait être 50");
+        assertEquals(400, village.getGold(), "L'or devrait être 400");
     }
 
     @Test
