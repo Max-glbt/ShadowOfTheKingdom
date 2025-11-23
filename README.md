@@ -67,7 +67,7 @@ ShadowOfTheKingdom/
 │   │   │   │   ├── MainMenu.java      # menu principal
 │   │   │   │   ├── PauseMenu.java     # menu pause
 │   │   │   │   └── TeamManagementMenu.java
-│   │   │   ├── grid/                  # systeme de grille (si t'as une map)
+│   │   │   ├── grid/                  # systeme de grille
 │   │   │   └── tile/                  # tuiles et batiments
 │   │   │       ├── permanent/         # batiments permanents
 │   │   │       └── production/        # batiments de production
@@ -78,7 +78,7 @@ ShadowOfTheKingdom/
 │   │           ├── tiles/             # tuiles de la map
 │   │           └── *.png/*.jpg        # images d'interface
 │   └── test/                          # tests unitaires
-├── target/                            # fichiers compiles (genere par maven)
+├── target/                            # fichiers compiles
 └── pom.xml                            # config maven
 ```
 
