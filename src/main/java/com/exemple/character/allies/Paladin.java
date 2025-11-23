@@ -5,8 +5,16 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant un paladin.
+ * Spécialisé dans la défense et le contrôle d'ennemis.
+ */
 public class Paladin extends Ally{
 
+    /**
+     * Constructeur de la classe Paladin.
+     * @param level Le niveau initial du paladin
+     */
     public Paladin(int level){
         super(
                 "Paladin", // name
@@ -28,15 +36,19 @@ public class Paladin extends Ally{
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
         hp = (int)Math.floor(35 + (2 * level));
+        hpMax = hp;
         attack = (int)Math.floor(7 + (level / 2));
         defense = (int)Math.floor(12 + (level / 2));
+        defaultDefense = defense;
         skills[0].setDamage((int)Math.floor(7 + (level / 2)));
         skills[1].setDamage((int)Math.floor(12 + (1 * level) + buffStatEveryFiveLvl));
-        skills[2].setDamage((int)Math.floor(20 + (1 * level) + buffStatEveryFiveLvl));
     }
 
 }

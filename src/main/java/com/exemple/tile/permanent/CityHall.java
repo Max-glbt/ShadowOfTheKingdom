@@ -4,33 +4,61 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import com.exemple.tile.*;
 import com.exemple.GameMode.Village;
+import com.exemple.Main;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 
+/**
+ * Tuile permanente représentant l'hôtel de ville.
+ * Permet d'améliorer le niveau du village.
+ */
 public class CityHall extends PermanentTiles {
     private int lvl = 1;
     private int maxLvl = 5;
     private ArrayList<Integer> cost = new ArrayList<Integer>();
     private Village village;
+    private Main main;
+    private Button button;
 
-    //--- Getters ---
+    /**
+     * Récupère le niveau actuel.
+     * @return Le niveau
+     */
     public int getLvl() {
         return lvl;
     }
 
+    /**
+     * Récupère le niveau maximum.
+     * @return Le niveau maximum
+     */
     public int getMaxLvl() {
         return maxLvl;
     }
 
+    /**
+     * Récupère le coût d'amélioration.
+     * @return Le coût
+     */
     public ArrayList<Integer> getCost() {
         return cost;
     }
-    //--- End getters ---
 
+    /**
+     * Définit le village associé.
+     * @param village Le village
+     */
+    public void setVillage(Village village) {
+        this.village = village;
+    }
+    /**
+     * Améliore le niveau de l'hôtel de ville.
+     */
     public void lvlUp() {
         if (lvl < maxLvl) {
             if (village.getWater() >= cost.get(0) &&
@@ -43,11 +71,19 @@ public class CityHall extends PermanentTiles {
                 village.setWood(-cost.get(2));
                 village.setStone(-cost.get(3));
                 lvl++;
+                if (lvl == maxLvl) {
+                    main.switchToVictory();
+                }
                 setNewCost();
+                village.setTaxes();
+                button.setStyle("-fx-background-image: url('/assets/tiles/permanentTiles/cityHallN" + lvl + ".png'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
             }
         }
     }
 
+    /**
+     * Définit le nouveau coût après amélioration.
+     */
     public void setNewCost() {
         if (lvl > 1 && lvl < 5) {
             cost.set(0, cost.get(0) + 400);
@@ -55,12 +91,21 @@ public class CityHall extends PermanentTiles {
             cost.set(2, cost.get(2) + 600);
             cost.set(3, cost.get(3) + 300);
         }
+
     }
 
-    public CityHall(Village village) {
+    /**
+     * Constructeur de l'hôtel de ville.
+     * @param village Le village
+     * @param button Le bouton associé
+     * @param main L'application principale
+     */
+    public CityHall(Village village, Button button, Main main) {
         cost.addAll(Arrays.asList(100, 150, 150, 100));
-        imagePath = "/assets/tiles/permanentTiles/cityHall.png";
+        imagePath = "/assets/tiles/permanentTiles/cityHallN1.png";
         this.village = village;
+        this.button = button;
+        this.main = main;
     }
 
     @Override

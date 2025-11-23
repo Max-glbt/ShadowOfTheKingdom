@@ -12,6 +12,10 @@ import com.exemple.tile.production.*;
 import com.exemple.GameMode.*;
 import com.exemple.Main;
 
+/**
+ * Classe représentant la grille de jeu.
+ * Gère le placement des tuiles et les interactions avec celles-ci.
+ */
 public class Grid {
     private final int rows;
     private final int cols;
@@ -24,6 +28,12 @@ public class Grid {
 
     private Main mainApp; // Référence vers Main
 
+    /**
+     * Constructeur de la grille.
+     * @param rows Nombre de lignes
+     * @param cols Nombre de colonnes
+     * @param mainApp Référence vers l'application principale
+     */
     public Grid(int rows, int cols, Main mainApp) {
         this.rows = rows;
         this.cols = cols;
@@ -37,11 +47,13 @@ public class Grid {
         }
     }
 
-    // AJOUT : setter pour Main
-    public void setMainApp(Main mainApp) {
-        this.mainApp = mainApp;
-    }
-
+    /**
+     * Place une tuile à une position donnée.
+     * @param tile La tuile à placer
+     * @param row La ligne
+     * @param col La colonne
+     * @return true si le placement a réussi, false sinon
+     */
     public boolean placeTile(Tile tile, int row, int col) {
         if (!isInBounds(row, col) || cells[row][col].isOccupied()) {
             return false;
@@ -50,10 +62,22 @@ public class Grid {
         return true;
     }
 
+    /**
+     * Vérifie si une position est dans les limites de la grille.
+     * @param r La ligne
+     * @param c La colonne
+     * @return true si dans les limites, false sinon
+     */
     public boolean isInBounds(int r, int c) {
         return r >= 0 && r < rows && c >= 0 && c < cols;
     }
 
+    /**
+     * Récupère une cellule à une position donnée.
+     * @param row La ligne
+     * @param col La colonne
+     * @return La cellule ou null si hors limites
+     */
     public Cell getCell(int row, int col) {
         if (!isInBounds(row, col)) {
             return null;
@@ -61,6 +85,11 @@ public class Grid {
         return cells[row][col];
     }
 
+    /**
+     * Crée et configure le GridPane JavaFX pour afficher la grille.
+     * @param village Le village associé
+     * @return Le GridPane configuré
+     */
     public GridPane setGridPane(Village village){
         GridPane gridPane = new GridPane();
         gridPane.setHgap(H_GAP);
@@ -74,19 +103,26 @@ public class Grid {
                 cell.setButtonAttributed(btn);
                 btn.setMinSize(CELL_SIZE, CELL_SIZE);
                 btn.setMaxSize(CELL_SIZE, CELL_SIZE);
-                btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1;");
+                btn.setStyle("-fx-background-color: rgba(255,255,255,0.1); -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                 switch (index) {
                     case 0:
-                        cell.setTile(new CityHall(village));
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        cell.setTile(new CityHall(village, btn, mainApp));
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 1:
                         cell.setTile(new Tavern());
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        if (cell.getTile() instanceof Tavern) {
+                            ((Tavern) cell.getTile()).setVillage(village);
+                        }
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                     case 2:
                         cell.setTile(new Shop());
-                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;");
+                        if (cell.getTile() instanceof Shop) {
+                            ((Shop) cell.getTile()).setVillage(village);
+                        }
+
+                        btn.setStyle("-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;");
                         break;
                 }
 
@@ -140,7 +176,7 @@ public class Grid {
                                         btn.setText(((TrainingGround) tile).getAllyName() + "est en entraînement");
                                     } else {
                                         ((ProductiveTile) tile).startProduction();
-                                        btn.setText("Ressources restantes: " + ((ProductiveTile) tile).getDurability());
+                                        btn.setText("Ressources\nrestantes: " + ((ProductiveTile) tile).getDurability());
                                     }
                                     ((ProductiveTile) tile).setVillage(village);
                                     ((ProductiveTile) tile).setCellAttributed(cell);
@@ -150,9 +186,9 @@ public class Grid {
                                 ex2.printStackTrace();
                             }
                         }
-                        String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1;";
+                        String finalStyle = "-fx-background-image: url('" + cell.getTile().getImagePath() + "'); -fx-background-position : 50% 50%; -fx-background-repeat : no-repeat; -fx-background-size : contain; -fx-border-color: black; -fx-border-width: 1; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-background-insets: 0;";
                         if (cell.getTile() instanceof ProductiveTile) {
-                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 18px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -15;";
+                            finalStyle += "; -fx-text-fill: white; -fx-font-size: 10px; -fx-alignment: center; -fx-text-alignment: center; -fx-padding: -50;";
                         }
                         btn.setStyle(finalStyle);
                         village.notifyDropSuccess();
@@ -160,12 +196,13 @@ public class Grid {
                 });
                 btn.setOnAction(e -> {
                     if (cell.getTile() instanceof CityHall){
-                        ((CityHall) cell.getTile()).lvlUp();
+                        mainApp.openHallMenu();
                     } else if (cell.getTile() instanceof TrainingGround) {
-                        ((TrainingGround) cell.getTile()).setAllyInTraining(village.getAllies().get(0));
-                        System.out.println("Ally in training: " + ((TrainingGround) cell.getTile()).getAllyName());
+                        mainApp.openTrainingGroundMenu((TrainingGround) cell.getTile());
                     } else if (cell.getTile() instanceof Tavern) {
                         mainApp.openTavernMenu();
+                    } else if (cell.getTile() instanceof Shop) {
+                        mainApp.openShopMenu();
                     }
                 });
 
@@ -177,6 +214,9 @@ public class Grid {
         return gridPane;
     }
 
+    /**
+     * Arrête la production de toutes les tuiles productives.
+     */
     public void stopAllProduction() {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -190,6 +230,9 @@ public class Grid {
         }
     }
 
+    /**
+     * Démarre la production de toutes les tuiles productives.
+     */
     public void startAllProduction() {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {

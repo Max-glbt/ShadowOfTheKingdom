@@ -16,25 +16,39 @@ import com.exemple.GameMode.*;
 import com.exemple.Main;
 import com.exemple.tile.Tile;
 import com.exemple.tile.production.*;
+import com.exemple.character.Ally;
 import java.util.Random;
 import java.util.ArrayList;
+import com.exemple.GameMode.Village;
 
+/**
+ * Classe représentant la scène de victoire.
+ * Affiche les récompenses et permet de retourner au mode gestion.
+ */
 public class VictoryScene {
 
     private Main mainApp;
     private Scene scene;
     private ArrayList<Tile> rewardTiles;
 
+    /**
+     * Constructeur de la scène de victoire.
+     * @param mainApp L'application principale
+     */
     public VictoryScene(Main mainApp) {
         this.mainApp = mainApp;
-        buildScene();
     }
 
-    private void buildScene() {
+    /**
+     * Construit la scène de victoire.
+     */
+    public void buildScene() {
         StackPane root = new StackPane();
+        resetStatsAllies();
+        addExperienceAllies();
 
         // Fond noir
-        Rectangle bg = new Rectangle(1920, 1080);
+        Rectangle bg = new Rectangle(1280, 720);
         bg.setFill(Color.BLACK);
 
         // Texte de victoire
@@ -82,9 +96,12 @@ public class VictoryScene {
         });
 
         root.getChildren().addAll(bg, victoryText, rewardsText, tilesContainer, returnButton, goldText);
-        scene = new Scene(root, 1920, 1080);
+        scene = new Scene(root, 1280, 720);
     }
 
+    /**
+     * Génère des récompenses aléatoires.
+     */
     private void generateRandomRewards() {
         rewardTiles = new ArrayList<>();
         Random random = new Random();
@@ -102,7 +119,6 @@ public class VictoryScene {
         for (int i = 0; i < numberOfTiles; i++) {
             int randomIndex = random.nextInt(possibleTiles.length);
             Tile selectedTile = possibleTiles[randomIndex];
-
             try {
                 Tile newTile = selectedTile.getClass().getDeclaredConstructor().newInstance();
                 rewardTiles.add(newTile);
@@ -112,6 +128,32 @@ public class VictoryScene {
         }
     }
 
+    /**
+     * Réinitialise les statistiques des alliés.
+     */
+    private void resetStatsAllies(){
+        System.out.println("=== RESET STATS DEBUG ===");
+        for (int i = 0; i < mainApp.getGame().getVillage().getAllies().size(); i++) {
+            Ally ally = mainApp.getGame().getVillage().getAllies().get(i);
+            System.out.println("Avant reset - " + ally.getName() + ": HP=" + ally.getHp() + "/" + ally.getHpMax() + " Mana=" + ally.getMana() + "/" + ally.getManaMax());
+            ally.resetStats();
+            System.out.println("Après reset - " + ally.getName() + ": HP=" + ally.getHp() + "/" + ally.getHpMax() + " Mana=" + ally.getMana() + "/" + ally.getManaMax());
+        }
+        System.out.println("=== FIN RESET ===");
+    }
+
+    /**
+     * Ajoute de l'expérience aux alliés.
+     */
+    private void addExperienceAllies(){
+        for (int i = 0; i < mainApp.getGame().getVillage().getAllies().size(); i++) {
+            mainApp.getGame().getVillage().getAllies().get(i).setExp(70);
+        }
+    }
+
+    /**
+     * Ajoute les récompenses à l'inventaire.
+     */
     private void addRewardsToInventory() {
         Village village = mainApp.getGame().getVillage();
         if (village != null) {
@@ -120,10 +162,15 @@ public class VictoryScene {
             }
             System.out.println("Récompenses ajoutées : " + rewardTiles.size() + " tuiles");
         }
-        village.setGold(village.getGold() + 100);
+        village.setGold(100);
     }
 
+    /**
+     * Récupère la scène.
+     * @return La scène de victoire
+     */
     public Scene getScene() {
+        buildScene();
         return scene;
     }
 }

@@ -2,14 +2,21 @@ package com.exemple.character.skills;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
 import javafx.scene.image.Image;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import javafx.scene.media.AudioClip;
 
+/**
+ * Compétence de soin en zone.
+ * Restaure les points de vie de plusieurs alliés.
+ */
 public class skillHealZone extends Skills{
 
-    private MediaPlayer MusicPlayer;
+    private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillHealZone.
+     * @param damage La quantité de points de vie restaurés par allié
+     */
     public skillHealZone(int damage){
         super(
                 5, // Mana
@@ -21,12 +28,16 @@ public class skillHealZone extends Skills{
         );
     }
 
+    /**
+     * Soigne une cible dans la zone.
+     * @param target Un des alliés à soigner
+     * @return La quantité de soin (négatif)
+     */
     @Override
     public int skillAction(Character target) {
-        String musicFile = "src/main/resources/assets/sound/healzone.m4a";
-        Media sound = new Media(new File(musicFile).toURI().toString());
-        MusicPlayer = new MediaPlayer(sound);
-        MusicPlayer.play();
+        attackSound = new AudioClip(new File("src/main/resources/assets/sound/healzone.m4a").toURI().toString());
+        attackSound.setVolume(0.35);
+        attackSound.play();
         target.setHp(target.getHp() + this.damage);
         return -this.damage; // Négatif pour indiquer un soin
     }

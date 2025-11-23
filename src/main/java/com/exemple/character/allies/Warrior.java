@@ -5,8 +5,16 @@ import com.exemple.character.Skills;
 import com.exemple.character.skills.*;
 import javafx.scene.image.Image;
 
+/**
+ * Classe représentant un guerrier.
+ * Spécialisé dans les attaques physiques et les compétences de mêlée.
+ */
 public class Warrior extends Ally{
 
+    /**
+     * Constructeur de la classe Warrior.
+     * @param level Le niveau initial du guerrier
+     */
     public Warrior(int level){
         super(
                 "Warrior", // name
@@ -28,12 +36,17 @@ public class Warrior extends Ally{
         setAllStats();
     }
 
+    /**
+     * Met à jour toutes les statistiques en fonction du niveau.
+     */
     @Override
     public void setAllStats(){
         buffStatEveryFiveLvl = (int)Math.floor(level / 5) * 2;
         hp = (int)Math.floor(30 + (2 * level));
+        hpMax = hp;
         attack = (int)Math.floor(8 + (level / 2));
         defense = (int)Math.floor(10 + (level / 2));
+        defaultDefense = defense;
         skills[0].setDamage((int)Math.floor(8 + (level / 2)));
         skills[1].setDamage((int)Math.floor(8 + (1 * level) + buffStatEveryFiveLvl));
         skills[2].setDamage((int)Math.floor(7 + (1 * level) + buffStatEveryFiveLvl));

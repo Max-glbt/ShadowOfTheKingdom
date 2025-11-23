@@ -2,14 +2,21 @@ package com.exemple.character.skills;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
 import javafx.scene.image.Image;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import javafx.scene.media.AudioClip;
 
+/**
+ * Compétence de restauration de mana.
+ * Restaure les points de mana d'un allié.
+ */
 public class skillGiveMana extends Skills{
 
-    private MediaPlayer MusicPlayer;
+    private AudioClip attackSound;
 
+    /**
+     * Constructeur de skillGiveMana.
+     * @param damage La quantité de mana restaurée
+     */
     public skillGiveMana(int damage){
         super(
                 2, //mana
@@ -21,13 +28,17 @@ public class skillGiveMana extends Skills{
         );
     }
 
+    /**
+     * Restaure le mana de la cible.
+     * @param target L'allié qui reçoit le mana
+     * @return 0
+     */
     @Override
     public int skillAction(Character target) {
-        String musicFile = "src/main/resources/assets/sound/givemana.m4a";
-        Media sound = new Media(new File(musicFile).toURI().toString());
-        MusicPlayer = new MediaPlayer(sound);
-        MusicPlayer.play();
+        attackSound = new AudioClip(new File("src/main/resources/assets/sound/givemana.m4a").toURI().toString());
+        attackSound.setVolume(0.50);
+        attackSound.play();
         target.setMana(target.getMana() + this.damage);
-        return 0; // Pas de dégâts/soins HP à afficher
+        return 0;
     }
 }

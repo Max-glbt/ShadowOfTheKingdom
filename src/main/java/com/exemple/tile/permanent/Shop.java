@@ -21,6 +21,10 @@ import javafx.scene.paint.ImagePattern;
 
 import java.util.*;
 
+/**
+ * Tuile permanente représentant la boutique.
+ * Permet d'acheter et vendre des tuiles et des ressources.
+ */
 public class Shop extends PermanentTiles {
 
     private List<Class<? extends ProductiveTile>> TilesDispo;
@@ -33,10 +37,10 @@ public class Shop extends PermanentTiles {
 
     private int lastRefreshWeek = -1;
 
-    private static final int WATER_SELL_PRICE = 5;
-    private static final int FOOD_SELL_PRICE = 5;
-    private static final int WOOD_SELL_PRICE = 10;
-    private static final int STONE_SELL_PRICE = 15;
+    private static final int WATER_SELL_PRICE = 1;
+    private static final int FOOD_SELL_PRICE = 2;
+    private static final int WOOD_SELL_PRICE = 2;
+    private static final int STONE_SELL_PRICE = 5;
 
     private StackPane overlayVente;
     private Set<Tile> tilesSelectionnees;
@@ -45,6 +49,9 @@ public class Shop extends PermanentTiles {
 
     private String backgroundImage;
 
+    /**
+     * Constructeur de la boutique.
+     */
     public Shop() {
         imagePath = "/assets/tiles/permanentTiles/shop.png";
         backgroundImage = "/assets/ShopBackground.png";
@@ -65,6 +72,10 @@ public class Shop extends PermanentTiles {
         return backgroundImage;
     }
 
+    /**
+     * Définit le village associé.
+     * @param village Le village
+     */
     public void setVillage(Village village) {
         this.village = village;
     }
@@ -73,6 +84,10 @@ public class Shop extends PermanentTiles {
         this.goldLabel = goldLabel;
     }
 
+    /**
+     * Définit la référence vers Main.
+     * @param main L'application principale
+     */
     public void setMain(Main main) {
         this.main = main;
     }
@@ -94,6 +109,10 @@ public class Shop extends PermanentTiles {
         }
     }
 
+    /**
+     * Génère une liste aléatoire de tuiles à vendre.
+     * @return La liste de tuiles
+     */
     public List<ProductiveTile> randomTiles() {
         List<ProductiveTile> tiles = new ArrayList<>();
         List<Class<? extends ProductiveTile>> copie = new ArrayList<>(TilesDispo);
@@ -110,6 +129,9 @@ public class Shop extends PermanentTiles {
         return tiles;
     }
 
+    /**
+     * Rafraîchit les tuiles disponibles dans la boutique.
+     */
     public void refreshTiles() {
         TilesActuel = randomTiles();
 
@@ -164,8 +186,27 @@ public class Shop extends PermanentTiles {
         button.setGraphic(buttonContent);
 
         boolean canAfford = village != null && village.getGold() >= prix;
+        boolean inventoryFull = village != null && village.getInventory().size() >= 12;
+        boolean canBuy = canAfford && !inventoryFull;
 
-        if (canAfford) {
+        if (inventoryFull) {
+            button.setStyle(
+                    "-fx-background-color: rgba(100,100,100,0.3);" +
+                            "-fx-background-radius: 10;" +
+                            "-fx-padding: 8;" +
+                            "-fx-border-color: #FF0000;" +
+                            "-fx-border-width: 3;" +
+                            "-fx-border-radius: 10;" +
+                            "-fx-opacity: 0.6;" +
+                            "-fx-cursor: not-allowed;"
+            );
+
+            Label warningLabel = new Label("Inventaire plein!");
+            warningLabel.setStyle("-fx-text-fill: red; -fx-font-size: 8px; -fx-font-weight: bold;");
+            buttonContent.getChildren().add(warningLabel);
+
+            button.setDisable(true);
+        } else if (canAfford) {
             button.setStyle(
                     "-fx-background-color: rgba(255,255,255,0.3);" +
                             "-fx-background-radius: 10;" +
@@ -188,7 +229,17 @@ public class Shop extends PermanentTiles {
         }
 
         button.setOnAction(e -> {
-            if (village != null && village.getGold() >= prix) {
+            if (village == null) {
+                System.out.println("Village non défini");
+                return;
+            }
+
+            if (village.getInventory().size() >= 12) {
+                System.out.println("Inventaire plein ! Impossible d'acheter " + tile.getName());
+                return;
+            }
+
+            if (village.getGold() >= prix) {
                 village.setGold(-prix);
                 if (goldLabel != null) {
                     goldLabel.setText("Or : " + village.getGold());
@@ -344,6 +395,10 @@ public class Shop extends PermanentTiles {
         }
     }
 
+    /**
+     * Active le mode vente de tuiles.
+     * @param mainContainer Le conteneur principal
+     */
     public void activerModeVente(StackPane mainContainer) {
         if (village == null) {
             System.out.println("Village non défini");
@@ -659,8 +714,23 @@ public class Shop extends PermanentTiles {
         VBox mainContent = new VBox(12);
         mainContent.setAlignment(Pos.CENTER);
 
+        HBox headerBox = new HBox(450);
+        headerBox.setAlignment(Pos.CENTER);
+
         Label label = new Label("Shop - Acheter et Vendre");
         label.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        Button closeButton = new Button("✕");
+        closeButton.setStyle(
+                "-fx-background-color: transparent;" +
+                        "-fx-text-fill: #FF0000;" +
+                        "-fx-font-size: 24px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-padding: 0;"
+        );
+
+        headerBox.getChildren().addAll(label, closeButton);
 
         Label labelAchat = new Label("Acheter des tuiles");
         labelAchat.setStyle("-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;");
@@ -684,9 +754,6 @@ public class Shop extends PermanentTiles {
                     goldLabel.setText("Or : " + village.getGold());
                 }
                 refreshTiles();
-                System.out.println("Shop rafraîchi manuellement !");
-            } else {
-                System.out.println("Pas assez d'or pour rafraîchir le shop");
             }
         });
 
@@ -717,20 +784,8 @@ public class Shop extends PermanentTiles {
 
         VBox venteSection = creerSectionVente();
 
-        Button closeButton = new Button("✕");
-        closeButton.setStyle(
-                "-fx-background-color: transparent;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-size: 22px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-cursor: hand;"
-        );
-
-        StackPane.setAlignment(closeButton, Pos.TOP_RIGHT);
-        StackPane.setMargin(closeButton, new Insets(10, 10, 0, 0));
-
         mainContent.getChildren().addAll(
-                label,
+                headerBox,
                 labelAchat,
                 boutonsContainer,
                 refreshButton,
@@ -740,7 +795,7 @@ public class Shop extends PermanentTiles {
         );
 
         StackPane container = new StackPane();
-        container.getChildren().addAll(bg, mainContent, closeButton);
+        container.getChildren().addAll(bg, mainContent);
         container.setLayoutX(widthFinal);
         container.setLayoutY(height);
 

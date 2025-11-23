@@ -13,6 +13,9 @@ import com.exemple.character.Ennemies;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe pour afficher les sprites des personnages en combat.
+ */
 public class SpritesDisplay {
 
     private fightTime combatLogic;
@@ -23,6 +26,11 @@ public class SpritesDisplay {
     private List<Text> enemyTexts = new ArrayList<>();
     private DisplayCurrentInfoAlly displayInfoAlly;
 
+    /**
+     * Constructeur.
+     * @param combatLogic La logique de combat
+     * @param combatRoot Le groupe racine du combat
+     */
     public SpritesDisplay(fightTime combatLogic, Group combatRoot) {
         this.combatLogic = combatLogic;
         this.combatRoot = combatRoot;
@@ -32,6 +40,9 @@ public class SpritesDisplay {
         this.displayInfoAlly = displayInfoAlly;
     }
 
+    /**
+     * Affiche tous les sprites des personnages.
+     */
     public void displaySprites() {
 
         hide();
@@ -46,10 +57,10 @@ public class SpritesDisplay {
             int visualIndex = allies.size() - 1 - i;
 
             ImageView sprite = new ImageView(ally.getSprite());
-            sprite.setFitWidth(400);
-            sprite.setFitHeight(300);
-            sprite.setY(360);
-            sprite.setX(20 + (visualIndex * 160));
+            sprite.setFitWidth(250);
+            sprite.setFitHeight(200);
+            sprite.setY(230);
+            sprite.setX(20 + (visualIndex * 120));
 
             sprite.setOnMouseClicked(e -> {
                 if (displayInfoAlly != null && displayInfoAlly.isWaitingForSwapTarget()) {
@@ -62,12 +73,10 @@ public class SpritesDisplay {
 
             Text info = new Text();
             info.setText(ally.getName() + "\nHP: " + ally.getHp() + "\nMana: " + ally.getMana());
-            info.setX(90 + (visualIndex * 160) + 110);
-            info.setY(680);
-            info.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+            info.setX(120 + (visualIndex * 120));
+            info.setY(440);
+            info.setFont(Font.font("Arial", FontWeight.BOLD, 12));
             info.setFill(Color.WHITE);
-            info.setStroke(Color.BLACK);
-            info.setStrokeWidth(1);
             allyTexts.add(info);
             combatRoot.getChildren().add(info);
         }
@@ -82,28 +91,20 @@ public class SpritesDisplay {
 
             if (enemy.getSprite() != null) {
                 ImageView sprite = new ImageView(enemy.getSprite());
-                sprite.setFitWidth(400);
-                sprite.setFitHeight(300);
-                sprite.setY(360);
-                sprite.setX(950 + (i * 160));
+                sprite.setFitWidth(250);
+                sprite.setFitHeight(200);
+                sprite.setY(230);
+                sprite.setX(700 + (i * 120));
                 enemySprites.add(sprite);
                 combatRoot.getChildren().add(sprite);
-            } else {
-                Rectangle rect = new Rectangle(150, 150);
-                rect.setFill(Color.RED);
-                rect.setX(950 + (i * 160));
-                rect.setY(360);
-                combatRoot.getChildren().add(rect);
             }
 
             Text info = new Text();
-            info.setText("Ennemi Lvl " + enemy.getLevel() + "\nHP: " + enemy.getHp());
-            info.setX(1100 + (i * 160) + 20);
-            info.setY(680);
-            info.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+            info.setText(enemy.getClass().getSimpleName() + " Lvl " + enemy.getLevel() + "\nHP: " + enemy.getHp());
+            info.setX(790 + (i * 120));
+            info.setY(440);
+            info.setFont(Font.font("Arial", FontWeight.BOLD, 12));
             info.setFill(Color.WHITE);
-            info.setStroke(Color.BLACK);
-            info.setStrokeWidth(1);
             enemyTexts.add(info);
             combatRoot.getChildren().add(info);
         }
@@ -125,6 +126,9 @@ public class SpritesDisplay {
         return enemyTexts;
     }
 
+    /**
+     * Cache tous les sprites.
+     */
     public void hide(){
         for (ImageView sprite : allySprites) {
             combatRoot.getChildren().remove(sprite);
@@ -144,20 +148,24 @@ public class SpritesDisplay {
         enemyTexts.clear();
     }
 
-    /** Récupère la position d'un personnage pour afficher les dégâts **/
+    /**
+     * Récupère la position X d'un personnage.
+     * @param character Le personnage
+     * @return La position X
+     */
     public int getCharacterX(com.exemple.character.Character character) {
         List<Ally> allies = combatLogic.getPlayerTeam();
         for (int i = 0; i < allies.size(); i++) {
             if (allies.get(i) == character) {
                 int visualIndex = allies.size() - 1 - i;
-                return 150 + (visualIndex * 160);
+                return 120 + (visualIndex * 120);
             }
         }
 
         List<Ennemies> enemies = combatLogic.getEnnemiesList();
         for (int i = 0; i < enemies.size(); i++) {
             if (enemies.get(i) == character) {
-                return 1150 + (i * 160);
+                return 860 + (i * 120);
             }
         }
         return 0;

@@ -1,52 +1,52 @@
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\WheatField.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie3.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillHeal.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Mage.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Character.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\IndicatorTurnUpdate.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayCurrentInfoAlly.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillGiveShield.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie4.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\VictoryScene.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\CityHall.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayTurn.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSwap.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\HighlightAllies.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Shop.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Forest.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\fightTime.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ennemies.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillShieldBash.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\SpritesDisplay.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSlashZone.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DisplayActionTchat.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\menu\MainMenu.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillHealZone.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\permanent\Tavern.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillStunt.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\Main.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Well.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\UiFight\DamageDisplay.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Paladin.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\Village.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Cell.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\PermanentTiles.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Warrior.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\menu\PauseMenu.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillSlash.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\TrainingGround.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillGiveMana.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie1.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\production\Mine.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Ally.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\grid\ProgressBarUpdater.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\enemies\Ennemie2.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillAttack.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\grid\Grid.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\Skills\skillFireBall.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\GameMode\DefeatScene.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\Tile.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\character\allies\Healer.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\Game.java
-C:\Users\guilb\Documents\Epitech\1er annee\2eme_projet\ShadowOfTheKingdom\src\main\java\com\exemple\tile\ProductiveTile.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/permanent/Tavern.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/IndicatorTurnUpdate.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Ennemie2.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/Tile.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/menu/TeamManagementMenu.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Ennemie1.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/menu/MainMenu.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/grid/ProgressBarUpdater.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/WheatField.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/HighlightAllies.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/DisplayCurrentInfoAlly.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillGiveShield.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Ally.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillStunt.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/fightTime.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillSlash.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/PermanentTiles.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillHeal.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/permanent/CityHall.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/grid/Grid.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillAttack.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillGiveMana.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/DefeatScene.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Warrior.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Paladin.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/Mine.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/VictoryScene.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Ennemies.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/Village.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/DamageDisplay.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillHealZone.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/permanent/Shop.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/Forest.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillSwap.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Ennemie4.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/DisplayTurn.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/DisplayActionTchat.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/ProductiveTile.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Healer.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/Well.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillFireBall.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Character.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/GameMode/UiFight/SpritesDisplay.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/grid/Cell.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/Skills/skillSlashZone.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/Game.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/allies/Mage.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/menu/PauseMenu.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/character/enemies/Ennemie3.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/tile/production/TrainingGround.java
+/Users/ethanledouble/Development/Projects/github/Jeux2DGame/ShadowOfTheKingdom/src/main/java/com/exemple/Main.java
