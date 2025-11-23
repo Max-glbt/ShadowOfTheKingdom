@@ -12,7 +12,6 @@ import com.exemple.character.enemies.Ennemie3;
 import com.exemple.character.enemies.Ennemie4;
 import com.exemple.character.Skills;
 import com.exemple.character.Character;
-import com.exemple.character.skills.skillAttack;
 import com.exemple.Main;
 import javafx.application.Platform;
 import javafx.animation.PauseTransition;
