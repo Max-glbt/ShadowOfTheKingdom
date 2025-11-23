@@ -119,7 +119,6 @@ public class VictoryScene {
         for (int i = 0; i < numberOfTiles; i++) {
             int randomIndex = random.nextInt(possibleTiles.length);
             Tile selectedTile = possibleTiles[randomIndex];
-
             try {
                 Tile newTile = selectedTile.getClass().getDeclaredConstructor().newInstance();
                 rewardTiles.add(newTile);
@@ -163,7 +162,7 @@ public class VictoryScene {
             }
             System.out.println("Récompenses ajoutées : " + rewardTiles.size() + " tuiles");
         }
-        village.setGold(village.getGold() + 100);
+        village.setGold(100);
     }
 
     /**

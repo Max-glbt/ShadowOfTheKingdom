@@ -123,6 +123,9 @@ public abstract class Character {
      */
     public void setMana(int mana){
         this.mana = mana;
+        if (this.mana > this.manaMax) {
+            this.mana = this.manaMax;
+        }
     }
 
     /**
